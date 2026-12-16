@@ -85,6 +85,15 @@ transform:rotate(35deg)
 .core .symbol{font-size:100px;color:#39dfff;text-shadow:0 0 30px #00c8ff}
 .core strong{display:block;font-size:23px;letter-spacing:3px}
 .core small{color:#8edfff}
+/* Planet-Animation */
+.orbit{animation:float 6s ease-in-out infinite}
+.orbit:before{animation:ring1 12s linear infinite}
+.orbit:after{animation:ring2 18s linear infinite}
+@keyframes float{50%{transform:translateY(-14px);box-shadow:0 0 70px #087effaa,inset 0 0 60px #087eff66}}
+@keyframes ring1{from{transform:rotate(35deg)}to{transform:rotate(395deg)}}
+@keyframes ring2{from{transform:rotate(-35deg)}to{transform:rotate(-395deg)}}
+@media(prefers-reduced-motion:reduce){.orbit,.orbit:before,.orbit:after{animation:none}}
+
 .float{
 position:absolute;background:#102747;
 border:1px solid #168bdb;
