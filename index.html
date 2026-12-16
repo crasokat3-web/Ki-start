@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KI START – Dein Einstieg in künstliche Intelligenz</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+    header {
+      padding: 25px 20px;
+      text-align: center;
+      background: #17243a;
+    }
+    header h1 { color: #55d6be; margin: 0; }
+    main {
+      max-width: 700px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #1d2b42;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+    h2 { color: #55d6be; }
+    button {
+      background: #55d6be;
+      color: #101827;
+      border: 0;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #7cebd5; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aab5c5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>KI START</h1>
+  <p>Dein einfacher Einstieg in die Welt der künstlichen Intelligenz</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Willkommen bei KI START!</h2>
+    <p>
+      Lerne Schritt für Schritt, wie du künstliche Intelligenz
+      im Alltag, im Beruf und zum Geldverdienen einsetzen kannst.
+    </p>
+    <button onclick="startCourse()">Jetzt starten</button>
+  </section>
+
+  <section class="card" id="course">
+    <h2>Dein erster Lernschritt</h2>
+    <p>Was ist künstliche Intelligenz?</p>
+    <p>
+      Künstliche Intelligenz ist eine Technologie,
+      die Informationen verarbeitet, Muster erkennt
+      und Menschen bei verschiedenen Aufgaben unterstützt.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © 2026 KI START – Einfach. Verständlich. Praktisch.
+</footer>
+
+<script>
+  function startCourse() {
+    document.getElementById("course").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+</script>
+
+</body>
+</html>
