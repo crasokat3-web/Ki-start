@@ -24,3 +24,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Responsive course visuals
         run: node scripts/visual-check.mjs
+      - name: Warm and original themes with Josefin Sans
+        run: node scripts/theme-check.mjs

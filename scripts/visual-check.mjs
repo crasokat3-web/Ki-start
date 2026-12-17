@@ -10,6 +10,7 @@ const context=await browser.newContext({viewport:{width,height:900}});
 const page=await context.newPage();
 for(const file of pages){
 await page.goto(pathToFileURL(resolve(file)).href,{waitUntil:"load"});
+await page.evaluate(()=>document.fonts.ready);
 const image=page.locator(".course-illustration img");
 await image.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>[...document.querySelectorAll(".course-illustration img")].every(i=>i.complete&&i.naturalWidth>0));

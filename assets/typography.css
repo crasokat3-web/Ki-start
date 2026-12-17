@@ -1,0 +1,14 @@
+@font-face{
+font-family:"Josefin Sans";
+src:url("fonts/JosefinSans-Variable.ttf") format("truetype");
+font-style:normal;
+font-weight:100 700;
+font-display:swap
+}
+html[data-theme] body{font-family:"Josefin Sans",Arial,sans-serif;line-height:1.7}
+html[data-theme] body *{font-family:inherit}
+html[data-theme] body h1,html[data-theme] body h2{font-weight:500;line-height:1.2;letter-spacing:-.3px}
+html[data-theme] body h3,html[data-theme] body h4,html[data-theme] body h5{font-weight:600}
+html[data-theme] body .logo{font-weight:700}
+html[data-theme] body :is(button,input,select,textarea){font-family:"Josefin Sans",Arial,sans-serif}
+html[data-theme] body :is(pre,code,kbd,samp){font-family:ui-monospace,Consolas,monospace}
