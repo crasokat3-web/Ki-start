@@ -137,3 +137,23 @@ const anchorContext={window:{addEventListener(){}},location:{hash:"#kapitel-2"},
 vm.runInNewContext(read("assets/lesson-reader.js"),anchorContext);
 assert(anchorTarget.open,"Linked lesson is expanded");
 console.log("Passed: 20 learning chapters, 15 exercises and solutions, exercise transfer and deep links.");
+
+for(const page of learningPages){
+const html=read(page);
+const images=[...html.matchAll(/<img\b[^>]*>/g)];
+assert.equal(images.length,1,"One focused theme image per learning area: "+page);
+for(const [tag] of images){
+assert(/alt="[^"]+"/.test(tag),"Meaningful image alternative text: "+page);
+assert(/width="\d+"/.test(tag)&&/height="\d+"/.test(tag),"Image layout dimensions: "+page);
+assert(tag.includes('loading="lazy"'),"Lazy-loaded course image: "+page);
+const path=tag.match(/src="([^"]+)"/)[1],bytes=readFileSync(path);
+assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a","Valid PNG: "+path);
+assert(bytes.length<3*1024*1024,"Course image under 3 MiB: "+path);
+}
+assert.equal((html.match(/class="course-diagram"/g)||[]).length,1,"One explanatory graphic: "+page);
+assert(html.includes('aria-labelledby="erklaergrafik-titel"'),"Graphic accessible caption: "+page);
+}
+assert(read("ki-alltag.html").includes("30 + 15 + 10 + 5 = 60 Minuten"),"Planning graphic has correct total");
+assert(read("ki-grundlagen.html").includes("Training · das Modell wird angepasst"),"Training is shown separately");
+assert(read("ki-grundlagen.html").includes("Anwendung · ein Auftrag wird bearbeitet"),"Application is shown separately");
+console.log("Passed: five local theme images, dimensions, alternatives and readable explanatory graphics.");

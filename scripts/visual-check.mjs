@@ -1,0 +1,31 @@
+import { chromium } from "playwright";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import assert from "node:assert/strict";
+const pages=["einstieg.html","ki-grundlagen.html","ki-tools.html","ki-alltag.html","ki-chancen.html"];
+const browser=await chromium.launch();
+try{
+for(const width of [320,768,1280]){
+const context=await browser.newContext({viewport:{width,height:900}});
+const page=await context.newPage();
+for(const file of pages){
+await page.goto(pathToFileURL(resolve(file)).href,{waitUntil:"load"});
+const image=page.locator(".course-illustration img");
+await image.scrollIntoViewIfNeeded();
+await page.waitForFunction(()=>[...document.querySelectorAll(".course-illustration img")].every(i=>i.complete&&i.naturalWidth>0));
+await page.locator("#kapitel-2").evaluate(el=>{el.open=true;});
+const diagram=page.locator(".course-diagram");
+await diagram.scrollIntoViewIfNeeded();
+const layout=await page.evaluate(()=>{
+const d=document.querySelector(".course-diagram");
+return {pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,diagramWidth:d.scrollWidth,diagramClientWidth:d.clientWidth,description:document.querySelector(".course-illustration img").alt,font:parseFloat(getComputedStyle(d.querySelector("p")).fontSize)};
+});
+assert(layout.pageWidth<=layout.viewport+1,file+" page overflow at "+width+": "+JSON.stringify(layout));
+assert(layout.diagramWidth<=layout.diagramClientWidth+1,file+" graphic overflow at "+width);
+assert(layout.description.length>30,file+" informative alt text");
+assert(layout.font>=12,file+" readable graphic labels");
+console.log(file+" at "+width+"px: image decoded, no overflow, graphic labels readable");
+}
+await context.close();
+}
+}finally{await browser.close();}

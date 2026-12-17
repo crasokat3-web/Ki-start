@@ -8,6 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,3 +18,9 @@ jobs:
         run: node scripts/verify.mjs
       - name: PHP syntax
         run: php -l api/ai.php
+      - name: Install browser checks
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Responsive course visuals
+        run: node scripts/visual-check.mjs
