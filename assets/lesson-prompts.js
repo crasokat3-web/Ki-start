@@ -59,6 +59,26 @@ window.KI_START_LESSON_PROMPTS={
   "ki-chancen-3": {
     "title": "Rückmeldungen in einen nächsten Schritt übersetzen",
     "prompt": "Werte dieses fiktive Testfeedback aus: A überliest das Feld „offen“. B versteht es, findet aber den Termin nicht. C erledigt die Aufgabe ohne Rückfrage. Trenne Beobachtungen und mögliche Ursachen. Schlage eine kleine Änderung und einen konkreten Folgetest vor. Verallgemeinere nicht über diese drei Tests hinaus."
+  },
+  "einstieg-4": {
+    "title": "Erst klären, dann formulieren",
+    "prompt": "Hilf mir in zwei Schritten bei einer Einladung an den fiktiven Freund Ben für Samstag. Uhrzeit und Treffpunkt fehlen. Stelle zuerst genau zwei Rückfragen dazu und warte auf meine Antwort. Schreibe noch keine Einladung und erfinde keine Einzelheiten. Nach meiner Antwort: freundliche Einladung mit höchstens 50 Wörtern."
+  },
+  "ki-grundlagen-4": {
+    "title": "Eine übertriebene Zusammenfassung korrigieren",
+    "prompt": "Prüfe die Zusammenfassung ausschließlich am Ausgangstext. Text: „Der Workshop ist für Freitag um 10 Uhr vorgesehen. Der Raum ist noch offen. Lea fragt bis Dienstag nach einem Raum. Die Kosten wurden noch nicht besprochen.“ Zusammenfassung: „Der Workshop findet Freitag um 10 Uhr in Raum 4 statt und ist kostenlos.“ Gib pro Aussage Belegstatus und Begründung aus. Schreibe danach eine korrigierte Kurzfassung mit höchstens 60 Wörtern. Erhalte Unsicherheiten und erfinde keine Angaben."
+  },
+  "ki-tools-4": {
+    "title": "Qualität und Aufwand gemeinsam vergleichen",
+    "prompt": "Werte nur diese fiktiven Testdaten aus: A: Vorbereitung 2 Minuten, Ausgabeprüfung 1 Minute, Korrektur 9 Minuten; eine erfundene Frist. B: Vorbereitung 3 Minuten, Ausgabeprüfung 2 Minuten, Korrektur 2 Minuten; fehlende Frist bleibt „offen“. Berechne die Gesamtzeit je Werkzeug, vergleiche die Datenqualität und nenne einen sinnvollen weiteren Test. Leite keine allgemeine Produktempfehlung aus diesem Einzelversuch ab."
+  },
+  "ki-alltag-4": {
+    "title": "Offene Angaben sichtbar lassen",
+    "prompt": "Ordne diese fiktiven Notizen in eine Tabelle mit Aufgabe, Person und Frist: „Lina bringt am Donnerstag Papier mit. Omar fragt nach einem Beamer; Frist offen. Getränke noch ungeklärt.“ Verwende bei fehlenden Angaben „offen“. Übertrage Donnerstag nicht auf andere Aufgaben. Erfinde keine Zuständigkeiten. Formuliere anschließend genau zwei Rückfragen zu den offenen Angaben."
+  },
+  "ki-chancen-4": {
+    "title": "Einen Test durchführen, ohne Erfolg vorwegzunehmen",
+    "prompt": "Entwickle ein kleines Arbeitsbeispiel aus diesen fiktiven Vereinsnotizen: „Alex prüft den Flyer bis Montag. Raum noch ungeklärt. Sam fragt bis Mittwoch nach Stühlen.“ Erstelle eine Aufgabenübersicht, markiere fehlende Angaben als „offen“ und formuliere einen Testauftrag sowie ein beobachtbares Erfolgskriterium. Ergänze einen leeren Beobachtungsbogen mit den Feldern Aufgabe gefunden, offene Zuständigkeit erkannt, Rückfragen und Dauer. Erfinde weder Testergebnisse noch Nachfrage oder Umsatz."
   }
 };
 (function(){
@@ -72,3 +92,4 @@ if(!item){feedback.textContent="Diese Lernübung wurde nicht gefunden. Wähle ei
 input.value=item.prompt;
 feedback.textContent="Lernübung übernommen: „"+item.title+"“. Passe den Arbeitsauftrag an und prüfe deinen Prompt.";
 })();
+
