@@ -1,0 +1,76 @@
+import { chromium } from "playwright";
+import { createServer } from "node:http";
+import { readFile, readdir } from "node:fs/promises";
+import { resolve, extname, sep } from "node:path";
+import assert from "node:assert/strict";
+const root=resolve(".");
+const mime={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".ttf":"font/ttf",".png":"image/png",".svg":"image/svg+xml",".jpg":"image/jpeg"};
+const server=createServer(async(req,res)=>{
+try{
+const pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
+const file=resolve(root,"."+pathname);
+if(!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
+const bytes=await readFile(file);res.writeHead(200,{"Content-Type":mime[extname(file)]||"application/octet-stream"});res.end(bytes);
+}catch{res.writeHead(404);res.end();}
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const base="http://127.0.0.1:"+server.address().port+"/";
+const browser=await chromium.launch({args:["--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+const pages=(await readdir(".")).filter(f=>f.endsWith(".html"));
+function contrast(a,b){
+const luminance=value=>{
+const channels=value.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+return channels.reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+};
+const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}
+try{
+for(const width of [320,1280]){
+const context=await browser.newContext({viewport:{width,height:900}});
+const page=await context.newPage();const removedAssets=[];
+page.on("request",r=>{if(/assets\/theme(?:-init)?\.(?:css|js)/.test(r.url()))removedAssets.push(r.url());});
+for(const file of pages){
+await page.goto(base+file+"?design=warm",{waitUntil:"load"});
+await page.evaluate(()=>document.fonts.ready);
+const state=await page.evaluate(()=>{
+const body=getComputedStyle(document.body),button=document.querySelector(".mainbutton"),style=button?getComputedStyle(button):null;
+return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded:[...document.fonts].some(f=>f.family.replace(/"/g,"")==="Josefin Sans"&&f.status==="loaded"),bg:body.backgroundColor,fg:body.color,width:document.documentElement.scrollWidth,viewport:innerWidth,button:style?{fg:style.color,bg:style.backgroundColor}:null};
+});
+assert.equal(state.theme,"original",file+" original palette even with old warm URL");
+assert.equal(await page.locator(".theme-bar,[data-design]").count(),0,file+" colour switch removed");
+assert(state.font.includes("Josefin Sans")&&state.loaded,file+" local font retained");
+assert(state.width<=state.viewport+1,file+" layout overflow at "+width);
+assert(contrast(state.fg,state.bg)>=4.5,file+" text contrast");
+if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,"rgb(198, 255, 0)",file+" lime primary button");}
+assert(["rgb(8, 10, 18)","rgb(5, 11, 24)"].includes(state.bg),file+" dark original background");
+if(file==="index.html"){
+await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
+assert.equal(await page.locator("#earth-stage").getAttribute("data-engine"),"webgl","3D Earth retained");
+const box=await page.locator("#earth-stage canvas").boundingBox();
+assert(box.width<=261&&box.height<=261,"Compact 3D Earth");
+const before=await page.locator("#earth-stage").getAttribute("data-motion");
+await page.locator("#earth-pause").click();
+assert.notEqual(await page.locator("#earth-stage").getAttribute("data-motion"),before,"Rotation control retained");
+}
+console.log(file+" at "+width+"px: original palette, font and layout passed");
+}
+assert.equal(removedAssets.length,0,"Removed theme assets are not requested");
+await context.close();
+}
+const context=await browser.newContext({reducedMotion:"reduce"});
+const page=await context.newPage();
+await page.goto(base+"index.html");
+await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
+assert.equal(await page.locator("#earth-stage").getAttribute("data-motion"),"paused","Reduced motion retained");
+await page.goto(base+"bibliothek.html");
+await page.locator("#prompt-results a").first().click();
+await page.waitForURL(/spielwiese\.html/);
+assert(new URL(page.url()).searchParams.get("vorlage"),"Template transfer retained");
+await page.goto(base+"index.html#spielwiese");await page.waitForURL(/spielwiese\.html/);
+assert.equal(await page.locator("html").getAttribute("data-theme"),"original","Legacy navigation retained");
+await context.close();
+console.log("Passed: original palette restored, warm controls removed, content and 3D Earth retained.");
+}finally{
+await browser.close();
+await new Promise(r=>server.close(r));
+}
