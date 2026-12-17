@@ -13,6 +13,16 @@ await page.goto(pathToFileURL(resolve(file)).href,{waitUntil:"load"});
 const image=page.locator(".course-illustration img");
 await image.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>[...document.querySelectorAll(".course-illustration img")].every(i=>i.complete&&i.naturalWidth>0));
+
+const imageBox=await image.evaluate(el=>{
+const r=el.getBoundingClientRect(),parent=el.parentElement.getBoundingClientRect(),style=getComputedStyle(el);
+return {width:r.width,height:r.height,ratio:r.width/r.height,naturalRatio:el.naturalWidth/el.naturalHeight,fit:style.objectFit,withinFigure:r.left>=parent.left-1&&r.right<=parent.right+1&&r.top>=parent.top-1&&r.bottom<=parent.bottom+1};
+});
+assert(imageBox.width<=361&&imageBox.height<=211,file+" compact image dimensions at "+width+": "+JSON.stringify(imageBox));
+assert(imageBox.width>100&&imageBox.height>50,file+" image remains legible at "+width);
+assert(imageBox.fit==="contain",file+" full-image fit at "+width);
+assert(Math.abs(imageBox.ratio-imageBox.naturalRatio)<0.02,file+" original aspect ratio at "+width);
+assert(imageBox.withinFigure,file+" image within its container at "+width);
 await page.locator("#kapitel-2").evaluate(el=>{el.open=true;});
 const diagram=page.locator(".course-diagram");
 await diagram.scrollIntoViewIfNeeded();

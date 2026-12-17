@@ -327,8 +327,8 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 /* Themenbilder und zugängliche Erklärgrafiken */
 .course-reading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:26px;margin-bottom:28px}
 .course-reading-copy{min-width:0}
-.course-illustration{margin:0;min-width:0}
-.course-illustration img{display:block;width:100%;height:auto;border-radius:12px;background:#0e1322}
+.course-illustration{margin:0;min-width:0;width:100%;max-width:360px;justify-self:center;overflow:visible}
+.course-illustration img{display:block;width:100%;max-width:360px;height:auto;max-height:210px;object-fit:contain;object-position:center;border-radius:12px;background:#0e1322}
 .course-illustration figcaption{font-size:13px;line-height:1.55;color:#bac2d5;margin-top:12px}
 .course-illustration figcaption small{display:block;color:#aab1c2;font-size:11px;margin-top:5px}
 .course-diagram{margin:28px 0 12px;padding:22px;border:1px solid #3b527f;border-radius:14px;background:#0c1323}
@@ -361,5 +361,5 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .time-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:18px 0 0;font-size:14px;color:#d1dcff}
 .time-legend li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .legend-swatch{display:inline-block;width:14px;height:14px;flex-shrink:0;border:1px solid #aab1c2;border-radius:3px}
-@media(max-width:1000px){.course-reading{grid-template-columns:1fr}.course-illustration{max-width:680px}.diagram-steps{grid-template-columns:1fr}.diagram-lane .diagram-steps{grid-template-columns:1fr}.diagram-arrow{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}}
+@media(max-width:1000px){.course-reading{grid-template-columns:1fr}.course-illustration{max-width:320px}.diagram-steps{grid-template-columns:1fr}.diagram-lane .diagram-steps{grid-template-columns:1fr}.diagram-arrow{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}}
 @media(max-width:550px){.course-diagram{padding:16px}.diagram-cards{grid-template-columns:1fr}.course-diagram figcaption strong{font-size:19px}.time-legend{grid-template-columns:1fr}.timebar{height:56px}.time-segment{font-size:13px}}
