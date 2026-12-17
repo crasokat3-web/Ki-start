@@ -1,0 +1,19 @@
+name: Validate KI START
+on:
+  push:
+    branches: [main, 'build/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript, content and interaction checks
+        run: node scripts/verify.mjs
+      - name: PHP syntax
+        run: php -l api/ai.php

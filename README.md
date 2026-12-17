@@ -1,2 +1,29 @@
-# Ki-start
-KI Start - Deine Lernplattform für künstliche Intelligenz 
+# KI START
+
+Mehrseitige Lernplattform für KI-Einsteiger, veröffentlicht über GitHub Pages.
+
+## Seiten
+- index.html: kompakte Startseite
+- lernpfad.html: drei Einstiegslektionen
+- bibliothek.html: Suche, Kategorien und Blättern durch 80 Prompt-Vorlagen
+- vorlagen.html: vollständige Vorlagenliste ohne JavaScript
+- uebungen.html: Prompt-Vergleich und Wissenstest
+- spielwiese.html: alle Vorlagen auswählbar, lokaler Check, vorbereitete echte KI
+- ueber-uns.html: Projekt, Ausblick und FAQ
+- impressum.html / datenschutz.html: rechtliche Entwürfe
+
+## Gemeinsame Dateien
+assets/site.css enthält das Design; assets/templates.js den Vorlagenkatalog;
+assets/app.js die lokale Interaktion. Jede Inhaltsseite hat die gleiche Hauptnavigation.
+Alte Startseiten-Anker wie #spielwiese leiten auf die passende Seite um.
+
+## KI-Anbindung
+Noch nicht aktiv: geschützter Server und API-Zugang fehlen.
+Siehe [KI-ANBINDUNG.md](KI-ANBINDUNG.md). API-Schlüssel niemals im Repository speichern.
+
+## Prüfung und Veröffentlichung
+GitHub Actions prüft JavaScript-Syntax, Seitenlinks, Vorlagen und Kernfunktionen
+sowie PHP-Syntax. Bei einem Push auf main wird GitHub Pages neu veröffentlicht.
+Die PHP-Syntaxprüfung ist kein Ersatz für einen Integrationstest auf dem echten Host.
+
+Lokale Prüfung mit Node.js: `node scripts/verify.mjs`

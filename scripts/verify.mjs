@@ -1,0 +1,92 @@
+
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { posix } from "node:path";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+const read=p=>readFileSync(p,"utf8");
+const catalogueContext={window:{}};vm.runInNewContext(read("assets/templates.js"),catalogueContext);
+const templates=catalogueContext.window.KI_START_TEMPLATES;
+assert.equal(templates.length,80);assert.equal(new Set(templates.map(t=>t.id)).size,80);
+assert.equal(new Set(templates.map(t=>t.category)).size,10);
+for(const t of templates){assert(t.title&&t.category&&t.prompt.length>100&&t.prompt.length<6000);assert(/\[[^\]]+\]/.test(t.prompt));}
+const pages=readdirSync(".").filter(f=>f.endsWith(".html"));
+for(const file of pages){
+const html=read(file),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length,file+" duplicate ID");
+assert(!html.includes("<!DOCTYPE html>\\n"),file+" literal newline");
+for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+const link=match[1];if(/^(https?:|mailto:|data:)/.test(link))continue;
+const [path,fragment]=link.split("#"),target=posix.normalize(posix.join(posix.dirname(file),path.split("?")[0]||posix.basename(file)));
+assert(existsSync(target),file+" broken link "+link);
+if(fragment&&target.endsWith(".html"))assert(read(target).includes('id="'+fragment+'"'),file+" broken fragment "+link);
+}
+}
+const app=read("assets/app.js");
+new vm.Script(app);new vm.Script(read("assets/ai-client.js"));new vm.Script(read("assets/ai-config.js"));
+class Element{
+constructor(tag="div"){this.tag=tag;this.children=[];this.listeners={};this._value=undefined;this._text="";this.disabled=false;this.hidden=false;this.attributes={};}
+get value(){return this._value??(this.tag==="select"?(this.children[0]?.value??""):"");}
+set value(v){this._value=v;}
+get textContent(){return this._text;}
+set textContent(v){this._text=v;this.children=[];}
+append(...items){this.children.push(...items);}
+replaceChildren(...items){this.children=items;if(this.tag==="select")this._value=undefined;}
+addEventListener(name,fn){this.listeners[name]=fn;}
+setAttribute(k,v){this.attributes[k]=v;}
+focus(){} scrollIntoView(){}
+}
+function environment(ids,search=""){
+const nodes={};
+for(const id of ids){const node=nodes[id]=new Element(id.includes("category")||id==="suggestion-template"?"select":"div");
+if(id.includes("category")){const placeholder=new Element("option");placeholder.value="";node.append(placeholder);}}
+const context={window:{KI_START_TEMPLATES:templates},document:{getElementById:id=>nodes[id]??null,createElement:tag=>new Element(tag)},location:{search,href:"https://example.test/spielwiese.html",hash:""},URL,URLSearchParams,navigator:{clipboard:{writeText:async()=>{}}},FormData:class{constructor(form){this.answers=form.answers;}get(key){return this.answers[key];}}};
+vm.createContext(context);vm.runInContext(app,context);
+return {nodes,context};
+}
+const library=environment(["prompt-results","prompt-category","prompt-search","prompt-count","copy-status","previous-page","next-page"]).nodes;
+assert.equal(library["prompt-results"].children.length,12);
+assert(library["prompt-count"].textContent.startsWith("80 von 80"));
+library["next-page"].listeners.click();assert(library["prompt-count"].textContent.includes("Seite 2"));
+library["prompt-search"].value="Python";library["prompt-search"].listeners.input();assert(library["prompt-count"].textContent.startsWith("1 von 80"));
+library["prompt-search"].value="zzzzzzz";library["prompt-search"].listeners.input();assert(library["next-page"].disabled&&library["previous-page"].disabled);
+library["prompt-search"].value="";library["prompt-category"].value="Lernen";library["prompt-category"].listeners.change();assert(library["prompt-count"].textContent.startsWith("8 von 80"));
+const play=environment(["practice-input","practice-feedback","check-prompt","clear-prompt","suggestion-category","suggestion-template","suggestion-count","use-suggestion"],"?vorlage="+templates[0].id);
+assert.equal(play.nodes["practice-input"].value,templates[0].prompt);
+assert.equal(play.nodes["suggestion-template"].children.length,80);
+play.nodes["practice-input"].value="Schreibe eine E-Mail";play.nodes["check-prompt"].listeners.click();
+assert(play.nodes["practice-feedback"].children[0].textContent.includes("Nachricht"));
+const check1=vm.runInContext('analysePrompt("Schreibe eine E-Mail")',play.context);
+const check2=vm.runInContext('analysePrompt("Erkläre Prozentrechnung für Anfänger")',play.context);
+assert.notEqual(JSON.stringify(check1.hints),JSON.stringify(check2.hints));
+play.nodes["clear-prompt"].listeners.click();assert.equal(play.nodes["practice-input"].value,"");
+const quiz=environment(["quiz-form","quiz-result"]).nodes;
+quiz["quiz-form"].answers={q1:"b",q2:"a",q3:"b"};
+quiz["quiz-form"].listeners.submit({preventDefault(){},currentTarget:quiz["quiz-form"]});
+assert.equal(quiz["quiz-result"].children[0].textContent,"3 von 3 Antworten richtig");
+quiz["quiz-form"].answers={q1:"a",q2:"b",q3:"a"};
+quiz["quiz-form"].listeners.submit({preventDefault(){},currentTarget:quiz["quiz-form"]});
+assert.equal(quiz["quiz-result"].children[0].textContent,"0 von 3 Antworten richtig");
+quiz["quiz-form"].listeners.reset();assert(quiz["quiz-result"].hidden);
+const client=read("assets/ai-client.js");
+function aiEnvironment(endpoint){
+const ids=["practice-input","ask-ai","cancel-ai","ai-answer","ai-status","ai-transfer","clear-prompt"];
+const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));
+const context={window:{KI_START_AI:{endpoint}},document:{getElementById:id=>nodes[id]},location:{href:"https://example.test/spielwiese.html"},URL,AbortController,setTimeout,clearTimeout,fetch:async()=>{throw Error("unexpected network");}};
+vm.createContext(context);vm.runInContext(client,context);return {nodes,context};
+}
+assert(aiEnvironment(null).nodes["ask-ai"].disabled);
+assert(aiEnvironment("http://insecure.test/ai").nodes["ask-ai"].disabled);
+const ai=aiEnvironment("https://api.example.test/ai.php");
+await ai.nodes["ask-ai"].listeners.click();assert(ai.nodes["ai-status"].textContent.includes("zuerst"));
+ai.nodes["practice-input"].value="Erkläre mir KI";
+await ai.nodes["ask-ai"].listeners.click();assert(ai.nodes["ai-status"].textContent.includes("Bestätige"));
+ai.nodes["ai-transfer"].checked=true;
+let sent;
+ai.context.fetch=async(url,options)=>{sent=JSON.parse(options.body);return {ok:true,headers:{get:()=>"application/json"},json:async()=>({answer:"<script>Kein HTML ausführen</script>",incomplete:false})};};
+await ai.nodes["ask-ai"].listeners.click();
+assert.equal(sent.prompt,"Erkläre mir KI");
+assert.equal(ai.nodes["ai-answer"].textContent,"<script>Kein HTML ausführen</script>");
+ai.context.fetch=async()=>({ok:false,status:429,headers:{get:()=>"application/json"},json:async()=>({})});
+await ai.nodes["ask-ai"].listeners.click();assert(ai.nodes["ai-status"].textContent.includes("Anfragelimit"));
+ai.nodes["clear-prompt"].listeners.click();assert(!ai.nodes["ai-transfer"].checked);
+console.log("Passed: local links, 80 templates, search, pagination, selection, tailored feedback, quiz, AI configuration, consent, rendering and error handling.");
