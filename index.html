@@ -204,19 +204,48 @@ footer a:hover{color:#c6ff00}
 a:focus-visible,footer a:focus-visible{outline:3px solid #c6ff00;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card:hover,.mainbutton:hover,.navbutton:hover{transform:none}}
 
+
+/* Interaktive Lernbereiche */
+section[id]{scroll-margin-top:110px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.workbench{background:#0e1322;border-block:1px solid #26304a}
+.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lesson,.prompt-card,.exercise-panel{padding:24px;border:1px solid #2a385d;border-radius:16px;background:#111522}
+.lesson summary{cursor:pointer;font-size:19px;font-weight:bold;color:#f4f6fc}
+.lesson p,.lesson li{color:#bac2d5;margin-top:12px}
+.lesson ul{padding-left:20px}
+.lesson .practice{padding:14px;border-left:3px solid #c6ff00;background:#192139}
+.controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.controls label{flex:1;min-width:190px}
+.controls input,.controls select,textarea{display:block;width:100%;margin-top:7px;background:#080a12;border:1px solid #69748e;border-radius:8px;color:#f4f6fc;padding:12px}
+textarea{min-height:180px;resize:vertical}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prompt-card small{color:#c6ff00}
+.prompt-card h3{margin:8px 0}
+.prompt-card p{color:#bac2d5;white-space:pre-wrap}
+.action{margin-top:16px;padding:10px 16px;border:1px solid #69748e;border-radius:8px;background:#192139;color:#f4f6fc}
+.action:hover{border-color:#c6ff00}
+.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.feedback-list{padding-left:22px;margin:16px 0;color:#d1dcff}
+.exercise-panel p{margin:12px 0;color:#bac2d5}
+#improved-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.status{min-height:28px;color:#c6ff00;margin-top:12px}
+.skip{position:absolute;left:12px;top:-100px;background:#c6ff00;color:#080a12;padding:12px;z-index:100}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #c6ff00;outline-offset:4px}
+@media(max-width:850px){.learning-grid,.practice-grid{grid-template-columns:1fr}}
+@media(max-width:550px){.prompt-grid{grid-template-columns:1fr}section{padding:55px 6%}header nav{flex-wrap:wrap;gap:12px}header{position:relative}}
+
 </style>
 </head>
 <body>
+<a class="skip" href="#lernen">Zum Inhalt springen</a>
 
 <header>
 <div class="logo">KI <span>START</span>
 <small>LERNEN. ANWENDEN. PROFITIEREN.</small></div>
-<nav>
-<a href="#start">Startseite</a>
-<a href="#lernen">Lernkurse</a>
-<a href="#tools">KI-Tools</a>
-<a href="#wissen">Wissen</a>
-</nav>
+<nav aria-label="Hauptnavigation"><a href="#lernpfad">Lernpfad</a><a href="#bibliothek">Prompt-Bibliothek</a><a href="#spielwiese">Übung</a><a href="#wissen">Über uns</a></nav>
 <a class="navbutton" href="#lernen">Jetzt starten →</a>
 </header>
 
@@ -259,25 +288,25 @@ a:focus-visible,footer a:focus-visible{outline:3px solid #c6ff00;outline-offset:
 <div class="icon">🧠</div>
 <h3>KI Grundlagen</h3>
 <p>Verstehe, was künstliche Intelligenz ist und wie sie funktioniert.</p>
-<a href="#wissen">Mehr erfahren →</a>
+<a href="#lernpfad">Lektion öffnen →</a>
 </div>
 <div class="card" id="tools">
 <div class="icon">🤖</div>
 <h3>KI-Tools</h3>
 <p>Entdecke hilfreiche Werkzeuge und lerne, sie richtig einzusetzen.</p>
-<a href="#wissen">Mehr erfahren →</a>
+<a href="#lernpfad">Lektion öffnen →</a>
 </div>
 <div class="card">
 <div class="icon">💻</div>
 <h3>KI im Alltag</h3>
 <p>Spare Zeit und erledige Aufgaben mit intelligenten Anwendungen.</p>
-<a href="#wissen">Mehr erfahren →</a>
+<a href="#lernpfad">Lektion öffnen →</a>
 </div>
 <div class="card">
 <div class="icon">📈</div>
 <h3>KI & neue Chancen</h3>
 <p>Entdecke neue Möglichkeiten für Beruf, Projekte und digitale Produkte.</p>
-<a href="#wissen">Mehr erfahren →</a>
+<a href="#lernpfad">Lektion öffnen →</a>
 </div>
 </div>
 </section>
@@ -298,6 +327,27 @@ a:focus-visible,footer a:focus-visible{outline:3px solid #c6ff00;outline-offset:
 <p>Die Zukunft wartet nicht. Entdecke jetzt, was künstliche Intelligenz möglich macht.</p>
 <a class="mainbutton" href="#lernen">KI START entdecken →</a>
 </div>
+
+<section class="workbench" id="lernpfad">
+<div class="sectionhead"><div class="tag">DEINE ERSTEN 30 MINUTEN</div><h2>Vom ersten Prompt zum brauchbaren Ergebnis</h2><p>Drei kurze Lektionen. Öffne eine Lektion und probiere die Aufgabe direkt aus.</p></div>
+<div class="learning-grid">
+<details class="lesson" open><summary>01 · KI verstehen</summary><p>Eine Text-KI erzeugt Antworten anhand erlernter Muster. Sie kann Ideen entwickeln und Texte strukturieren, aber auch überzeugend klingende Fehler machen.</p><ul><li>Prüfe Zahlen, Quellen und wichtige Aussagen.</li><li>Gib keine vertraulichen Firmen- oder Kundendaten ein.</li><li>Du entscheidest, ob das Ergebnis zur Aufgabe passt.</li></ul><p class="practice">Deine Aufgabe: Notiere eine wiederkehrende Schreibaufgabe, bei der du Zeit sparen möchtest.</p></details>
+<details class="lesson"><summary>02 · Klar beauftragen</summary><p>Ein guter Prompt enthält eine konkrete Aufgabe, den nötigen Kontext, das gewünschte Format und Kriterien für ein gutes Ergebnis.</p><p class="practice">Beispiel: „Schreibe eine freundliche Terminabsage für einen privaten Termin. Maximal 80 Wörter. Schlage einen Ersatztermin als Platzhalter vor und erfinde keinen Absagegrund.“</p><p>Deine Aufgabe: Ergänze bei deiner Schreibaufgabe Zielgruppe, Länge und Ton.</p></details>
+<details class="lesson"><summary>03 · Prüfen & verbessern</summary><p>Lies die Antwort wie einen ersten Entwurf. Fehlen Angaben? Ist der Ton passend? Sind Fakten belegt?</p><p class="practice">Folgeauftrag: „Kürze den Entwurf auf fünf Sätze. Entferne unbelegte Behauptungen und markiere fehlende Angaben mit [offen].“</p><p>Deine Aufgabe: Vergleiche beide Fassungen anhand von Klarheit, Richtigkeit und Nutzen.</p></details>
+</div></section>
+<section id="bibliothek">
+<div class="sectionhead"><div class="tag">KOPIEREN. ANPASSEN. AUSPROBIEREN.</div><h2>Deine Prompt-Bibliothek</h2><p>Vorlagen für Alltag, Beruf und erste eigene Projekte – alphabetisch sortiert.</p></div>
+<div class="controls"><label>Vorlagen durchsuchen<input id="prompt-search" type="search" placeholder="Zum Beispiel E-Mail oder Ideen"></label><label>Kategorie<select id="prompt-category"><option value="">Alle Kategorien</option><option>Alltag</option><option>Beruf</option><option>Lernen</option><option>Projekte</option></select></label></div>
+<p id="prompt-count" class="status" role="status"></p><div id="prompt-results" class="prompt-grid"></div>
+<noscript><p>Für Suche und Übungsfeedback aktiviere JavaScript. Die drei Lektionen oben kannst du auch ohne JavaScript lesen.</p></noscript>
+</section>
+<section class="workbench" id="spielwiese">
+<div class="sectionhead"><div class="tag">DIREKT ANWENDEN</div><h2>Mach deinen Prompt konkreter</h2><p>Lokaler Prompt-Check: regelbasiertes Feedback, keine KI-Antwort und keine Übertragung deiner Eingabe.</p></div>
+<div class="practice-grid"><div class="exercise-panel"><label for="practice-input">Dein Prompt</label><textarea id="practice-input" maxlength="6000" placeholder="Schreibe hier deinen Auftrag oder übernimm eine Vorlage aus der Bibliothek."></textarea><button type="button" class="mainbutton" id="check-prompt">Prompt prüfen →</button><button type="button" class="action" id="clear-prompt">Eingabe leeren</button><p>Die Eingabe wird nicht gespeichert und geht beim Neuladen verloren. Verwende trotzdem keine vertraulichen Daten.</p></div>
+<div class="exercise-panel" aria-live="polite" aria-atomic="true"><h3>Dein Feedback</h3><div id="practice-feedback"><p>Prüfe deinen Prompt und erhalte Hinweise zu Aufgabe, Kontext, Format und Qualitätskriterien.</p></div></div></div>
+</section>
+<section id="ausblick"><div class="sectionhead"><div class="tag">KI START WÄCHST</div><h2>Heute ausprobieren. Schritt für Schritt mehr lernen.</h2><p>Die ersten Inhalte sind frei zugänglich. Ein vollständiger Kurszugang per Einmalzahlung sowie persönliche Konten sind geplant. Ein Kauf ist derzeit noch nicht möglich.</p></div></section>
+
 </main>
 
 <footer>
@@ -305,5 +355,56 @@ a:focus-visible,footer a:focus-visible{outline:3px solid #c6ff00;outline-offset:
 <nav aria-label="Fußnavigation"><a href="#start">Startseite</a><a href="#wissen">Über KI START</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
 
+<script>
+const templates=[
+["Alltagsplanung","Alltag","Erstelle einen Wochenplan für [Haushalt und verfügbare Zeit]. Plane [Aufgaben] ein. Gib eine Tabelle mit Tag, Aufgabe und Dauer aus. Lass täglich einen Zeitpuffer und frage nach fehlenden Angaben."],
+["Angebot strukturieren","Projekte","Erstelle eine Gliederung für ein Angebot zu [Dienstleistung] für [Zielgruppe]. Gib Leistungsumfang, benötigte Kundendaten und offene Fragen als Liste aus. Erfinde keine Preise oder Leistungsversprechen."],
+["E-Mail formulieren","Beruf","Schreibe eine freundliche E-Mail an [Empfänger] zum Thema [Anliegen]. Ziel: [gewünschtes Ergebnis]. Maximal 120 Wörter mit Betreff. Nutze nur diese Fakten: [Fakten]. Markiere fehlende Angaben mit [offen]."],
+["Ideen bewerten","Projekte","Vergleiche diese drei Projektideen: [Ideen]. Zielgruppe: [Personen]. Zeitbudget: [Stunden pro Woche]. Gib eine Tabelle mit Nutzen, Aufwand, offenen Annahmen und einem kleinen Praxistest aus. Erfinde keine Nachfrage- oder Umsatzdaten."],
+["Lernplan erstellen","Lernen","Erstelle einen Lernplan für [Thema] für einen Anfänger. Ich habe [Minuten] pro Tag und möchte nach [Wochen] Folgendes können: [Ziel]. Gib pro Woche ein Lernziel, eine Übung und eine Prüffrage aus."],
+["Produktbeschreibung entwerfen","Projekte","Schreibe eine sachliche Produktbeschreibung für [Produkt] für [Zielgruppe]. Verwende ausschließlich diese Eigenschaften: [Fakten]. Gib eine Überschrift, drei Vorteile und einen Absatz mit maximal 100 Wörtern aus. Keine erfundenen Bewertungen oder Garantien."],
+["Text vereinfachen","Alltag","Vereinfache den folgenden Text für [Zielgruppe]. Erhalte die Bedeutung und kennzeichne unklare Stellen. Gib maximal fünf kurze Absätze aus. Text: [Text einfügen]."],
+["Wissen abfragen","Lernen","Frage mich zu [Thema] auf Anfängerniveau ab. Stelle jeweils nur eine Frage, warte auf meine Antwort und erkläre anschließend die Lösung in einfachen Worten. Beginne mit einer Frage zu [Teilgebiet]."]
+];
+const $=id=>document.getElementById(id);
+function renderTemplates(){
+const query=$("prompt-search").value.toLocaleLowerCase("de").trim();
+const category=$("prompt-category").value;
+const matches=templates.filter(t=>(!category||t[1]===category)&&t.join(" ").toLocaleLowerCase("de").includes(query));
+$("prompt-results").replaceChildren();
+$("prompt-count").textContent=matches.length+" Vorlagen gefunden";
+for(const t of matches){
+const card=document.createElement("article");card.className="prompt-card";
+const label=document.createElement("small");label.textContent=t[1];
+const heading=document.createElement("h3");heading.textContent=t[0];
+const p=document.createElement("p");p.textContent=t[2];
+const use=document.createElement("button");use.type="button";use.className="action";use.textContent="In der Übung verwenden →";
+use.addEventListener("click",()=>{$("practice-input").value=t[2];$("practice-feedback").replaceChildren();location.hash="spielwiese";$("practice-input").focus();});
+card.append(label,heading,p,use);$("prompt-results").append(card);
+}
+if(!matches.length){const p=document.createElement("p");p.textContent="Keine passende Vorlage. Probiere einen anderen Suchbegriff oder alle Kategorien.";$("prompt-results").append(p);}
+}
+$("prompt-search").addEventListener("input",renderTemplates);
+$("prompt-category").addEventListener("change",renderTemplates);
+$("clear-prompt").addEventListener("click",()=>{$("practice-input").value="";$("practice-feedback").textContent="Eingabe geleert. Du kannst einen neuen Prompt ausprobieren.";$("practice-input").focus();});
+$("check-prompt").addEventListener("click",()=>{
+const value=$("practice-input").value.trim();const box=$("practice-feedback");box.replaceChildren();
+if(!value){box.textContent="Gib zuerst einen Prompt ein oder wähle eine Vorlage aus der Bibliothek.";$("practice-input").focus();return;}
+const checks=[
+[/schreib|erstell|erklär|vergleich|fass|analys|plan|frage|vereinfach|prüf/i,"Aufgabe erkennbar.","Ergänze einen konkreten Auftrag, zum Beispiel: Erstelle, erkläre oder vergleiche."],
+[/zielgruppe|anfänger|empfänger|für |kontext|hintergrund/i,"Hinweis auf Zielgruppe oder Kontext gefunden.","Ergänze: Für wen ist die Antwort und wofür brauchst du sie?"],
+[/tabelle|liste|absatz|wörter|sätze|stichpunkt|format|gliederung/i,"Hinweis auf das Ausgabeformat gefunden.","Lege ein Format fest, zum Beispiel fünf Stichpunkte oder eine Tabelle."],
+[/keine |nur |maximal|prüf|markier|erfinde|kriter|sachlich|freundlich/i,"Qualitätsvorgabe gefunden.","Ergänze Grenzen: gewünschter Ton, Länge und Umgang mit fehlenden Fakten."]
+];
+const intro=document.createElement("p");intro.textContent="Diese Hinweise beruhen auf Schlüsselwörtern. Sie bewerten weder die fachliche Qualität noch garantieren sie ein gutes KI-Ergebnis.";
+const ul=document.createElement("ul");ul.className="feedback-list";
+checks.forEach(c=>{const li=document.createElement("li");li.textContent=(c[0].test(value)?"✓ "+c[1]:"→ "+c[2]);ul.append(li);});
+if(/\[[^\]]+\]/.test(value)){const li=document.createElement("li");li.textContent="→ Ersetze die Platzhalter in eckigen Klammern durch deine Angaben.";ul.append(li);}
+const h=document.createElement("h4");h.textContent="Möglicher nächster Zusatz";
+const p=document.createElement("p");p.textContent="Wenn Angaben fehlen, stelle zuerst Rückfragen. Trenne bekannte Fakten von Annahmen und markiere Unsicherheiten.";
+box.append(intro,ul,h,p);
+});
+renderTemplates();
+</script>
 </body>
 </html>
