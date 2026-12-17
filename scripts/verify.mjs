@@ -93,12 +93,13 @@ console.log("Passed: local links, 80 templates, search, pagination, selection, t
 
 const learningPages=["einstieg.html","ki-grundlagen.html","ki-tools.html","ki-alltag.html","ki-chancen.html"];
 for(const page of learningPages){
-assert(read("index.html").includes('href="'+page+'"'),"Home link missing: "+page);
+assert(read("plattform.html").includes('href="'+page+'"'),"Platform link missing: "+page);
 assert(read("lernpfad.html").includes('href="'+page+'"'),"Learning overview link missing: "+page);
 assert.equal((read(page).match(/<h1>/g)||[]).length,1,"Single page heading: "+page);
 assert(read(page).includes('href="lernpfad.html"'),"Return path missing: "+page);
 }
-assert.equal((read("index.html").match(/<section\b/g)||[]).length,1,"Home remains a compact overview");
+assert(read("index.html").includes('href="login.html"'),"Public homepage links to login");
+assert.equal((read("plattform.html").match(/<section\b/g)||[]).length,1,"Platform remains a compact overview");
 assert(!read("index.html").includes("<details"),"Lessons belong on their own pages");
 assert(!read("lernpfad.html").includes("<details"),"Learning overview has no full lessons");
 assert.equal((read("einstieg.html").match(/class="course-lesson"/g)||[]).length,4,"Intro provides four teaching chapters");
@@ -157,3 +158,6 @@ assert(read("ki-alltag.html").includes("30 + 15 + 10 + 5 = 60 Minuten"),"Plannin
 assert(read("ki-grundlagen.html").includes("Training · das Modell wird angepasst"),"Training is shown separately");
 assert(read("ki-grundlagen.html").includes("Anwendung · ein Auftrag wird bearbeitet"),"Application is shown separately");
 console.log("Passed: five local theme images, dimensions, alternatives and readable explanatory graphics.");
+
+assert(read("login.html").includes("<!--AUTH_FORM-->")&&read("login.html").includes("<fieldset disabled>"),"Static preview never accepts credentials");
+assert(read("index.html").includes("<!--ACCESS_STATUS-->"),"Static preview access status is explicit");

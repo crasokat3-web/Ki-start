@@ -366,3 +366,5 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
 /* Ausschließlich die ursprüngliche dunkle Farbvariante. */
 html{color-scheme:dark}
+
+.session-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 7%;background:#101526;border-bottom:1px solid #2a385d;color:#bac2d5;font-size:13px}.session-bar .action{margin:0;font-size:12px;padding:7px 12px}

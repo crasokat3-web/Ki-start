@@ -26,3 +26,17 @@ jobs:
         run: node scripts/visual-check.mjs
       - name: Original palette, Josefin Sans and 3D Earth
         run: node scripts/original-check.mjs
+      - name: PHP authentication and protected-content tests
+        run: |
+          php -l server/auth.php
+          php -l server/index.php
+          php -l server/create-user.php
+          python3 scripts/auth-check.py
+      - name: Build clean hosting package
+        run: python3 scripts/build-server.py --output dist-server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ki-start-server
+          path: dist-server/
+          include-hidden-files: true
+          retention-days: 7
