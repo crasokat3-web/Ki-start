@@ -4,7 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import assert from "node:assert/strict";
 const root=resolve(".");
-const mime={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".ttf":"font/ttf",".png":"image/png"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".ttf":"font/ttf",".png":"image/png",".svg":"image/svg+xml"};
 const server=createServer(async(req,res)=>{
 try{
 const pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
@@ -38,6 +38,19 @@ const state=await page.evaluate(()=>{
 const body=getComputedStyle(document.body),button=document.querySelector(".mainbutton"),buttonStyle=button?getComputedStyle(button):null;
 return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded:[...document.fonts].some(f=>f.family.replace(/"/g,"")==="Josefin Sans"&&f.status==="loaded"),bg:body.backgroundColor,fg:body.color,width:document.documentElement.scrollWidth,viewport:innerWidth,button:buttonStyle?{fg:buttonStyle.color,bg:buttonStyle.backgroundColor}:null};
 });
+
+if(file==="index.html"){
+const earth=await page.locator(".weltkugel").evaluate(async el=>{
+const style=getComputedStyle(el),rect=el.getBoundingClientRect();
+const url=style.backgroundImage.match(/url\\(["']?(.*?)["']?\\)/)?.[1];
+const loaded=await new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>0);img.onerror=()=>resolve(false);img.src=url;});
+return {width:rect.width,height:rect.height,duration:style.animationDuration,loaded};
+});
+assert.equal(earth.width,220,"Compact 220px globe");
+assert.equal(earth.height,220,"Round globe proportions");
+assert.equal(earth.duration,"14s","Rotation matches supplied design");
+assert(earth.loaded,"Local globe texture loads in "+design);
+}
 assert.equal(state.theme,design,file+" selected design");
 assert(state.font.includes("Josefin Sans")&&state.loaded,file+" self-hosted Josefin Sans is loaded");
 assert(state.width<=state.viewport+1,file+" layout overflow at "+width+" in "+design+": "+JSON.stringify(state));
@@ -51,6 +64,12 @@ console.log(file+" at "+width+"px: both themes, local font, layout and key text 
 assert.equal(externalFonts.length,0,"No external font service requests");
 await context.close();
 }
+
+const motionContext=await browser.newContext({reducedMotion:"reduce"});
+const motionPage=await motionContext.newPage();
+await motionPage.goto(base+"index.html");
+assert.equal(await motionPage.locator(".weltkugel").evaluate(el=>getComputedStyle(el).animationName),"none","Reduced-motion preference respected");
+await motionContext.close();
 const context=await browser.newContext();
 const page=await context.newPage();
 await page.goto(base+"index.html?design=original");

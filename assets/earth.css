@@ -1,0 +1,26 @@
+/* Weltkugel nach dem CSS-Entwurf: 220px, lokale Karte, 14s Drehzeit. */
+.hero .visual{height:300px;min-width:0;transform:none}
+.earth-visual{margin:0;display:grid;justify-items:center;gap:24px;max-width:100%}
+.weltkugel{
+width:220px;height:220px;max-width:100%;border-radius:50%;
+background-color:#173d79;
+background-image:url("images/earth-original.svg");
+background-size:440px 220px;background-repeat:repeat-x;
+box-shadow:inset -25px -15px 40px rgba(0,0,0,.8),0 0 25px rgba(56,189,248,.4);
+animation:drehen 14s linear infinite
+}
+@keyframes drehen{from{background-position:0 0}to{background-position:440px 0}}
+.earth-visual figcaption{text-align:center;font-size:15px;line-height:1.55;font-weight:600;letter-spacing:.7px;color:#c6ff00}
+.earth-visual figcaption span{display:block;color:#aab1c2;font-size:12px;font-weight:400;letter-spacing:.2px;margin-top:5px}
+.hero h1{font-size:clamp(36px,4.8vw,60px);line-height:1.15;letter-spacing:-.4px;font-weight:500}
+.hero p{font-size:17px;line-height:1.75}
+.hero .tag{font-size:11px;letter-spacing:1.5px}
+html[data-theme="warm"] .weltkugel{
+background-color:#56664c;background-image:url("images/earth-warm.svg");
+box-shadow:inset -25px -15px 40px rgba(25,19,12,.75),0 8px 26px rgba(91,62,38,.22)
+}
+html[data-theme="warm"] .earth-visual figcaption{color:#46513e}
+html[data-theme="warm"] .earth-visual figcaption span{color:#66574b}
+@media(max-width:850px){.hero .visual{height:290px}.hero h1{font-size:clamp(36px,7vw,52px)}}
+@media(max-width:550px){.hero .visual{height:290px}.hero h1{font-size:36px}.hero p{font-size:16px}.earth-visual figcaption{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.weltkugel{animation:none}}
