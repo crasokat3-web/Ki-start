@@ -157,6 +157,9 @@ padding:30px 7%;display:flex;justify-content:space-between;
 flex-wrap:wrap;gap:15px;color:#8499b7;font-size:13px
 }
 footer a{margin-left:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer nav a{margin-left:0}
+footer a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 @media(max-width:850px){
 nav{gap:12px}nav a{font-size:12px}
 .cards{grid-template-columns:repeat(2,1fr)}
@@ -285,7 +288,7 @@ footer{flex-direction:column;text-align:center}
 
 <footer>
 <div>© 2026 KI START – Lernen. Anwenden. Profitieren.</div>
-<div><a href="#start">Startseite</a><a href="#wissen">Über KI START</a></div>
+<nav aria-label="Fußnavigation"><a href="#start">Startseite</a><a href="#wissen">Über KI START</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
 
 </body>
