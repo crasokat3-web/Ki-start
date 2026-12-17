@@ -237,6 +237,15 @@ textarea{min-height:180px;resize:vertical}
 @media(max-width:850px){.learning-grid,.practice-grid{grid-template-columns:1fr}}
 @media(max-width:550px){.prompt-grid{grid-template-columns:1fr}section{padding:55px 6%}header nav{flex-wrap:wrap;gap:12px}header{position:relative}}
 
+
+#quiz-form{max-width:820px;margin:auto}
+#quiz-form fieldset{margin-bottom:20px;min-width:0}
+#quiz-form legend{padding:0 8px;font-weight:bold}
+#quiz-form label{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:8px;cursor:pointer}
+#quiz-form label:hover{background:#192139}
+#quiz-form input{margin-top:7px;accent-color:#c6ff00;flex-shrink:0}
+#quiz-result{max-width:820px;margin:24px auto 0}
+#quiz-result[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -246,7 +255,7 @@ textarea{min-height:180px;resize:vertical}
 <div class="logo">KI <span>START</span>
 <small>LERNEN. ANWENDEN. PROFITIEREN.</small></div>
 <nav aria-label="Hauptnavigation"><a href="#lernpfad">Lernpfad</a><a href="#bibliothek">Prompt-Bibliothek</a><a href="#spielwiese">Übung</a><a href="#wissen">Über uns</a></nav>
-<a class="navbutton" href="#lernen">Jetzt starten →</a>
+<a class="navbutton" href="#lernpfad">Jetzt starten →</a>
 </header>
 
 <main>
@@ -255,7 +264,7 @@ textarea{min-height:180px;resize:vertical}
 <div class="tag">DEINE ZUKUNFT BEGINNT MIT KI</div>
 <h1>Entdecke die Welt der <span>künstlichen Intelligenz.</span></h1>
 <p>Verstehe KI. Nutze KI. Profitiere von KI. Lerne Schritt für Schritt, wie du künstliche Intelligenz für deinen Alltag, deinen Beruf und deine persönlichen Projekte einsetzen kannst.</p>
-<a class="mainbutton" href="#lernen">Jetzt entdecken →</a>
+<a class="mainbutton" href="#lernpfad">Mit Lektion 1 starten →</a>
 <a class="secondary" href="#wissen">Mehr erfahren</a>
 </div>
 <div class="visual">
@@ -346,6 +355,37 @@ textarea{min-height:180px;resize:vertical}
 <div class="practice-grid"><div class="exercise-panel"><label for="practice-input">Dein Prompt</label><textarea id="practice-input" maxlength="6000" placeholder="Schreibe hier deinen Auftrag oder übernimm eine Vorlage aus der Bibliothek."></textarea><button type="button" class="mainbutton" id="check-prompt">Prompt prüfen →</button><button type="button" class="action" id="clear-prompt">Eingabe leeren</button><p>Die Eingabe wird nicht gespeichert und geht beim Neuladen verloren. Verwende trotzdem keine vertraulichen Daten.</p></div>
 <div class="exercise-panel" aria-live="polite" aria-atomic="true"><h3>Dein Feedback</h3><div id="practice-feedback"><p>Prüfe deinen Prompt und erhalte Hinweise zu Aufgabe, Kontext, Format und Qualitätskriterien.</p></div></div></div>
 </section>
+
+<section id="prompt-vergleich">
+<div class="sectionhead"><div class="tag">DEN UNTERSCHIED ERKENNEN</div><h2>Aus einer vagen Idee wird ein klarer Auftrag</h2><p>Beispiel: eine E-Mail zur Terminverschiebung. Die Texte sind redaktionelle Beispiele.</p></div>
+<div class="practice-grid">
+<article class="exercise-panel"><h3>Vorher: zu wenig Orientierung</h3><p>„Schreib eine E-Mail wegen meinem Termin.“</p><p>Es fehlen Empfänger, Anlass, gewünschter Ton und die Information, welcher Termin verschoben werden soll.</p></article>
+<article class="exercise-panel"><h3>Nachher: konkret und prüfbar</h3><p id="example-prompt">Schreibe eine freundliche E-Mail an [Empfänger]. Ich möchte meinen Termin am [Datum] verschieben. Bitte um einen Ersatztermin in [Zeitraum]. Maximal 80 Wörter mit Betreff. Erfinde keinen Grund und markiere fehlende Angaben mit [offen].</p><button class="action" type="button" id="use-example">Diesen Prompt ausprobieren →</button></article>
+</div></section>
+<section class="workbench" id="wissenstest">
+<div class="sectionhead"><div class="tag">KURZER SELBSTCHECK</div><h2>Was hast du schon mitgenommen?</h2><p>Drei Fragen zu den Einstiegslektionen. Deine Antworten bleiben nur bis zum Neuladen erhalten.</p></div>
+<form id="quiz-form">
+<fieldset class="exercise-panel"><legend>1 · Wie gehst du mit einer überzeugend klingenden KI-Antwort um?</legend>
+<label><input type="radio" name="q1" value="a" required> Ich übernehme sie, wenn sie professionell formuliert ist.</label>
+<label><input type="radio" name="q1" value="b"> Ich prüfe wichtige Fakten und Aussagen vor der Verwendung.</label></fieldset>
+<fieldset class="exercise-panel"><legend>2 · Welcher Auftrag gibt der KI mehr Orientierung?</legend>
+<label><input type="radio" name="q2" value="a" required> Erstelle fünf einfache Übungsaufgaben zu Prozentrechnung für Anfänger, mit Lösungen.</label>
+<label><input type="radio" name="q2" value="b"> Mach etwas mit Mathe.</label></fieldset>
+<fieldset class="exercise-panel"><legend>3 · Welche Daten eignen sich für eine erste Übung?</legend>
+<label><input type="radio" name="q3" value="a" required> Eine vollständige vertrauliche Kundenliste.</label>
+<label><input type="radio" name="q3" value="b"> Ausgedachte Beispieldaten ohne Bezug zu echten Personen.</label></fieldset>
+<button class="mainbutton" type="submit">Antworten prüfen →</button>
+<button class="action" type="reset">Neu beginnen</button>
+</form><div id="quiz-result" class="exercise-panel" role="status" hidden></div>
+</section>
+<section id="fragen">
+<div class="sectionhead"><div class="tag">GUT ZU WISSEN</div><h2>Fragen zu deinem Einstieg</h2></div>
+<div class="learning-grid">
+<details class="lesson"><summary>Brauche ich Vorkenntnisse?</summary><p>Nein. Beginne mit den drei Lektionen, passe anschließend eine Vorlage an und prüfe deinen Prompt in der Übung.</p></details>
+<details class="lesson"><summary>Antwortet hier eine echte KI?</summary><p>Der Prompt-Check untersucht deine Eingabe mit einfachen Regeln. Er erzeugt keine KI-Antwort. Die Vorlagen kannst du in einem KI-Werkzeug deiner Wahl verwenden; beachte dessen Datenschutz- und Nutzungsbedingungen.</p></details>
+<details class="lesson"><summary>Kann ich damit Geld verdienen?</summary><p>Die Inhalte helfen dir, Aufgaben und eigene Projekte zu bearbeiten. Einnahmen sind nicht garantiert. Teste eine Projektidee zunächst mit einem kleinen Beispiel und prüfe, ob sie für deine Zielgruppe nützlich ist.</p></details>
+</div></section>
+
 <section id="ausblick"><div class="sectionhead"><div class="tag">KI START WÄCHST</div><h2>Heute ausprobieren. Schritt für Schritt mehr lernen.</h2><p>Die ersten Inhalte sind frei zugänglich. Ein vollständiger Kurszugang per Einmalzahlung sowie persönliche Konten sind geplant. Ein Kauf ist derzeit noch nicht möglich.</p></div></section>
 
 </main>
@@ -405,6 +445,28 @@ const p=document.createElement("p");p.textContent="Wenn Angaben fehlen, stelle z
 box.append(intro,ul,h,p);
 });
 renderTemplates();
+
+$("use-example").addEventListener("click",()=>{
+$("practice-input").value=$("example-prompt").textContent;
+$("practice-feedback").textContent="Beispiel übernommen. Ersetze die Platzhalter durch deine Angaben.";
+location.hash="spielwiese";$("practice-input").focus();
+});
+$("quiz-form").addEventListener("submit",event=>{
+event.preventDefault();
+const answers=new FormData(event.currentTarget);
+const questions=[
+["q1","b","Wichtige Fakten prüfen: Auch eine sichere Formulierung kann Fehler enthalten."],
+["q2","a","Eine konkrete Aufgabe mit Zielgruppe und Format erleichtert die Beurteilung des Ergebnisses."],
+["q3","b","Für Übungen eignen sich ausgedachte Daten. Vertrauliche Informationen gehören nicht in öffentliche KI-Werkzeuge."]
+];
+let score=0;const list=document.createElement("ul");list.className="feedback-list";
+questions.forEach((q,index)=>{const correct=answers.get(q[0])===q[1];if(correct)score++;const li=document.createElement("li");li.textContent=(index+1)+": "+(correct?"Richtig. ":"Noch einmal ansehen. ")+q[2];list.append(li);});
+const result=$("quiz-result");result.replaceChildren();
+const heading=document.createElement("h3");heading.textContent=score+" von 3 Antworten richtig";
+result.append(heading,list);result.hidden=false;
+});
+$("quiz-form").addEventListener("reset",()=>{$("quiz-result").replaceChildren();$("quiz-result").hidden=true;});
+
 </script>
 </body>
 </html>
