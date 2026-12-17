@@ -42,7 +42,7 @@ return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded
 if(file==="index.html"){
 const earth=await page.locator(".weltkugel").evaluate(async el=>{
 const style=getComputedStyle(el),rect=el.getBoundingClientRect();
-const url=style.backgroundImage.match(/url\\(["']?(.*?)["']?\\)/)?.[1];
+const url=style.backgroundImage.slice(4,-1).replace(/^["\']|["\']$/g,"");
 const loaded=await new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>0);img.onerror=()=>resolve(false);img.src=url;});
 return {width:rect.width,height:rect.height,duration:style.animationDuration,loaded};
 });
