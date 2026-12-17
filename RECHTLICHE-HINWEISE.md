@@ -2,9 +2,10 @@
 
 Die HTML-Dateien sind Entwürfe. Der Branch wird nicht automatisch veröffentlicht.
 
-Bestätigt: Betreiber Christian Rasokat und Alexander Händel GbR; Im Dorfe 53, 99518 Niedertrebra; crasokat3@gmail.com. Aktuelles Hosting: GitHub Pages. Haendel-IT ist nur geplant. Keine aktiven Konten, Formulare, Zahlungen oder Tracker im geprüften index.html.
+Korrektur durch Christian: Die Christian Rasokat und Alexander Händel GbR ist bislang nur geplant. Die Entwürfe kennzeichnen dies ausdrücklich. Vorgesehene Betreiberangaben: Im Dorfe 53, 99518 Niedertrebra; crasokat3@gmail.com. Aktuelles Hosting: GitHub Pages. Haendel-IT ist nur geplant. Keine aktiven Konten, Formulare, Zahlungen oder Tracker im geprüften index.html.
 
 Vor Veröffentlichung klären:
+- Aktuelle tatsächliche Betreiber benennen oder Gründung der vorgesehenen GbR bestätigen; die geplante Gesellschaft nicht als bereits bestehend darstellen.
 - Bestätigt durch Christian: Die Gesellschafter vertreten die GbR gemeinsam; im Impressum eingetragen.
 - Sofern vorhanden: Gesellschaftsregister, Registernummer, USt-IdNr./Wirtschafts-Identifikationsnummer ergänzen. Keine Steuernummer veröffentlichen.
 - Etwaige journalistisch-redaktionelle Inhalte und daraus folgende zusätzliche Verantwortlichenangaben prüfen.
