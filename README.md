@@ -4,7 +4,12 @@ Mehrseitige Lernplattform für KI-Einsteiger, veröffentlicht über GitHub Pages
 
 ## Seiten
 - index.html: kompakte Startseite
-- lernpfad.html: drei Einstiegslektionen
+- lernpfad.html: kompakte Übersicht der Lernbereiche
+- einstieg.html: drei Einstiegslektionen
+- ki-grundlagen.html: Grundlagen und Grenzen
+- ki-tools.html: Werkzeugarten und Auswahlkriterien
+- ki-alltag.html: praktische Alltagsbeispiele
+- ki-chancen.html: eigene Ideen und kleine Projekttests
 - bibliothek.html: Suche, Kategorien und Blättern durch 80 Prompt-Vorlagen
 - vorlagen.html: vollständige Vorlagenliste ohne JavaScript
 - uebungen.html: Prompt-Vergleich und Wissenstest

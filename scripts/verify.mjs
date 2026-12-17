@@ -90,3 +90,16 @@ ai.context.fetch=async()=>({ok:false,status:429,headers:{get:()=>"application/js
 await ai.nodes["ask-ai"].listeners.click();assert(ai.nodes["ai-status"].textContent.includes("Anfragelimit"));
 ai.nodes["clear-prompt"].listeners.click();assert(!ai.nodes["ai-transfer"].checked);
 console.log("Passed: local links, 80 templates, search, pagination, selection, tailored feedback, quiz, AI configuration, consent, rendering and error handling.");
+
+const learningPages=["einstieg.html","ki-grundlagen.html","ki-tools.html","ki-alltag.html","ki-chancen.html"];
+for(const page of learningPages){
+assert(read("index.html").includes('href="'+page+'"'),"Home link missing: "+page);
+assert(read("lernpfad.html").includes('href="'+page+'"'),"Learning overview link missing: "+page);
+assert.equal((read(page).match(/<h1>/g)||[]).length,1,"Single page heading: "+page);
+assert(read(page).includes('href="lernpfad.html"'),"Return path missing: "+page);
+}
+assert.equal((read("index.html").match(/<section\b/g)||[]).length,1,"Home remains a compact overview");
+assert(!read("index.html").includes("<details"),"Lessons belong on their own pages");
+assert(!read("lernpfad.html").includes("<details"),"Learning overview has no full lessons");
+assert.equal((read("einstieg.html").match(/<details/g)||[]).length,3,"Intro preserves the three lessons");
+console.log("Passed: five dedicated learning pages, overview links and compact home.");
