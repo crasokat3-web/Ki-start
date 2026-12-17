@@ -4,7 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import assert from "node:assert/strict";
 const root=resolve(".");
-const mime={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".ttf":"font/ttf",".png":"image/png",".svg":"image/svg+xml"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".ttf":"font/ttf",".png":"image/png",".svg":"image/svg+xml",".jpg":"image/jpeg"};
 const server=createServer(async(req,res)=>{
 try{
 const pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
@@ -15,7 +15,7 @@ const bytes=await readFile(file);res.writeHead(200,{"Content-Type":mime[extname(
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+"/";
-const browser=await chromium.launch();
+const browser=await chromium.launch({args:["--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 const pages=(await readdir(".")).filter(f=>f.endsWith(".html"));
 function contrast(a,b){
 const luminance=value=>{
@@ -40,16 +40,14 @@ return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded
 });
 
 if(file==="index.html"){
-const earth=await page.locator(".weltkugel").evaluate(async el=>{
-const style=getComputedStyle(el),rect=el.getBoundingClientRect();
-const url=style.backgroundImage.slice(4,-1).replace(/^["\']|["\']$/g,"");
-const loaded=await new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>0);img.onerror=()=>resolve(false);img.src=url;});
-return {width:rect.width,height:rect.height,duration:style.animationDuration,loaded};
-});
-assert.equal(earth.width,220,"Compact 220px globe");
-assert.equal(earth.height,220,"Round globe proportions");
-assert.equal(earth.duration,"14s","Rotation matches supplied design");
-assert(earth.loaded,"Local globe texture loads in "+design);
+await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
+assert.equal(await page.locator("#earth-stage").getAttribute("data-engine"),"webgl","True WebGL globe is rendered");
+const box=await page.locator("#earth-stage canvas").boundingBox();
+assert(box.width<=261&&box.height<=261,"3D globe remains compact");
+const before=await page.locator("#earth-stage").getAttribute("data-motion");
+await page.locator("#earth-pause").click();
+assert.notEqual(await page.locator("#earth-stage").getAttribute("data-motion"),before,"Rotation can be paused or resumed");
+await page.locator("#earth-reset").click();
 }
 assert.equal(state.theme,design,file+" selected design");
 assert(state.font.includes("Josefin Sans")&&state.loaded,file+" self-hosted Josefin Sans is loaded");
@@ -68,7 +66,8 @@ await context.close();
 const motionContext=await browser.newContext({reducedMotion:"reduce"});
 const motionPage=await motionContext.newPage();
 await motionPage.goto(base+"index.html");
-assert.equal(await motionPage.locator(".weltkugel").evaluate(el=>getComputedStyle(el).animationName),"none","Reduced-motion preference respected");
+await motionPage.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
+assert.equal(await motionPage.locator("#earth-stage").getAttribute("data-motion"),"paused","Reduced-motion preference respected by 3D globe");
 await motionContext.close();
 const context=await browser.newContext();
 const page=await context.newPage();

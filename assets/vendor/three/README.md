@@ -1,0 +1,1 @@
+# Three.js r187\n\nUnveränderte Quelldateien und Erdtextur aus https://github.com/mrdoob/three.js/tree/r187.\nLizenz: LICENSE.txt. Die Erdtextur liegt in assets/images/earth-atmosphere.jpg.\nAlle Dateien werden lokal ausgeliefert; keine externen CDN-Verbindungen.\n
