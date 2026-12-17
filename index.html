@@ -67,32 +67,15 @@ padding:14px 25px;border-radius:30px;margin-left:12px;
 height:390px;display:flex;align-items:center;
 justify-content:center;position:relative
 }
-.orbit{
-width:290px;height:290px;border-radius:50%;
-border:2px solid #00c8ff88;
-box-shadow:0 0 45px #087eff66,inset 0 0 50px #087eff44;
-display:flex;align-items:center;justify-content:center;
-position:relative;
-background:radial-gradient(circle,#163c75,#07152d 65%)
-}
-.orbit:before,.orbit:after{
-content:"";position:absolute;border:1px solid #8b4dff99;
-border-radius:50%;width:360px;height:140px;
-transform:rotate(35deg)
-}
-.orbit:after{transform:rotate(-35deg);border-color:#00c8ff99}
-.core{text-align:center;z-index:2}
-.core .symbol{font-size:100px;color:#39dfff;text-shadow:0 0 30px #00c8ff}
-.core strong{display:block;font-size:23px;letter-spacing:3px}
-.core small{color:#8edfff}
-/* Planet-Animation */
-.orbit{animation:float 6s ease-in-out infinite}
-.orbit:before{animation:ring1 12s linear infinite}
-.orbit:after{animation:ring2 18s linear infinite}
-@keyframes float{50%{transform:translateY(-14px);box-shadow:0 0 70px #087effaa,inset 0 0 60px #087eff66}}
-@keyframes ring1{from{transform:rotate(35deg)}to{transform:rotate(395deg)}}
-@keyframes ring2{from{transform:rotate(-35deg)}to{transform:rotate(-395deg)}}
-@media(prefers-reduced-motion:reduce){.orbit,.orbit:before,.orbit:after{animation:none}}
+/* Rotierende Weltkugel: lokale SVG-Karte ohne externe Ressourcen */
+.globe{width:290px;height:290px;position:relative;border-radius:50%;border:1px solid #6be6ff;isolation:isolate;box-shadow:0 0 24px #00c8ff55,0 0 80px #087eff44}
+.globe-surface{position:absolute;inset:0;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 30% 28%,#185b9b,#082c58 60%,#030f25)}
+.globe-map{position:absolute;inset:0 auto 0 0;width:400%;height:100%;max-width:none;animation:earth-turn 32s linear infinite}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 28% 25%,#d1ffff22,transparent 42%),linear-gradient(100deg,transparent 30%,#01081788 80%,#010817dd);box-shadow:inset 9px 0 17px #76eaff55,inset -15px -8px 26px #010817bb}
+.globe-grid{position:absolute;inset:0;width:100%;height:100%;opacity:.25;pointer-events:none}
+.globe-caption{position:absolute;bottom:-38px;left:0;right:0;text-align:center;font-size:11px;font-weight:bold;letter-spacing:4px;color:#8edfff}
+@keyframes earth-turn{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.globe-map{animation:none}}
 
 .float{
 position:absolute;background:#102747;
@@ -178,9 +161,7 @@ h1{font-size:43px}
 .hero p{font-size:16px}
 .secondary{margin:12px 0 0}
 .visual{height:270px;transform:scale(.85)}
-.orbit{width:230px;height:230px}
-.orbit:before,.orbit:after{width:280px;height:110px}
-.core .symbol{font-size:75px}
+.globe{width:230px;height:230px}
 .float{font-size:11px;padding:8px}
 .cards{grid-template-columns:1fr}
 .sectionhead h2{font-size:29px}
@@ -214,13 +195,11 @@ footer{flex-direction:column;text-align:center}
 <a class="secondary" href="#wissen">Mehr erfahren</a>
 </div>
 <div class="visual">
-<div class="orbit">
-<div class="core">
-<div class="symbol">✳</div>
-<strong>KI START</strong>
-<small>INTELLIGENT IN DIE ZUKUNFT</small>
-</div>
-</div>
+<div class="globe" role="img" aria-label="Langsam rotierende, stilisierte Weltkugel mit türkis, blau und violett hervorgehobenen Kontinenten">
+<div class="globe-surface">
+<svg class="globe-map" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><g id="earth-continents" stroke="#c1ffff" stroke-width=".7" stroke-linejoin="round"><path fill="#43e4d4" d="M35 55L65 32 102 37 130 27 161 44 175 66 150 82 139 103 116 113 108 135 89 128 78 111 60 100 48 78Z M108 132L125 141 140 146 150 162 141 168 124 157Z"/><path fill="#7bfff0" d="M169 25L194 14 216 27 207 49 187 67 172 51Z"/><path fill="#27c8c0" d="M146 164L169 163 186 181 200 191 194 216 180 230 174 253 158 280 148 259 144 232 131 212 130 187Z"/><path fill="#a6a0ff" d="M289 64L305 48 314 52 312 70 322 77 315 89 301 88 292 100 280 92 286 81 277 76Z M287 43L296 33 303 38 298 53Z"/><path fill="#4de1b5" d="M286 101L312 97 336 111 345 133 332 152 323 177 308 199 296 179 289 154 274 137 274 116Z M344 181L349 171 352 188 347 203 342 197Z"/><path fill="#62b9ff" d="M321 76L333 55 361 39 395 35 420 43 452 37 489 52 509 76 493 91 473 95 460 114 439 106 427 127 413 136 407 157 396 145 385 124 371 128 357 108 338 103Z M427 145L442 157 450 177 438 169Z M471 117L478 105 481 121 476 134Z M452 184L476 188 492 197 476 201 457 195Z"/><path fill="#ac8cff" d="M478 215L504 202 531 213 541 235 523 249 499 244 481 250 471 234Z M540 260L548 252 551 265 543 274Z"/><path fill="#88cddd" d="M10 294L70 288 130 291 190 285 250 291 310 286 370 292 430 285 490 291 550 287 590 294 590 300 10 300Z"/></g></defs><use href="#earth-continents"/><use href="#earth-continents" x="600"/></svg>
+<svg class="globe-grid" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><g fill="none" stroke="#75deff" stroke-width="1"><circle cx="150" cy="150" r="149"/><ellipse cx="150" cy="150" rx="60" ry="149"/><ellipse cx="150" cy="150" rx="118" ry="149"/><path d="M1 150H299M17 85Q150 110 283 85M17 215Q150 190 283 215M51 40Q150 62 249 40M51 260Q150 238 249 260"/></g></svg>
+</div><div class="globe-caption" aria-hidden="true">KI VERBINDET WELTEN</div></div>
 <div class="float f1">✦ Künstliche Intelligenz</div>
 <div class="float f2">⚡ Neue Möglichkeiten</div>
 <div class="float f3">◈ Digitales Wissen</div>
