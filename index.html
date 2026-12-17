@@ -441,7 +441,7 @@ const profiles=[
 ];
 const p=profiles.find(p=>p.pattern.test(value))||{name:"Allgemeiner Auftrag",question:"Welches konkrete Ergebnis brauchst du und in welchem Zusammenhang?",format:"Lege ein passendes Ausgabeformat und einen gewünschten Umfang fest.",quality:"Kennzeichne fehlende Informationen und stelle bei Bedarf Rückfragen.",context:/zielgruppe|kontext|hintergrund|anfänger|empfänger/i};
 const task=value.match(/\b(schreib\w*|erstell\w*|erklär\w*|vergleich\w*|analysier\w*|plane|planen|fasse|fass|prüf\w*|entwick\w*|vereinfach\w*|übersetz\w*|zeichn\w*|generier\w*|berechn\w*)\b[^.!?\n]*/i);
-const format=value.match(/\b(tabelle\w*|liste\w*|stichpunkt\w*|absätz\w*|absatz|gliederung|json|\d+\s*(?:wörter|sätze|zeilen|punkte))\b/i);
+const format=value.match(/\b(tabelle\w*|liste\w*|stichpunkt\w*|absätz\w*|absatz|gliederung|json|betreff|\d+\s*(?:wörtern?|sätzen?|zeilen|punkten?))\b/i);
 const limit=value.match(/\b(maximal|minimal|höchstens|mindestens|ohne|keine?|nur|freundlich|sachlich|formell|locker)\b[^.!?\n]*/i);
 const placeholders=[...value.matchAll(/\[[^\]\n]+\]/g)].map(m=>m[0]);
 const strengths=[],hints=[],additions=[];
@@ -450,7 +450,7 @@ else{hints.push("In "+quote(value)+" fehlt ein eindeutiger Arbeitsauftrag. "+p.q
 if(p.context.test(value))strengths.push("Für den Bereich „"+p.name+" sind bereits Hinweise zum Kontext enthalten.");
 else{hints.push(p.question);additions.push("Kontext und Zielgruppe: [passende Angaben ergänzen].");}
 if(format)strengths.push("Das Format ist mit "+quote(format[0])+" bereits eingegrenzt.");
-else{hints.push("Für deinen Bereich „"+p.name+" passt zum Beispiel: "+p.format);additions.push(p.format);}
+else{hints.push("Für deinen Bereich „"+p.name+"“ passt zum Beispiel: "+p.format);additions.push(p.format);}
 if(limit)strengths.push("Deine Vorgabe "+quote(limit[0])+" begrenzt das Ergebnis.");
 else{hints.push(p.quality);additions.push(p.quality);}
 if(placeholders.length)hints.unshift("Fülle diese Platzhalter aus: "+[...new Set(placeholders)].join(", ")+".");
