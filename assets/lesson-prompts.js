@@ -1,0 +1,74 @@
+"use strict";
+window.KI_START_LESSON_PROMPTS={
+  "einstieg-1": {
+    "title": "Aus „Schreib mir etwas“ einen Auftrag machen",
+    "prompt": "Schreibe eine freundliche Terminabsage an Tom. Unser privater Termin am Dienstag muss verschoben werden. Bitte um einen Ersatztermin nächste Woche. Maximal 70 Wörter. Erfinde keinen Absagegrund und kein genaues Ersatzdatum."
+  },
+  "einstieg-2": {
+    "title": "Einen erfundenen Grund erkennen",
+    "prompt": "Überarbeite diesen Entwurf: „Hallo Tom, wegen meiner Nachtschicht kann ich Dienstag nicht kommen. Donnerstag um 18 Uhr passt mir.“ Bekannte Fakten: Der Termin am Dienstag wird verschoben, ein Ersatztermin soll nächste Woche gefunden werden. Entferne den erfundenen Grund und die nicht vereinbarte feste Uhrzeit. Schreibe freundlich und kurz."
+  },
+  "einstieg-3": {
+    "title": "Zwei Fassungen sinnvoll vergleichen",
+    "prompt": "Vergleiche diese zwei Nachrichtentexte anhand von Vollständigkeit, freundlichem Ton und unbelegten Angaben. Vorgaben: Absage an Lea für Freitag, Ersatzzeitraum nächste Woche, kein Grund, maximal 60 Wörter. Text A: [eigene Fassung]. Text B: „Hallo Lea, ich muss unseren Termin am Freitag leider absagen. Hättest du nächste Woche Zeit für einen Ersatztermin? Liebe Grüße!“ Gib pro Kriterium eine kurze Begründung aus."
+  },
+  "ki-grundlagen-1": {
+    "title": "Das passende Werkzeug wählen",
+    "prompt": "Vergleiche diese Aufgaben: 48 plus 27 berechnen; aus Stichpunkten eine Einladung formulieren; offene Aufgaben in Notizen finden. Erkläre für Einsteiger, welche Aufgabe sich mit einer festen Rechenregel lösen lässt und wo sprachliche Verarbeitung helfen kann. Gib eine Tabelle aus und nenne jeweils eine passende Ergebniskontrolle."
+  },
+  "ki-grundlagen-2": {
+    "title": "Belegte und erfundene Angaben trennen",
+    "prompt": "Prüfe die folgende Antwort ausschließlich anhand des Ausgangstexts. Text: „Der Kurs startet um 14 Uhr. Er dauert zwei Stunden. Die Teilnahmegebühr steht noch nicht fest.“ Antwort: „Der Kurs endet um 16 Uhr und kostet 25 Euro.“ Gib eine Tabelle mit Aussage, Einordnung als genannt/abgeleitet/unbelegt und Begründung aus."
+  },
+  "ki-grundlagen-3": {
+    "title": "Eine Prüfstrategie festlegen",
+    "prompt": "Entwickle eine kurze Prüfstrategie für drei Fälle: eine Rechnungssumme, eine Zusammenfassung eines vorhandenen Texts und ein angebliches Zitat von einer Website. Nenne pro Fall einen unabhängigen Prüfschritt und den Grund, warum die bloße Bestätigung durch dieselbe KI kein Beleg ist."
+  },
+  "ki-tools-1": {
+    "title": "Fünf Anforderungen statt einer Tool-Wunschliste",
+    "prompt": "Hilf mir, Anforderungen an ein Werkzeug für die Umwandlung anonymisierter Vereinsnotizen in Aufgabenlisten festzulegen. Gib fünf prüfbare Muss-Anforderungen und zwei optionale Funktionen aus. Ich benötige nur Textausgabe, keine automatische E-Mail und keine Kontoverknüpfung."
+  },
+  "ki-tools-2": {
+    "title": "Eine erfundene Zuständigkeit entdecken",
+    "prompt": "Prüfe diese Tabellenzeile auf Belege: „Mia bucht bis Mittwoch den Raum“. Ausgangsnotizen: „Mia prüft bis Mittwoch den Flyer. Der Raum ist noch offen. Ben fragt nächste Woche nach einem Termin.“ Nenne falsche Zuordnungen und gib eine korrigierte Aufgabenliste aus. Erfinde keine Angaben."
+  },
+  "ki-tools-3": {
+    "title": "Einen Vergleich nachvollziehbar dokumentieren",
+    "prompt": "Erstelle eine leere Vergleichstabelle für Werkzeug A und B mit den Kriterien Vollständigkeit, unbelegte Angaben, Einhaltung des Formats und Nachbearbeitungszeit. Ergänze eine Spalte für konkrete Beobachtungen. Erfinde keine Ergebnisse und keine Werkzeugbewertungen."
+  },
+  "ki-alltag-1": {
+    "title": "Eine höfliche Anfrage präzisieren",
+    "prompt": "Schreibe eine lockere und höfliche Anfrage an die fiktive Nachbarin Nora. Ich möchte ihre Leiter am Samstag für etwa zwei Stunden ausleihen. Frage nach Erlaubnis und einem passenden Abholzeitpunkt. Maximal 70 Wörter. Unterstelle keine Zusage und erfinde keine feste Abholzeit."
+  },
+  "ki-alltag-2": {
+    "title": "Einen überfüllten Plan korrigieren",
+    "prompt": "Plane ein Zeitfenster von 90 Minuten. Aufgaben: Putzen 40 Minuten, Einkauf 35 Minuten, Unterlagen ordnen 30 Minuten. Halte 15 Minuten Puffer frei. Keine Dauer verkürzen. Unterlagen sind verschiebbar. Zeige die Rechnung und benenne ausdrücklich, was nicht in den Plan passt."
+  },
+  "ki-alltag-3": {
+    "title": "Verstehen statt nur nachlesen",
+    "prompt": "Erkläre an einem fiktiven Preis von 50 Euro, wie zehn Prozent Rabatt berechnet werden. Zeige Rabattbetrag und verbleibenden Preis getrennt. Gib danach eine neue Übungsaufgabe mit 30 Euro, ohne deren Lösung sofort zu nennen. Nutze einfache Sprache."
+  },
+  "ki-chancen-1": {
+    "title": "Eine allgemeine Idee konkret machen",
+    "prompt": "Hilf mir, eine kleine Projektidee zu konkretisieren. Meine Erfahrung: [Erfahrung]. Zielgruppe: [Personen]. Beobachtetes Problem: [konkreter Ablauf]. Entwickle drei kleine Beispielergebnisse, die ich mit fiktiven Daten testen kann. Trenne bekannte Beobachtungen von Annahmen und erfinde keine Nachfrage- oder Umsatzdaten."
+  },
+  "ki-chancen-2": {
+    "title": "Ein überprüfbares Testkriterium festlegen",
+    "prompt": "Entwickle einen kleinen Nutzertest für eine fiktive Aufgabenübersicht. Die Testperson soll drei offene Aufgaben finden und eine fehlende Zuständigkeit erkennen. Gib Testauftrag, Beobachtungsbogen und drei Grenzen der Aussagekraft aus. Erfinde keine Testergebnisse."
+  },
+  "ki-chancen-3": {
+    "title": "Rückmeldungen in einen nächsten Schritt übersetzen",
+    "prompt": "Werte dieses fiktive Testfeedback aus: A überliest das Feld „offen“. B versteht es, findet aber den Termin nicht. C erledigt die Aufgabe ohne Rückfrage. Trenne Beobachtungen und mögliche Ursachen. Schlage eine kleine Änderung und einen konkreten Folgetest vor. Verallgemeinere nicht über diese drei Tests hinaus."
+  }
+};
+(function(){
+const id=new URLSearchParams(location.search).get("lektion");
+if(!id)return;
+const input=document.getElementById("practice-input");
+const feedback=document.getElementById("practice-feedback");
+if(!input||!feedback)return;
+const item=Object.prototype.hasOwnProperty.call(window.KI_START_LESSON_PROMPTS,id)?window.KI_START_LESSON_PROMPTS[id]:null;
+if(!item){feedback.textContent="Diese Lernübung wurde nicht gefunden. Wähle eine Vorlage oder schreibe einen eigenen Prompt.";return;}
+input.value=item.prompt;
+feedback.textContent="Lernübung übernommen: „"+item.title+"“. Passe den Arbeitsauftrag an und prüfe deinen Prompt.";
+})();

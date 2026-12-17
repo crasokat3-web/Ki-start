@@ -101,5 +101,39 @@ assert(read(page).includes('href="lernpfad.html"'),"Return path missing: "+page)
 assert.equal((read("index.html").match(/<section\b/g)||[]).length,1,"Home remains a compact overview");
 assert(!read("index.html").includes("<details"),"Lessons belong on their own pages");
 assert(!read("lernpfad.html").includes("<details"),"Learning overview has no full lessons");
-assert.equal((read("einstieg.html").match(/<details/g)||[]).length,3,"Intro preserves the three lessons");
+assert.equal((read("einstieg.html").match(/class="course-lesson"/g)||[]).length,4,"Intro provides four teaching chapters");
 console.log("Passed: five dedicated learning pages, overview links and compact home.");
+
+for(const page of learningPages){
+const html=read(page);
+assert.equal((html.match(/class="course-lesson"/g)||[]).length,4,"Four learning chapters: "+page);
+assert.equal((html.match(/class="course-exercise"/g)||[]).length,3,"Three exercises: "+page);
+assert.equal((html.match(/class="course-solution"/g)||[]).length,3,"Solutions for every exercise: "+page);
+assert(html.includes('id="lernziele"'),"Learning objectives: "+page);
+assert(html.includes('id="praxis"'),"Practice section: "+page);
+assert(html.includes("Dein Prüfkriterium"),"Actionable self-check: "+page);
+}
+new vm.Script(read("assets/lesson-reader.js"));
+const lessonContext={window:{},document:{getElementById:()=>null},location:{search:""},URLSearchParams};
+vm.createContext(lessonContext);vm.runInContext(read("assets/lesson-prompts.js"),lessonContext);
+const lessonPrompts=lessonContext.window.KI_START_LESSON_PROMPTS;
+assert.equal(Object.keys(lessonPrompts).length,15);
+const lessonNodes={"practice-input":new Element(),"practice-feedback":new Element()};
+lessonContext.document.getElementById=id=>lessonNodes[id]??null;
+for(const page of learningPages){
+for(const match of read(page).matchAll(/spielwiese\.html\?lektion=([^"]+)/g)){
+assert(Object.hasOwn(lessonPrompts,match[1]),"Existing exercise prompt: "+match[1]);
+}
+}
+const firstLesson=Object.keys(lessonPrompts)[0];
+lessonContext.location.search="?lektion="+firstLesson;
+vm.runInContext(read("assets/lesson-prompts.js"),lessonContext);
+assert.equal(lessonNodes["practice-input"].value,lessonPrompts[firstLesson].prompt);
+lessonContext.location.search="?lektion=__proto__";
+vm.runInContext(read("assets/lesson-prompts.js"),lessonContext);
+assert(lessonNodes["practice-feedback"].textContent.includes("nicht gefunden"));
+const anchorTarget={tagName:"DETAILS",open:false,parentElement:null};
+const anchorContext={window:{addEventListener(){}},location:{hash:"#kapitel-2"},document:{getElementById:id=>id==="kapitel-2"?anchorTarget:null}};
+vm.runInNewContext(read("assets/lesson-reader.js"),anchorContext);
+assert(anchorTarget.open,"Linked lesson is expanded");
+console.log("Passed: 20 learning chapters, 15 exercises and solutions, exercise transfer and deep links.");

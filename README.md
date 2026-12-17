@@ -5,7 +5,7 @@ Mehrseitige Lernplattform für KI-Einsteiger, veröffentlicht über GitHub Pages
 ## Seiten
 - index.html: kompakte Startseite
 - lernpfad.html: kompakte Übersicht der Lernbereiche
-- einstieg.html: drei Einstiegslektionen
+- einstieg.html: ausführlicher Einstieg mit vier Kapiteln und drei Übungen
 - ki-grundlagen.html: Grundlagen und Grenzen
 - ki-tools.html: Werkzeugarten und Auswahlkriterien
 - ki-alltag.html: praktische Alltagsbeispiele
@@ -32,3 +32,11 @@ sowie PHP-Syntax. Bei einem Push auf main wird GitHub Pages neu veröffentlicht.
 Die PHP-Syntaxprüfung ist kein Ersatz für einen Integrationstest auf dem echten Host.
 
 Lokale Prüfung mit Node.js: `node scripts/verify.mjs`
+
+## Lerninhalte
+Die fünf Lernbereiche enthalten insgesamt 20 Kapitel und 15 Übungen mit separat
+aufklappbaren Lösungshinweisen. Jeder Arbeitsauftrag lässt sich über eine feste
+Übungskennung in der Spielwiese öffnen; eigene Eingaben werden dafür nicht in
+URLs oder Browser-Speichern abgelegt. Kapitel und Lösungen funktionieren auch
+ohne JavaScript. assets/lesson-reader.js öffnet verlinkte Kapitel und
+assets/lesson-prompts.js enthält die redaktionellen Arbeitsaufträge.
