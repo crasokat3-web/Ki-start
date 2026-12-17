@@ -5,7 +5,7 @@ Die HTML-Dateien sind Entwürfe. Der Branch wird nicht automatisch veröffentlic
 Bestätigt: Betreiber Christian Rasokat und Alexander Händel GbR; Im Dorfe 53, 99518 Niedertrebra; crasokat3@gmail.com. Aktuelles Hosting: GitHub Pages. Haendel-IT ist nur geplant. Keine aktiven Konten, Formulare, Zahlungen oder Tracker im geprüften index.html.
 
 Vor Veröffentlichung klären:
-- Tatsächliche Vertretungsregelung der GbR (gemeinsam oder einzeln) bestätigen und im Impressum konkret nennen.
+- Bestätigt durch Christian: Die Gesellschafter vertreten die GbR gemeinsam; im Impressum eingetragen.
 - Sofern vorhanden: Gesellschaftsregister, Registernummer, USt-IdNr./Wirtschafts-Identifikationsnummer ergänzen. Keine Steuernummer veröffentlichen.
 - Etwaige journalistisch-redaktionelle Inhalte und daraus folgende zusätzliche Verantwortlichenangaben prüfen.
 - Hosting-Vertragsgrundlage und datenschutzrechtliche Rollen von GitHub für dieses Konto prüfen; keinen abgeschlossenen AV-Vertrag behaupten. Konkrete Pages-Logfristen bei GitHub erfragen.
