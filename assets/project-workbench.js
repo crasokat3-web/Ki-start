@@ -40,6 +40,27 @@
     byId("project-copy-status").textContent = "Arbeitsstand erstellt. Kopiere ihn, bevor du diese Seite verlässt.";
     summary.focus();
   });
+  byId("project-download").addEventListener("click", () => {
+    if (box.hidden || !summary.value) return;
+    let url;
+    const link = document.createElement("a");
+    try {
+      const file = new Blob(["\ufeff", summary.value], { type: "text/plain;charset=utf-8" });
+      url = URL.createObjectURL(file);
+      link.href = url;
+      link.download = "ki-start-abschlussprojekt.txt";
+      document.body.append(link);
+      link.click();
+      byId("project-copy-status").textContent = "Download angefordert. Prüfe die Datei in deinen Downloads. Die Datei enthält deine eigenen Eingaben und Selbsteinschätzungen.";
+    } catch {
+      byId("project-copy-status").textContent = "Der Download ist hier nicht verfügbar. Kopiere den Arbeitsstand oder markiere ihn manuell.";
+      summary.focus();
+      summary.select();
+    } finally {
+      link.remove();
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  });
   byId("project-copy").addEventListener("click", async () => {
     if (box.hidden || !summary.value) return;
     const version = generation, value = summary.value;

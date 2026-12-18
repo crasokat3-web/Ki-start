@@ -73,3 +73,8 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Inhaltliche Basis bleibt: 30 Lernkapitel, 25 reguläre Übungen, zusätzlich 15 Testfragen und ein Abschlussprojekt. Navigation in Lernpfad, Plattform, Übungen und Lernseiten ergänzt.
 - Prüfung: `node scripts/knowledge-project-check.mjs`; GitHub CI führt zusätzlich `node scripts/knowledge-project-browser.mjs` für Smartphone-/Desktopdarstellung und reale Interaktionen aus.
 - Offen: spätere serverseitige Nutzerfortschritte und geschützter KI-Zugang; dafür keine Zugangsdaten, Konten oder Infrastruktur eingerichtet. GitHub Pages bleibt deaktiviert.
+
+## Fortsetzung: Projektarbeitsstand sichern
+- Nach „Arbeitsstand zusammenstellen“ kann das Abschlussprojekt als UTF-8-Textdatei heruntergeladen werden, einschließlich offener Felder und Selbsteinschätzung. Eigene Inhalte werden als reiner Text exportiert.
+- Änderungen verwerfen die alte Zusammenfassung und verhindern einen veralteten Export. Falls Downloads gesperrt sind, bleibt das Kopieren als Alternative. Keine automatische Speicherung oder Übertragung.
+- Prüfung: `node scripts/knowledge-project-check.mjs` prüft Dateiinhalt, Dateityp, Downloadfreigabe, Ressourcenfreigabe und Fehlerfall. GitHub Pages bleibt deaktiviert.
