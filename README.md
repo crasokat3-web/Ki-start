@@ -99,3 +99,8 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 ## Weltkugel auf Hauptseite und Startseite · 19.12.2026
 - Beschriftung, Bedienhinweise und Pause-/Zurücksetzen-Schalter entfernt, in beiden Sprachen. Größe bis 340 px statt 260 px, auf kleinen Bildschirmen an den verfügbaren Platz angepasst.
 - Automatische Rotation um X-, Y- und Z-Achse; keine manuelle Bedienung. Die Betriebssystem-Einstellung für reduzierte Bewegung bleibt berücksichtigt. In verdeckten Tabs und außerhalb des sichtbaren Bereichs pausiert die Berechnung zur Ressourcenschonung.
+
+## Weltkarten-Entwurf nur für die Hauptseite · 19.12.2026
+- Öffentliche Hauptseite (`index.html` und `index-en.html`) mit eigenständigem Weltkarten-Hintergrund: blau-türkise Kontinente, Verbindungslinien und Lichtpunkte. Ersetzt dort die Weltkugel; Texte liegen auf einem dunklen Verlauf.
+- Farben der Hauptseite auf Dunkelblau, Cyan und warmes Licht abgestimmt. Alle neuen Styles sind über `.main-map` begrenzt. Die Startseite nach Login und alle Unterseiten behalten ihren Stand, bis der Nutzer die Übernahme freigibt.
+- WebP-Hintergrund (ca. 110 KB), keine externen Bildabrufe; Hosting-Paket berücksichtigt das öffentliche Motiv. Referenzfoto dient nur als Gestaltungsvorbild, die neue Grafik enthält keine Stockfoto-Wasserzeichen oder Bildschirmteile.
