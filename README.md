@@ -83,3 +83,9 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Startseite und Plattformübersicht bieten eine verlinkte Sprachauswahl, auch ohne JavaScript. Die englischen Übersichten liegen unter `index-en.html` und `plattform-en.html`; Lernkapitel und weitere Seiten bleiben vorerst deutsch und sind entsprechend angekündigt.
 - Englische Seiten mit `python3 scripts/build-language-pages.py` aus deutschen Quellen und `assets/page-translations.json` neu erzeugen. Das Hosting-Paket hält die englische Plattformübersicht weiterhin geschützt; nur die englische Startseite ist öffentlich.
 - Prüfung: `node scripts/language-browser.mjs` prüft Umschalten, Sprachbeibehaltung zwischen Übersichtsseiten und Layout bei 320/768/1280 px ohne JavaScript. GitHub Pages bleibt deaktiviert.
+
+## Merkliste und verbindliche Sprachvorgabe · 19.12.2026
+- Offen: Alle übrigen Seiten, Lernkapitel, Prompt-Vorlagen, Übungen, Wissenstests, Lösungshinweise, Rückmeldungen und das Abschlussprojekt ins Englische übersetzen. Bestehende deutsche Inhalte beibehalten.
+- Ab sofort bei jeder neuen oder geänderten nutzerseitigen Funktion, Seite und jedem Lerninhalt Deutsch und Englisch gleichzeitig erstellen und pflegen. Dies umfasst Navigation, Beschriftungen, Hilfen, Status-/Fehlermeldungen, zugängliche Texte und Downloads. Übersetzungen und Sprachwechsel gemeinsam prüfen, damit keine nachträgliche doppelte Arbeit entsteht.
+- Vorhandene Übersetzungsstruktur wiederverwenden und sinnvoll erweitern; keine getrennte fachliche Entwicklung der Sprachfassungen. Der Übersetzungsrückstand ist vorgemerkt und mit dieser Notiz noch nicht umgesetzt.
+- GitHub Pages und die Live-Seite bleiben deaktiviert, bis eine ausdrückliche Freigabe zur Veröffentlichung vorliegt.
