@@ -47,10 +47,9 @@ if(file==="index.html"){
 await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
 assert.equal(await page.locator("#earth-stage").getAttribute("data-engine"),"webgl","3D Earth retained");
 const box=await page.locator("#earth-stage canvas").boundingBox();
-assert(box.width<=261&&box.height<=261,"Compact 3D Earth");
-const before=await page.locator("#earth-stage").getAttribute("data-motion");
-await page.locator("#earth-pause").click();
-assert.notEqual(await page.locator("#earth-stage").getAttribute("data-motion"),before,"Rotation control retained");
+assert(box.width<=341&&box.height<=341,"Responsive enlarged 3D Earth");
+assert.equal(await page.locator("#earth-stage").getAttribute("data-motion"),"running","Automatic rotation");
+assert.equal(await page.locator(".earth-controls,.earth-visual figcaption,#earth-help").count(),0,"No captions or manual controls");
 }
 console.log(file+" at "+width+"px: original palette, font and layout passed");
 }

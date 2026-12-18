@@ -1,38 +1,11 @@
-/* Weltkugel nach dem CSS-Entwurf: 220px, lokale Karte, 14s Drehzeit. */
-.hero .visual{height:300px;min-width:0;transform:none}
-.earth-visual{margin:0;display:grid;justify-items:center;gap:24px;max-width:100%}
-.weltkugel{
-width:220px;height:220px;max-width:100%;border-radius:50%;
-background-color:#173d79;
-background-image:url("images/earth-original.svg");
-background-size:440px 220px;background-repeat:repeat-x;
-box-shadow:inset -25px -15px 40px rgba(0,0,0,.8),0 0 25px rgba(56,189,248,.4);
-animation:drehen 14s linear infinite
-}
-@keyframes drehen{from{background-position:0 0}to{background-position:440px 0}}
-.earth-visual figcaption{text-align:center;font-size:15px;line-height:1.55;font-weight:600;letter-spacing:.7px;color:#c6ff00}
-.earth-visual figcaption span{display:block;color:#aab1c2;font-size:12px;font-weight:400;letter-spacing:.2px;margin-top:5px}
+/* Enlarged decorative globe; no visible captions or manual controls. */
+.hero .visual{height:auto;min-height:340px;min-width:0;transform:none}
+.earth-visual{margin:0;display:grid;place-items:center;max-width:100%;width:100%}
+.earth-stage{width:340px;max-width:100%;aspect-ratio:1;position:relative;display:grid;place-items:center}
+.earth-stage canvas{display:block;width:100%;height:auto;max-width:340px;pointer-events:none}
+.weltkugel{width:85%;aspect-ratio:1;border-radius:50%;background:#173d79 url("images/earth-original.svg") center/200% 100% repeat-x;box-shadow:inset -25px -15px 40px rgba(0,0,0,.8),0 0 25px rgba(56,189,248,.4)}
 .hero h1{font-size:clamp(36px,4.8vw,60px);line-height:1.15;letter-spacing:-.4px;font-weight:500}
 .hero p{font-size:17px;line-height:1.75}
 .hero .tag{font-size:11px;letter-spacing:1.5px}
-
-
-
-@media(max-width:850px){.hero .visual{height:290px}.hero h1{font-size:clamp(36px,7vw,52px)}}
-@media(max-width:550px){.hero .visual{height:290px}.hero h1{font-size:36px}.hero p{font-size:16px}.earth-visual figcaption{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.weltkugel{animation:none}}
-
-/* Echte 3D-Erde, eingebettet statt bildschirmfüllend. */
-.hero .visual{height:auto;min-height:360px}
-.earth-visual{gap:14px}
-.earth-stage{width:260px;height:260px;max-width:100%;position:relative;display:grid;place-items:center}
-.earth-stage canvas{display:block;width:100%;height:auto;max-width:260px;touch-action:pan-y!important;cursor:grab}
-.earth-stage canvas:active{cursor:grabbing}
-.earth-stage canvas:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:50%}
-.earth-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}
-.earth-controls .action{margin:0;font-size:12px;padding:7px 10px}
-.earth-visual figcaption small{display:block;max-width:280px;color:#aab1c2;font-size:11px;letter-spacing:0;font-weight:400;margin:8px auto 0}
-
-@media(max-width:550px){.hero .visual{min-height:380px}}
-
-.earth-stage .weltkugel{animation:none}
+@media(max-width:850px){.hero h1{font-size:clamp(36px,7vw,52px)}}
+@media(max-width:550px){.hero .visual{min-height:0}.hero h1{font-size:36px}.hero p{font-size:16px}}

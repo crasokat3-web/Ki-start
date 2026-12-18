@@ -95,3 +95,7 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - **Startseite**: `plattform.html` / `plattform-en.html`, „Dein Wissen. Deine Lernplattform.“ – die Lernübersicht nach dem Login.
 - Diese Begriffe bei künftigen Aufträgen des Nutzers entsprechend verwenden.
 - Kopfzeile der Hauptseite: Login direkt links neben der kompakten Sprachauswahl; keine zusätzlichen Links „Startseite“ oder „Rechtliches“. Rechtliches bleibt in der Fußzeile.
+
+## Weltkugel auf Hauptseite und Startseite · 19.12.2026
+- Beschriftung, Bedienhinweise und Pause-/Zurücksetzen-Schalter entfernt, in beiden Sprachen. Größe bis 340 px statt 260 px, auf kleinen Bildschirmen an den verfügbaren Platz angepasst.
+- Automatische Rotation um X-, Y- und Z-Achse; keine manuelle Bedienung. Die Betriebssystem-Einstellung für reduzierte Bewegung bleibt berücksichtigt. In verdeckten Tabs und außerhalb des sichtbaren Bereichs pausiert die Berechnung zur Ressourcenschonung.
