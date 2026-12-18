@@ -51,11 +51,18 @@ for (const [index, section] of sections.entries()) {
   await section.querySelector("[data-reset]").fire("click"); assert(result.hidden); assert(section.querySelectorAll('input[type="radio"]').every(input => !input.checked));
 }
 const fieldIds = ["goal", "questions", "draft", "checks", "revision", "reflection"].map(id => "project-" + id);
-const nodeIds = [...fieldIds, "project-tools", "project-progress", "project-summary", "project-summary-box", "project-copy-status", "project-clear-status", "project-build-summary", "project-copy", "project-clear"];
+const nodeIds = [...fieldIds, "project-tools", "project-progress", "project-summary", "project-summary-box", "project-copy-status", "project-clear-status", "project-build-summary", "project-copy", "project-download", "project-clear"];
 const nodes = Object.fromEntries(nodeIds.map(id => [id, new Element()]));
 const criteria = Array.from({ length: 6 }, (_, index) => { const input = new Element(); input.parentElement = { textContent: "Kriterium " + index }; return input; });
 const projectContext = { document: { getElementById: id => nodes[id], querySelectorAll: () => criteria }, navigator: { clipboard: { writeText: async value => { projectContext.copied = value; } } } };
+const downloads = [], revoked = [];
+projectContext.Blob = Blob;
+projectContext.URL = { createObjectURL(blob) { downloads.push(blob); return "blob:project"; }, revokeObjectURL(url) { revoked.push(url); } };
+projectContext.setTimeout = callback => callback();
+projectContext.document.createElement = () => ({ click() { projectContext.downloadClicked = true; }, remove() {} });
+projectContext.document.body = { append(link) { projectContext.downloadLink = link; } };
 vm.runInNewContext(read("assets/project-workbench.js"), projectContext);
+await nodes["project-download"].fire("click"); assert.equal(downloads.length, 0);
 assert(!nodes["project-tools"].hidden);
 criteria.forEach(input => { input.checked = true; }); await criteria[0].fire("change"); assert(!nodes["project-progress"].textContent.includes("vollständig ausgefüllt"));
 await nodes["project-build-summary"].fire("click"); assert(nodes["project-summary"].value.includes("[offen]"));
@@ -66,6 +73,14 @@ delete projectContext.navigator.clipboard;
 await nodes["project-copy"].fire("click"); assert(nodes["project-summary"].selected); assert(nodes["project-copy-status"].textContent.includes("manuell"));
 nodes["project-draft"].value = "<script>Nur Text</script>"; await nodes["project-draft"].fire("input"); assert(nodes["project-summary-box"].hidden); assert(criteria.every(input => !input.checked));
 await nodes["project-build-summary"].fire("click"); assert(nodes["project-summary"].value.includes("<script>Nur Text</script>"));
+await nodes["project-download"].fire("click");
+assert(projectContext.downloadClicked);
+assert.equal(projectContext.downloadLink.download, "ki-start-abschlussprojekt.txt");
+assert.equal(await downloads[0].text(), nodes["project-summary"].value);
+assert.equal(downloads[0].type, "text/plain;charset=utf-8");
+assert.deepEqual(revoked, ["blob:project"]);
+projectContext.URL.createObjectURL = () => { throw new Error("Unavailable"); };
+await nodes["project-download"].fire("click"); assert(nodes["project-copy-status"].textContent.includes("nicht verfügbar"));
 await nodes["project-clear"].fire("click"); assert(fieldIds.every(id => nodes[id].value === "")); assert(nodes["project-summary-box"].hidden);
 function prompt(search) {
   const nodes = { "practice-input": new Element(), "practice-feedback": new Element() };
