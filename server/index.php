@@ -54,6 +54,11 @@ try {
     $html = file_get_contents(dirname(__DIR__).'/private/pages/'.$file);
     if ($html===false) { throw new RuntimeException('Page missing'); }
     $csrf = auth_escape($_SESSION['csrf']);
+    if ($file==='index-en.html') {
+        $html = preg_replace('/<!--ACCESS_STATUS-->[\s\S]*?<!--\/ACCESS_STATUS-->/', 'Your personal learning area requires a login.', $html);
+        $html = preg_replace('/<!--PREVIEW_LINK-->[\s\S]*?<!--\/PREVIEW_LINK-->/', '', $html);
+        $html = str_replace('Server-side login is being prepared for future hosting. User accounts cannot yet be created in this GitHub preview.', 'Sign in with the account enabled for you by the platform operator.', $html);
+    }
     if ($file==='index.html') {
         $html = str_replace('<!--ACCESS_STATUS-->Die GitHub-Vorschau ist öffentlich. Der geschützte Zugang wird nach der Serverbereitstellung aktiviert.<!--/ACCESS_STATUS-->','Der persönliche Lernbereich ist nur nach Anmeldung zugänglich.',$html);
         $html = str_replace('<!--PREVIEW_LINK--><a class="secondary" href="plattform.html">Öffentliche Vorschau ansehen</a><!--/PREVIEW_LINK-->','',$html);

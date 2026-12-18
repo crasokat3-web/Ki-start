@@ -12,7 +12,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.setClearColor(0x000000,0);
 const canvas=renderer.domElement;
-canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Interaktive 3D-Erde mit natürlichen Ozeanen und Kontinenten");
+canvas.setAttribute("role","img");canvas.setAttribute("aria-label",(document.documentElement.lang === "en" ? "Interactive 3D Earth with natural oceans and continents" : "Interaktive 3D-Erde mit natürlichen Ozeanen und Kontinenten"));
 canvas.setAttribute("aria-describedby","earth-help");canvas.tabIndex=0;
 canvas.hidden=true;host.append(canvas);
 const scene=new THREE.Scene();
@@ -30,7 +30,7 @@ earth.rotation.set(.05,1.2,.12);scene.add(earth);
 const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(5,3,5);scene.add(light);
 scene.add(new THREE.AmbientLight(0xffffff,.8));
 function render(){if(!stopped)renderer.render(scene,camera);}
-function updateButton(){host.dataset.motion=paused?"paused":"running";pause.textContent=paused?"Automatisch drehen":"Drehung anhalten";pause.setAttribute("aria-pressed",String(paused));}
+function updateButton(){host.dataset.motion=paused?"paused":"running";pause.textContent=document.documentElement.lang === "en" ? (paused ? "Resume rotation" : "Pause rotation") : (paused ? "Automatisch drehen" : "Drehung anhalten");pause.setAttribute("aria-pressed",String(paused));}
 function shouldRun(){return !stopped&&!paused&&visible&&!document.hidden;}
 function stopLoop(){cancelAnimationFrame(frame);frame=0;previous=0;}
 function animate(time){

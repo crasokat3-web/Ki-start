@@ -31,6 +31,7 @@ jobs:
         run: |
           node scripts/visual-check.mjs
           node scripts/knowledge-project-browser.mjs
+          node scripts/language-browser.mjs
       - name: Original palette, Josefin Sans and 3D Earth
         run: node scripts/original-check.mjs
       - name: PHP authentication and protected-content tests
