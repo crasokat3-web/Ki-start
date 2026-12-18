@@ -1,6 +1,6 @@
 # KI START
 
-Mehrseitige Lernplattform für KI-Einsteiger, veröffentlicht über GitHub Pages.
+Mehrseitige Lernplattform für KI-Einsteiger. GitHub Pages ist seit 18.12.2026 deaktiviert (Quellbranch: None).
 
 ## Seiten
 - index.html: kompakte Startseite
@@ -28,7 +28,7 @@ Siehe [KI-ANBINDUNG.md](KI-ANBINDUNG.md). API-Schlüssel niemals im Repository s
 
 ## Prüfung und Veröffentlichung
 GitHub Actions prüft JavaScript-Syntax, Seitenlinks, Vorlagen und Kernfunktionen
-sowie PHP-Syntax. Bei einem Push auf main wird GitHub Pages neu veröffentlicht.
+sowie PHP-Syntax. Automatische Neuveröffentlichung ist deaktiviert; GitHub Pages nicht ohne ausdrücklichen Auftrag wieder aktivieren.
 Die PHP-Syntaxprüfung ist kein Ersatz für einen Integrationstest auf dem echten Host.
 
 Lokale Prüfung mit Node.js: `node scripts/verify.mjs`
@@ -44,3 +44,12 @@ assets/lesson-prompts.js enthält die redaktionellen Arbeitsaufträge.
 
 Die Übungenübersicht verlinkt fünf zusätzliche Praxisaufgaben: Rückfragen,
 Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
+
+
+## Entwicklungsstand 18.12.2026
+- Bestätigt: 25 Kapitel und 20 Übungen auf fünf Lernseiten; 80 Prompt-Vorlagen.
+- Ergänzt: aufgabenspezifischer Selbstcheck für alle 20 Lernübungen direkt in der Spielwiese. Die Kriterien entsprechen den vorhandenen Lösungshinweisen. Links führen zurück zur jeweiligen Aufgabe.
+- Die Checkliste unterscheidet Selbstbeurteilung von automatischer KI-Bewertung. Offene Kriterien werden einzeln zur Nacharbeit angezeigt. Promptänderung, Vorlagenwechsel und Leeren setzen den Selbstcheck zurück, damit Häkchen nicht für eine andere Fassung gelten.
+- Kein dauerhafter Browser-Speicher und keine zusätzliche Datenübertragung.
+- Nächste Schritte: weitere aufeinander aufbauende Kapitel und Übungen; später geschützten Login und KI-Anbindung auf dem vorgesehenen Server integrieren und testen. Die Idee zur Auswertung von Nutzerfragen bleibt nur vorgemerkt (PROJEKTIDEEN.md).
+- Prüfung: `node scripts/exercise-review-check.mjs` prüft alle Kriterien und Interaktionen. Der bestehende Gesamtcheck bleibt zusätzlich vorgesehen.
