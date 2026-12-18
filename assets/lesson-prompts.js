@@ -79,6 +79,26 @@ window.KI_START_LESSON_PROMPTS={
   "ki-chancen-4": {
     "title": "Einen Test durchführen, ohne Erfolg vorwegzunehmen",
     "prompt": "Entwickle ein kleines Arbeitsbeispiel aus diesen fiktiven Vereinsnotizen: „Alex prüft den Flyer bis Montag. Raum noch ungeklärt. Sam fragt bis Mittwoch nach Stühlen.“ Erstelle eine Aufgabenübersicht, markiere fehlende Angaben als „offen“ und formuliere einen Testauftrag sowie ein beobachtbares Erfolgskriterium. Ergänze einen leeren Beobachtungsbogen mit den Feldern Aufgabe gefunden, offene Zuständigkeit erkannt, Rückfragen und Dauer. Erfinde weder Testergebnisse noch Nachfrage oder Umsatz."
+  },
+  "einstieg-5": {
+    "title": "Einen Folgeauftrag mit allen Angaben schreiben",
+    "prompt": "Schreibe eine freundliche Einladung an den fiktiven Freund Ben für Samstag um 15 Uhr am Eingang des Stadtparks. Frage, ob er Zeit hat. Maximal 50 Wörter. Erfinde keinen Anlass, keine weiteren Gäste und keine Zusage. Diese Anfrage enthält alle benötigten Angaben; verwende keinen vorausgesetzten Gesprächsverlauf."
+  },
+  "ki-grundlagen-5": {
+    "title": "Rechnungen unabhängig nachprüfen",
+    "prompt": "Prüfe diese fiktive Rechnung: 3 Hefte zu je 4 Euro und 2 Stifte zu je 3 Euro. Behauptete Summe: 21 Euro. Zeige die beiden Teilbeträge und die Gesamtsumme. Vergleiche mit der behaupteten Summe. Berücksichtige nur die angegebenen Preise; erfinde keine Steuer, Versandkosten oder Rabatte."
+  },
+  "ki-tools-5": {
+    "title": "Einen zweiten Test unter gleichen Bedingungen planen",
+    "prompt": "Erstelle einen noch nicht ausgefüllten Testbogen für Werkzeug A und B. Beide erhalten: „Nora prüft bis Dienstag den Flyer. Raum noch offen.“ Vorgabe: Tabelle mit Aufgabe, Person und Frist; fehlende Angaben als offen markieren. Kriterien: Vollständigkeit, erfundene Angaben, Format, Vorbereitungszeit, Prüfzeit, Korrekturzeit. Trage keine Ergebnisse oder Bewertungen ein. Formuliere den identischen Testauftrag für beide Werkzeuge."
+  },
+  "ki-alltag-5": {
+    "title": "Neue Angaben gezielt einarbeiten",
+    "prompt": "Aktualisiere diese fiktive Aufgabenliste als Tabelle: Lina bringt Donnerstag Papier; Omar fragt nach einem Beamer, Frist offen; Getränke, Person und Frist offen. Neue Angabe: Nora kümmert sich um Getränke, Frist weiterhin offen. Ändere ausschließlich die belegte Zuständigkeit. Liste anschließend kurz auf, was sich geändert hat. Übertrage Donnerstag nicht auf andere Aufgaben."
+  },
+  "ki-chancen-5": {
+    "title": "Eine Änderung mit demselben Testauftrag prüfen",
+    "prompt": "Plane einen Folgetest für eine fiktive Aufgabenübersicht. Beobachtung im ersten Test: Eine Person übersah die offene Zuständigkeit. Einzige Änderung: Beschrifte das Feld mit „Person: noch offen“. Testauftrag bleibt: Finde drei Aufgaben und die fehlende Zuständigkeit. Erstelle einen leeren Vorher-Nachher-Bogen für gefundene Aufgaben, erkannte offene Zuständigkeit, Rückfragen und Dauer. Nenne den möglichen Wiederholungseffekt. Erfinde keine Ergebnisse und keinen Geschäftserfolg."
   }
 };
 (function(){
@@ -92,4 +112,5 @@ if(!item){feedback.textContent="Diese Lernübung wurde nicht gefunden. Wähle ei
 input.value=item.prompt;
 feedback.textContent="Lernübung übernommen: „"+item.title+"“. Passe den Arbeitsauftrag an und prüfe deinen Prompt.";
 })();
+
 

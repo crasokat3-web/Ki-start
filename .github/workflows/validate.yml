@@ -16,6 +16,10 @@ jobs:
           node-version: '22'
       - name: JavaScript, content and interaction checks
         run: node scripts/verify.mjs
+      - name: Exercise self-review checks
+        run: |
+          node scripts/exercise-review-check.mjs
+          node scripts/result-comparison-check.mjs
       - name: PHP syntax
         run: php -l api/ai.php
       - name: Install browser checks
@@ -40,3 +44,4 @@ jobs:
           path: dist-server/
           include-hidden-files: true
           retention-days: 7
+
