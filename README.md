@@ -55,3 +55,10 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Prüfung: `node scripts/exercise-review-check.mjs` prüft alle Kriterien und Interaktionen. Der bestehende Gesamtcheck bleibt zusätzlich vorgesehen.
 
 - Fortsetzung: fünf neue Kapitel und fünf Folgeübungen zu eigenständigen Folgeaufträgen, unabhängiger Rechenkontrolle, wiederholbarem Werkzeugtest, gezielten Listenänderungen und einem begrenzten Folgetest. Neuer Gesamtstand: 30 Kapitel und 25 Übungen.
+
+## Nächster Entwicklungsschritt: Ergebnisse vergleichen
+- In der Spielwiese lassen sich ein erster Entwurf und eine überarbeitete Fassung gegenüberstellen. Wort-/Zeichenzahlen, identische Texte und fehlende Eingaben werden lokal erkannt. Eine eigene Begründung verbindet die Gegenüberstellung mit den Übungskriterien; es gibt keine automatische Qualitätsnote.
+- Änderungen an den Fassungen setzen den Übungs-Selbstcheck zurück. „Vergleich leeren“ entfernt beide Texte und die Begründung; „Eingabe und Ergebnis leeren“ leert zusätzlich den gesamten Vergleich.
+- Die Texte bleiben ausschließlich bis zum Neuladen auf der Seite, ohne Speicher oder zusätzliche Übertragung. Die echte KI-Anbindung bleibt inaktiv.
+- Prüfung: `node scripts/result-comparison-check.mjs`; der responsive Browsercheck prüft den Vergleich zusätzlich bei 320/768/1280 px.
+- Anschließend offen: weitere thematische Wissenschecks und ein zusammenhängendes Abschlussprojekt; echter Login und KI-Anbindung auf dem späteren Server.

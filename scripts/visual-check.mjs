@@ -52,6 +52,28 @@ await page.locator("#clear-prompt").click();
 assert(!(await page.locator("#exercise-criterion-0").isChecked()),"Clear resets self-review");
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Self-review fits viewport "+width);
 console.log("Exercise self-review at "+width+"px: visible, interactive and no overflow");
+await page.locator("#result-comparison").waitFor({state:"visible"});
+await page.locator("#comparison-first").fill("Hallo Ben");
+await page.locator("#comparison-second").fill("Hallo Ben am Samstag");
+await page.locator("#compare-results").click();
+assert((await page.locator("#comparison-status").innerText()).includes("2 Wörter mehr"));
+await page.locator("#exercise-criterion-0").check();
+await page.locator("#comparison-second").fill("Hallo Ben am Samstag um 15 Uhr");
+assert(!(await page.locator("#exercise-criterion-0").isChecked()),"Draft edit resets exercise self-review");
+await page.locator("#comparison-reason").fill("Die zweite Fassung enthält die Uhrzeit aus dem Auftrag.");
+await page.locator("#compare-results").click();
+assert((await page.locator("#comparison-status").innerText()).includes("Begründung ist erfasst"));
+await page.locator("#result-comparison").scrollIntoViewIfNeeded();
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Result comparison fits viewport "+width);
+await page.locator("#clear-prompt").click();
+assert.equal(await page.locator("#comparison-first").inputValue(),"");
+assert.equal(await page.locator("#comparison-second").inputValue(),"");
+assert.equal(await page.locator("#comparison-reason").inputValue(),"");
+await page.locator("#comparison-first").fill("Wird beim Neuladen verworfen");
+await page.reload();
+assert.equal(await page.locator("#comparison-first").inputValue(),"");
+console.log("Result comparison at "+width+"px: counts, reflection, self-review reset, clear, reload and no overflow");
+
 await context.close();
 }
 }finally{await browser.close();}

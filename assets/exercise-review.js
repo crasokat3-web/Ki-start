@@ -53,6 +53,10 @@
   function reset() { inputs.forEach(input => { input.checked = false; }); render(); }
   byId("exercise-review-reset").addEventListener("click", reset);
   byId("practice-input").addEventListener("input", reset);
+  ["comparison-first", "comparison-second"].forEach(id => {
+    const input = byId(id);
+    if (input) input.addEventListener("input", reset);
+  });
   ["clear-prompt", "use-suggestion"].forEach(id => byId(id).addEventListener("click", reset));
   // Improvements are inserted by app.js without a native input event.
   byId("practice-feedback").addEventListener("click", event => {

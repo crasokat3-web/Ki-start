@@ -17,7 +17,9 @@ jobs:
       - name: JavaScript, content and interaction checks
         run: node scripts/verify.mjs
       - name: Exercise self-review checks
-        run: node scripts/exercise-review-check.mjs
+        run: |
+          node scripts/exercise-review-check.mjs
+          node scripts/result-comparison-check.mjs
       - name: PHP syntax
         run: php -l api/ai.php
       - name: Install browser checks
