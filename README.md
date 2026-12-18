@@ -12,7 +12,9 @@ Mehrseitige Lernplattform für KI-Einsteiger. GitHub Pages ist seit 18.12.2026 d
 - ki-chancen.html: eigene Ideen und kleine Projekttests
 - bibliothek.html: Suche, Kategorien und Blättern durch 80 Prompt-Vorlagen
 - vorlagen.html: vollständige Vorlagenliste ohne JavaScript
-- uebungen.html: Prompt-Vergleich und Wissenstest
+- uebungen.html: Prompt-Vergleich und kurzer Einstiegscheck
+- wissenstests.html: fünf thematische Selbsttests mit 15 Fragen und Kapitelverweisen
+- abschlussprojekt.html: fiktiver Vereins-Infotag mit Arbeitsblatt und Lösungshinweisen
 - spielwiese.html: alle Vorlagen auswählbar, lokaler Check, vorbereitete echte KI
 - ueber-uns.html: Projekt, Ausblick und FAQ
 - impressum.html / datenschutz.html: rechtliche Entwürfe
@@ -62,3 +64,12 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Die Texte bleiben ausschließlich bis zum Neuladen auf der Seite, ohne Speicher oder zusätzliche Übertragung. Die echte KI-Anbindung bleibt inaktiv.
 - Prüfung: `node scripts/result-comparison-check.mjs`; der responsive Browsercheck prüft den Vergleich zusätzlich bei 320/768/1280 px.
 - Anschließend offen: weitere thematische Wissenschecks und ein zusammenhängendes Abschlussprojekt; echter Login und KI-Anbindung auf dem späteren Server.
+
+## Thematische Wissenstests und Abschlussprojekt
+- Fünf Wissenstests mit je drei Fragen decken Einstieg, Grundlagen, Werkzeuge, Alltag und Projektideen ab. Die lokale Auswertung erklärt jede Antwort und verlinkt das passende Kapitel. Unvollständige Tests werden nicht gewertet; Änderungen machen alte Auswertungen ungültig. Es gibt keine Zertifizierung und keine dauerhafte Ergebnisspeicherung.
+- Das Abschlussprojekt verbindet vollständigen Auftrag, Rückfragen, Aufgabenübersicht, vorläufige Einladung, Budgetrechnung, Überarbeitung und Testplanung. Ein Arbeitsblatt mit sechs Feldern und sechs Kriterien unterstützt die Durchführung auch ohne aktive KI.
+- Der feste Projektlink übergibt ausschließlich eine Kennung an die Spielwiese. Eigene Eingaben bleiben auf der aktuellen Seite. Texte und Prüfhäkchen werden nicht gespeichert oder übertragen; Arbeitsstände lassen sich bewusst zusammenstellen und kopieren. Änderungen verwerfen veraltete Zusammenfassungen und setzen Selbsteinschätzungen zurück.
+- Ohne JavaScript bleiben Fragen, Lösungshinweise, Projektauftrag und Arbeitsblatt lesbar und nutzbar; automatische Auswertung und Zusammenfassung benötigen JavaScript.
+- Inhaltliche Basis bleibt: 30 Lernkapitel, 25 reguläre Übungen, zusätzlich 15 Testfragen und ein Abschlussprojekt. Navigation in Lernpfad, Plattform, Übungen und Lernseiten ergänzt.
+- Prüfung: `node scripts/knowledge-project-check.mjs`; GitHub CI führt zusätzlich `node scripts/knowledge-project-browser.mjs` für Smartphone-/Desktopdarstellung und reale Interaktionen aus.
+- Offen: spätere serverseitige Nutzerfortschritte und geschützter KI-Zugang; dafür keine Zugangsdaten, Konten oder Infrastruktur eingerichtet. GitHub Pages bleibt deaktiviert.

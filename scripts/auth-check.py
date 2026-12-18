@@ -58,6 +58,8 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         status,headers,html=request('/plattform.html')
         assert status==303 and headers['Location']=='/login.html' and 'Dein Wissen' not in html
         assert request('/assets/templates.js')[0]==401
+        assert request('/wissenstests.html')[0]==303 and request('/abschlussprojekt.html')[0]==303
+        assert request('/assets/knowledge-data.js')[0]==401 and request('/assets/project-prompt.js')[0]==401
         assert request('/private/pages/ki-grundlagen.html')[0]==404
         assert request('/private/users.sqlite')[0]==404
         assert request('/index.html')[0]==200
@@ -79,6 +81,8 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert 'no-store' in headers['Cache-Control']
         logout_token=csrf(html)
         assert request('/ki-grundlagen.html')[0]==200
+        assert request('/wissenstests.html')[0]==200 and request('/abschlussprojekt.html')[0]==200
+        assert request('/assets/knowledge-data.js')[0]==200 and request('/assets/project-prompt.js')[0]==200
         assert request('/assets/templates.js')[0]==200
         assert request('/logout',{'csrf':'0'*64})[0]==403
         assert request('/plattform.html')[0]==200
@@ -96,3 +100,4 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         print('Passed: deployment separation, password hashes, real login/logout, CSRF, session rotation, protected assets, limits and account revocation.')
     finally:
         process.terminate();process.wait(timeout=10);db.close();log.close()
+
