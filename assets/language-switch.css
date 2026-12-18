@@ -5,3 +5,7 @@ header .language-switch a:hover{background:#ffffff12}
 header .language-switch a:focus-visible{outline:2px solid #c6ff00;outline-offset:3px}
 .language-flag{display:block;width:18px;height:12px;flex-shrink:0;border-radius:1px;overflow:hidden}
 .language-note{padding:1rem;border-left:3px solid #c6ff00;margin:1rem 0;line-height:1.5}
+
+header .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto;max-width:100%}
+header .header-actions .site-nav{width:auto;flex-wrap:nowrap}
+@media(max-width:550px){header .header-actions{gap:8px}.portal-page .header-actions .site-nav{gap:0;justify-content:flex-end}}

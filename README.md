@@ -89,3 +89,9 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Ab sofort bei jeder neuen oder geänderten nutzerseitigen Funktion, Seite und jedem Lerninhalt Deutsch und Englisch gleichzeitig erstellen und pflegen. Dies umfasst Navigation, Beschriftungen, Hilfen, Status-/Fehlermeldungen, zugängliche Texte und Downloads. Übersetzungen und Sprachwechsel gemeinsam prüfen, damit keine nachträgliche doppelte Arbeit entsteht.
 - Vorhandene Übersetzungsstruktur wiederverwenden und sinnvoll erweitern; keine getrennte fachliche Entwicklung der Sprachfassungen. Der Übersetzungsrückstand ist vorgemerkt und mit dieser Notiz noch nicht umgesetzt.
 - GitHub Pages und die Live-Seite bleiben deaktiviert, bis eine ausdrückliche Freigabe zur Veröffentlichung vorliegt.
+
+## Verbindliche Seitenbegriffe des Projekts · 19.12.2026
+- **Hauptseite**: `index.html` / `index-en.html`, „Verstehe KI. Entdecke deine Möglichkeiten.“ – die öffentliche Eingangsseite vor dem Login.
+- **Startseite**: `plattform.html` / `plattform-en.html`, „Dein Wissen. Deine Lernplattform.“ – die Lernübersicht nach dem Login.
+- Diese Begriffe bei künftigen Aufträgen des Nutzers entsprechend verwenden.
+- Kopfzeile der Hauptseite: Login direkt links neben der kompakten Sprachauswahl; keine zusätzlichen Links „Startseite“ oder „Rechtliches“. Rechtliches bleibt in der Fußzeile.
