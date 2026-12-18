@@ -5,7 +5,7 @@ Mehrseitige Lernplattform für KI-Einsteiger. GitHub Pages ist seit 18.12.2026 d
 ## Seiten
 - index.html: kompakte Startseite
 - lernpfad.html: kompakte Übersicht der Lernbereiche
-- einstieg.html: ausführlicher Einstieg mit fünf Kapiteln und vier Übungen
+- einstieg.html: ausführlicher Einstieg mit sechs Kapiteln und fünf Übungen
 - ki-grundlagen.html: Grundlagen und Grenzen
 - ki-tools.html: Werkzeugarten und Auswahlkriterien
 - ki-alltag.html: praktische Alltagsbeispiele
@@ -34,7 +34,7 @@ Die PHP-Syntaxprüfung ist kein Ersatz für einen Integrationstest auf dem echte
 Lokale Prüfung mit Node.js: `node scripts/verify.mjs`
 
 ## Lerninhalte
-Die fünf Lernbereiche enthalten insgesamt 25 Kapitel und 20 Übungen mit separat
+Die fünf Lernbereiche enthalten insgesamt 30 Kapitel und 25 Übungen mit separat
 aufklappbaren Lösungshinweisen. Jeder Arbeitsauftrag lässt sich über eine feste
 Übungskennung in der Spielwiese öffnen; eigene Eingaben werden dafür nicht in
 URLs oder Browser-Speichern abgelegt. Kapitel und Lösungen funktionieren auch
@@ -48,8 +48,10 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 
 ## Entwicklungsstand 18.12.2026
 - Bestätigt: 25 Kapitel und 20 Übungen auf fünf Lernseiten; 80 Prompt-Vorlagen.
-- Ergänzt: aufgabenspezifischer Selbstcheck für alle 20 Lernübungen direkt in der Spielwiese. Die Kriterien entsprechen den vorhandenen Lösungshinweisen. Links führen zurück zur jeweiligen Aufgabe.
+- Ergänzt: aufgabenspezifischer Selbstcheck für alle 25 Lernübungen direkt in der Spielwiese. Die Kriterien entsprechen den vorhandenen Lösungshinweisen. Links führen zurück zur jeweiligen Aufgabe.
 - Die Checkliste unterscheidet Selbstbeurteilung von automatischer KI-Bewertung. Offene Kriterien werden einzeln zur Nacharbeit angezeigt. Promptänderung, Vorlagenwechsel und Leeren setzen den Selbstcheck zurück, damit Häkchen nicht für eine andere Fassung gelten.
 - Kein dauerhafter Browser-Speicher und keine zusätzliche Datenübertragung.
 - Nächste Schritte: weitere aufeinander aufbauende Kapitel und Übungen; später geschützten Login und KI-Anbindung auf dem vorgesehenen Server integrieren und testen. Die Idee zur Auswertung von Nutzerfragen bleibt nur vorgemerkt (PROJEKTIDEEN.md).
 - Prüfung: `node scripts/exercise-review-check.mjs` prüft alle Kriterien und Interaktionen. Der bestehende Gesamtcheck bleibt zusätzlich vorgesehen.
+
+- Fortsetzung: fünf neue Kapitel und fünf Folgeübungen zu eigenständigen Folgeaufträgen, unabhängiger Rechenkontrolle, wiederholbarem Werkzeugtest, gezielten Listenänderungen und einem begrenzten Folgetest. Neuer Gesamtstand: 30 Kapitel und 25 Übungen.

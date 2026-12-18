@@ -37,6 +37,22 @@ assert(layout.description.length>30,file+" informative alt text");
 assert(layout.font>=12,file+" readable graphic labels");
 console.log(file+" at "+width+"px: image decoded, no overflow, graphic labels readable");
 }
+await page.goto(pathToFileURL(resolve("spielwiese.html")).href+"?lektion=ki-alltag-5",{waitUntil:"load"});
+await page.locator("#exercise-review").waitFor({state:"visible"});
+assert(await page.locator("#exercise-review-name").innerText()==="Neue Angaben gezielt einarbeiten");
+await page.locator("#exercise-criterion-0").check();
+await page.locator("#exercise-review-status").getByText(/1 von 3/).waitFor();
+await page.locator("#practice-input").fill("Ein neuer Arbeitsauftrag");
+assert(!(await page.locator("#exercise-criterion-0").isChecked()),"Editing resets self-review");
+await page.locator("#exercise-criterion-0").check();
+await page.locator("#exercise-criterion-1").check();
+await page.locator("#exercise-criterion-2").check();
+assert((await page.locator("#exercise-review-status").innerText()).includes("keine unabhängige Bestätigung"));
+await page.locator("#clear-prompt").click();
+assert(!(await page.locator("#exercise-criterion-0").isChecked()),"Clear resets self-review");
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Self-review fits viewport "+width);
+console.log("Exercise self-review at "+width+"px: visible, interactive and no overflow");
 await context.close();
 }
 }finally{await browser.close();}
+

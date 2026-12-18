@@ -102,14 +102,14 @@ assert(read("index.html").includes('href="login.html"'),"Public homepage links t
 assert.equal((read("plattform.html").match(/<section\b/g)||[]).length,1,"Platform remains a compact overview");
 assert(!read("index.html").includes("<details"),"Lessons belong on their own pages");
 assert(!read("lernpfad.html").includes("<details"),"Learning overview has no full lessons");
-assert.equal((read("einstieg.html").match(/class="course-lesson"/g)||[]).length,5,"Intro provides five teaching chapters");
+assert.equal((read("einstieg.html").match(/class="course-lesson"/g)||[]).length,6,"Intro provides six teaching chapters");
 console.log("Passed: five dedicated learning pages, overview links and compact home.");
 
 for(const page of learningPages){
 const html=read(page);
-assert.equal((html.match(/class="course-lesson"/g)||[]).length,5,"Five learning chapters: "+page);
-assert.equal((html.match(/class="course-exercise"/g)||[]).length,4,"Four exercises: "+page);
-assert.equal((html.match(/class="course-solution"/g)||[]).length,4,"Solutions for every exercise: "+page);
+assert.equal((html.match(/class="course-lesson"/g)||[]).length,6,"Six learning chapters: "+page);
+assert.equal((html.match(/class="course-exercise"/g)||[]).length,5,"Five exercises: "+page);
+assert.equal((html.match(/class="course-solution"/g)||[]).length,5,"Solutions for every exercise: "+page);
 assert(html.includes('id="lernziele"'),"Learning objectives: "+page);
 assert(html.includes('id="praxis"'),"Practice section: "+page);
 assert(html.includes("Dein Prüfkriterium"),"Actionable self-check: "+page);
@@ -118,7 +118,7 @@ new vm.Script(read("assets/lesson-reader.js"));
 const lessonContext={window:{},document:{getElementById:()=>null},location:{search:""},URLSearchParams};
 vm.createContext(lessonContext);vm.runInContext(read("assets/lesson-prompts.js"),lessonContext);
 const lessonPrompts=lessonContext.window.KI_START_LESSON_PROMPTS;
-assert.equal(Object.keys(lessonPrompts).length,20);
+assert.equal(Object.keys(lessonPrompts).length,25);
 const lessonNodes={"practice-input":new Element(),"practice-feedback":new Element()};
 lessonContext.document.getElementById=id=>lessonNodes[id]??null;
 for(const page of learningPages){
@@ -146,7 +146,7 @@ const anchorTarget={tagName:"DETAILS",open:false,parentElement:null};
 const anchorContext={window:{addEventListener(){}},location:{hash:"#kapitel-2"},document:{getElementById:id=>id==="kapitel-2"?anchorTarget:null}};
 vm.runInNewContext(read("assets/lesson-reader.js"),anchorContext);
 assert(anchorTarget.open,"Linked lesson is expanded");
-console.log("Passed: 25 learning chapters, 20 exercises and solutions, exercise transfer and deep links.");
+console.log("Passed: 30 learning chapters, 25 exercises and solutions, exercise transfer and deep links.");
 
 for(const page of learningPages){
 const html=read(page);
@@ -170,4 +170,5 @@ console.log("Passed: five local theme images, dimensions, alternatives and reada
 
 assert(read("login.html").includes("<!--AUTH_FORM-->")&&read("login.html").includes("<fieldset disabled>"),"Static preview never accepts credentials");
 assert(read("index.html").includes("<!--ACCESS_STATUS-->"),"Static preview access status is explicit");
+
 

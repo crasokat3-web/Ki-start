@@ -20,7 +20,7 @@ function boot(id) {
   return { nodes, context };
 }
 const catalogue = boot("").context.window;
-assert.equal(Object.keys(catalogue.KI_START_LESSON_PROMPTS).length, 20);
+assert.equal(Object.keys(catalogue.KI_START_LESSON_PROMPTS).length, 25);
 assert.deepEqual(Object.keys(catalogue.KI_START_EXERCISE_CHECKS).sort(), Object.keys(catalogue.KI_START_LESSON_PROMPTS).sort());
 for (const [id, criterion] of Object.entries(catalogue.KI_START_EXERCISE_CHECKS)) {
   const [page, anchor] = criterion.source.split("#");
@@ -49,4 +49,4 @@ assert(scripts.indexOf("assets/lesson-prompts.js") < scripts.indexOf("assets/exe
 assert(scripts.indexOf("assets/exercise-checks.js") < scripts.indexOf("assets/exercise-review.js"));
 for (const file of scripts) new vm.Script(read(file));
 assert(!/localStorage|sessionStorage|fetch\(|innerHTML/.test(read("assets/exercise-review.js")));
-console.log("Passed: all 20 exercise criteria, source links, partial/complete feedback, five reset paths, invalid IDs, script order and syntax; no storage or network added.");
+console.log("Passed: all 25 exercise criteria, source links, partial/complete feedback, five reset paths, invalid IDs, script order and syntax; no storage or network added.");
