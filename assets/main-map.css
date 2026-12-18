@@ -13,8 +13,8 @@ padding:80px 7%;
 .main-map .portal-hero h1 span{color:#a7eaf5}
 .main-map .portal-hero p{color:#d4e5f1}
 .main-map :is(.tag,.portal-cards article>span){color:#9edfee}
-.main-map :is(.mainbutton,.navbutton){background:#a7eaf5;border-color:#a7eaf5;color:#061a2b}
-.main-map :is(.mainbutton,.navbutton):hover{background:#d3f5fa}
+.main-map :is(.mainbutton,.navbutton){background:#c6ff00;border-color:#c6ff00;color:#101400}
+.main-map :is(.mainbutton,.navbutton):hover{background:#d6ff4d}
 .main-map .secondary{color:#e2f5fc;border-color:#769aaf;background:#0a1a2cbb}
 .main-map .portal-facts{background:#0b1c2d;border-color:#29485b}
 .main-map .portal-facts strong{color:#c1eff6}

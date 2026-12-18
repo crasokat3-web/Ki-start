@@ -41,7 +41,7 @@ assert.equal(await page.locator(".theme-bar,[data-design]").count(),0,file+" col
 assert(state.font.includes("Josefin Sans")&&state.loaded,file+" local font retained");
 assert(state.width<=state.viewport+1,file+" layout overflow at "+width);
 assert(contrast(state.fg,state.bg)>=4.5,file+" text contrast");
-if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,file.startsWith("index")?"rgb(167, 234, 245)":"rgb(198, 255, 0)",file+" primary button palette");}
+if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,"rgb(198, 255, 0)",file+" primary button palette");}
 assert(["rgb(8, 10, 18)","rgb(5, 11, 24)"].includes(state.bg),file+" dark original background");
 if(file==="index.html"||file==="index-en.html"){
 assert.equal(await page.locator("#earth-stage").count(),0,"Main page world map replaces globe");
