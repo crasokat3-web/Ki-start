@@ -31,9 +31,9 @@ class Translate(HTMLParser):
 for name in ('index','plattform'):
     source = (ROOT/(name+'.html')).read_text()
     result = Translate(source).result().replace('lang="de" data-theme','lang="en" data-theme')
-    for de,en in {'Sprachauswahl':'Language selection','Hauptnavigation':'Main navigation','Fußnavigation':'Footer navigation','KI START Startseite':'KI START home','Schematische Weltkugel als Ersatzdarstellung':'Schematic globe fallback'}.items():
+    for de,en in {'Deutsch':'German','Englisch':'English','Sprachauswahl':'Language selection','Hauptnavigation':'Main navigation','Fußnavigation':'Footer navigation','KI START Startseite':'KI START home','Schematische Weltkugel als Ersatzdarstellung':'Schematic globe fallback'}.items():
         result = result.replace('aria-label="'+de+'"','aria-label="'+en+'"')
-    result = result.replace('hreflang="de" aria-current="page"','hreflang="de"').replace('hreflang="en">English','hreflang="en" aria-current="page">English')
+    result = result.replace('hreflang="de" aria-current="page"','hreflang="de"').replace('lang="en" hreflang="en"','lang="en" hreflang="en" aria-current="page"')
     # Preserve the selected language between the two overview pages only.
     for page in ('index','plattform'):
         result = result.replace('href="'+page+'.html"', 'href="'+page+'-en.html"')

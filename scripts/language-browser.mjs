@@ -21,7 +21,7 @@ try {
    await page.goto(base+name+'.html');
    await page.locator('.language-switch a[lang="en"]').click();
    assert.equal(await page.locator('html').getAttribute('lang'),'en');
-   assert.equal(await page.locator('.language-switch a[aria-current="page"]').innerText(),'English');
+   assert.equal(await page.locator('.language-switch a[aria-current="page"]').innerText(),'EN');
    assert((await page.locator('.language-note').innerText()).includes('currently in German'));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow at '+width);
    await page.locator('.language-switch a[lang="de"]').click();
