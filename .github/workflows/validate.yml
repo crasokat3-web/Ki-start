@@ -20,6 +20,7 @@ jobs:
         run: |
           node scripts/exercise-review-check.mjs
           node scripts/result-comparison-check.mjs
+          node scripts/knowledge-project-check.mjs
       - name: PHP syntax
         run: php -l api/ai.php
       - name: Install browser checks
@@ -27,7 +28,9 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
       - name: Responsive course visuals
-        run: node scripts/visual-check.mjs
+        run: |
+          node scripts/visual-check.mjs
+          node scripts/knowledge-project-browser.mjs
       - name: Original palette, Josefin Sans and 3D Earth
         run: node scripts/original-check.mjs
       - name: PHP authentication and protected-content tests
