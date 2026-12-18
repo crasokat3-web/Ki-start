@@ -4,7 +4,7 @@ body.main-map{background:#080a12;color:#eff8ff}
 .main-map .portal-hero{
 grid-template-columns:minmax(0,1fr);min-height:640px;align-items:center;
 background-color:#080a12;
-background-image:linear-gradient(90deg,rgba(5,14,30,.97) 0%,rgba(5,14,30,.89) 29%,rgba(5,14,30,.42) 58%,rgba(5,14,30,.08) 100%),linear-gradient(0deg,#080a12 0%,transparent 24%),url("images/world-network.webp");
+background-image:linear-gradient(90deg,rgba(5,14,30,.97) 0%,rgba(5,14,30,.89) 29%,rgba(5,14,30,.42) 58%,rgba(5,14,30,.08) 100%),linear-gradient(0deg,#080a12 0%,transparent 24%),url("images/world-network-soft.webp");
 background-size:cover;background-position:center;background-repeat:no-repeat;
 padding:80px 7%;
 }
@@ -39,9 +39,13 @@ padding:80px 7%;
 @media(max-width:550px){
 .main-map .portal-hero{
 min-height:0;padding:250px 6% 48px;
-background-image:linear-gradient(180deg,rgba(5,14,30,.05) 0px,rgba(5,14,30,.2) 130px,#080a12 330px),url("images/world-network.webp");
+background-image:linear-gradient(180deg,rgba(5,14,30,.05) 0px,rgba(5,14,30,.2) 130px,#080a12 330px),url("images/world-network-soft.webp");
 background-size:100% 100%,auto 340px;background-position:center,65% top;
 }
 .main-map .portal-hero>div{max-width:100%;min-width:0}
 .main-map .portal-hero h1{font-size:36px}
 }
+
+/* Explicit login colour, independent of the map palette. */
+body.main-map a.mainbutton[href="login.html"],body.main-map a.navbutton[href="login.html"]{background:#c6ff00;border-color:#c6ff00;color:#101400}
+body.main-map a.mainbutton[href="login.html"]:hover,body.main-map a.navbutton[href="login.html"]:hover{background:#d6ff4d;border-color:#d6ff4d;color:#101400}

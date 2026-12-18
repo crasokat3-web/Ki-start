@@ -45,7 +45,7 @@ if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" bu
 assert(["rgb(8, 10, 18)","rgb(5, 11, 24)"].includes(state.bg),file+" dark original background");
 if(file==="index.html"||file==="index-en.html"){
 assert.equal(await page.locator("#earth-stage").count(),0,"Main page world map replaces globe");
-assert((await page.locator(".portal-hero").evaluate(el=>getComputedStyle(el).backgroundImage)).includes("world-network.webp"),"World map background");
+assert((await page.locator(".portal-hero").evaluate(el=>getComputedStyle(el).backgroundImage)).includes("world-network-soft.webp"),"World map background");
 }
 if(file==="plattform.html"){
 await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
