@@ -1,0 +1,36 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+import assert from 'node:assert/strict';
+const root=resolve('.');
+const server=createServer(async(req,res)=>{try{
+ const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+ if(!path.startsWith(root+sep))throw Error('invalid path');
+ const data=await readFile(path);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.jpg':'image/jpeg'})[extname(path)]||'application/octet-stream');res.end(data);
+}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+'/';
+let browser;
+try {
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ for(const width of [320,768,1280]){
+  const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
+  const page=await context.newPage();
+  for(const name of ['index','plattform']){
+   await page.goto(base+name+'.html');
+   await page.locator('.language-switch a[lang="en"]').click();
+   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+   assert.equal(await page.locator('.language-switch a[aria-current="page"]').innerText(),'English');
+   assert((await page.locator('.language-note').innerText()).includes('currently in German'));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow at '+width);
+   await page.locator('.language-switch a[lang="de"]').click();
+   assert.equal(await page.locator('html').getAttribute('lang'),'de');
+  }
+  await page.goto(base+'index-en.html');
+  await page.locator('a[href="plattform-en.html"]').first().click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await context.close();
+ }
+ console.log('Passed: DE/EN selection, return to German, English overview navigation, no JavaScript and 320/768/1280px layouts.');
+} finally {await browser?.close();await new Promise(r=>server.close(r));}

@@ -6,8 +6,8 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = {'index.html','ueber-uns.html','rechtliches.html','impressum.html','datenschutz.html','login.html'}
-PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js'}
+PUBLIC_PAGES = {'index-en.html','index.html','ueber-uns.html','rechtliches.html','impressum.html','datenschutz.html','login.html'}
+PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css'}
 
 def build(output: Path):
     output = output.resolve()

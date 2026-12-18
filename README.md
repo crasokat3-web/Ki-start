@@ -78,3 +78,8 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Nach „Arbeitsstand zusammenstellen“ kann das Abschlussprojekt als UTF-8-Textdatei heruntergeladen werden, einschließlich offener Felder und Selbsteinschätzung. Eigene Inhalte werden als reiner Text exportiert.
 - Änderungen verwerfen die alte Zusammenfassung und verhindern einen veralteten Export. Falls Downloads gesperrt sind, bleibt das Kopieren als Alternative. Keine automatische Speicherung oder Übertragung.
 - Prüfung: `node scripts/knowledge-project-check.mjs` prüft Dateiinhalt, Dateityp, Downloadfreigabe, Ressourcenfreigabe und Fehlerfall. GitHub Pages bleibt deaktiviert.
+
+## Sprachauswahl Deutsch / Englisch
+- Startseite und Plattformübersicht bieten eine verlinkte Sprachauswahl, auch ohne JavaScript. Die englischen Übersichten liegen unter `index-en.html` und `plattform-en.html`; Lernkapitel und weitere Seiten bleiben vorerst deutsch und sind entsprechend angekündigt.
+- Englische Seiten mit `python3 scripts/build-language-pages.py` aus deutschen Quellen und `assets/page-translations.json` neu erzeugen. Das Hosting-Paket hält die englische Plattformübersicht weiterhin geschützt; nur die englische Startseite ist öffentlich.
+- Prüfung: `node scripts/language-browser.mjs` prüft Umschalten, Sprachbeibehaltung zwischen Übersichtsseiten und Layout bei 320/768/1280 px ohne JavaScript. GitHub Pages bleibt deaktiviert.
