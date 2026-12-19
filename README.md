@@ -117,3 +117,8 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Browserprüfung kontrolliert bei 320/1280 px auf jeder Seite, dass der Hintergrund beim tatsächlichen Scrollen fixiert bleibt.
 
 - Ergänzung: Die Kopfleiste ist durchscheinend, damit dieselbe fixierte Karte bis zum oberen Bildschirmrand dahinter sichtbar bleibt. Kein separates Bild in der Kopfleiste.
+
+## Neues Design in allen Lernbereichen · 19.12.2026
+- Lernpfad, Bibliothek, Übungen und Spielwiese einschließlich Einstieg, vier Themenbereichen, Vorlagenliste, Wissenstests und Abschlussprojekt übernehmen die Blau-/Cyanfarben, Leseflächen und Eingabefelder des freigegebenen Weltkarten-Designs. Login-/Hauptbuttons bleiben Lime.
+- `assets/course-map.css` ist sprachunabhängig; keine neuen Texte oder Funktionsänderungen. Die noch ausstehenden vollständigen englischen Lerninhalte bleiben auf der Übersetzungs-Merkliste.
+- Öffentliche Vorschau erneut deaktiviert: GitHub Pages hat als Quellbranch „None“. Keine Veröffentlichung ohne neuen ausdrücklichen Auftrag; das Repository bleibt gemäß bestehender Entscheidung öffentlich.

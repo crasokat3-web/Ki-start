@@ -47,6 +47,10 @@ const fixedAfter=await page.locator("body").evaluate(el=>{const s=getComputedSty
 assert.deepEqual(fixedAfter,fixedBefore,file+" background remains fixed after scrolling");
 if(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+100))assert(scrollY>0,file+" page actually scrolled");
 await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+if(await page.locator("body.learning-map").count()){
+assert.equal(await page.locator("body.main-map").count(),1,file+" shared approved design");
+assert.equal(await page.locator('link[href^="assets/course-map.css"]').count(),1,file+" shared learning component styles");
+}
 assert.equal(state.theme,"original",file+" original palette even with old warm URL");
 assert.equal(await page.locator(".theme-bar,[data-design]").count(),0,file+" colour switch removed");
 assert(state.font.includes("Josefin Sans")&&state.loaded,file+" local font retained");
