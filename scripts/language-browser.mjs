@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import assert from 'node:assert/strict';
+await import('./playground-language-browser.mjs');
 const root=resolve('.');
 const server=createServer(async(req,res)=>{try{
  const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
@@ -67,5 +68,3 @@ try {
  await interactive.close();
  console.log('Passed: DE/EN selection, return to German, English overview navigation, no JavaScript and 320/768/1280px layouts.');
 } finally {await browser?.close();await new Promise(r=>server.close(r));}
-
-await import('./playground-language-browser.mjs');

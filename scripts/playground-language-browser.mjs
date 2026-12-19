@@ -1,4 +1,5 @@
-import {chromium,expect} from 'playwright';
+import {chromium} from 'playwright';
+import {expect} from 'playwright/test';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';

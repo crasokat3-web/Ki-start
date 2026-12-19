@@ -17,6 +17,8 @@ try{url=new URL(endpoint,location.href);if(url.protocol!=="https:")throw Error("
 catch{status.textContent=uiText("Die KI-Verbindung ist nicht korrekt eingerichtet.");send.disabled=true;return;}
 status.textContent=uiText("KI-Anbindung eingerichtet. Jede Anfrage wird einzeln und ohne bisherigen Gesprächsverlauf gesendet.");
 function setBusy(busy){send.disabled=busy;cancel.hidden=!busy;output.setAttribute("aria-busy",String(busy));}
+// Enable sending only after a valid endpoint was configured above.
+setBusy(false);
 function stop(){sequence++;if(active)active.abort();active=null;setBusy(false);}
 cancel.addEventListener("click",()=>{stop();status.textContent=uiText("Anfrage abgebrochen. Eine bereits am Server gestartete Verarbeitung kann trotzdem Kosten auslösen.");});
 document.getElementById("clear-prompt").addEventListener("click",()=>{stop();output.textContent=uiText("Hier erscheint deine nächste KI-Antwort.");status.textContent=uiText("Eingabe und Ergebnis geleert.");consent.checked=false;});
