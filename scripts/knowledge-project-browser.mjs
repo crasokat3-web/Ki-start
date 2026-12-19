@@ -50,8 +50,11 @@ try {
       assert(exported.includes('Goal and instruction') && exported.includes('Result checklist'));
       assert(exported.includes('Mein Arbeitsstand für revision'));
       assert(!exported.includes('Ergebnisprüfung'));
+      // Exercise the documented fallback without a headless clipboard permission prompt.
+      await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {value: undefined, configurable: true}));
       await page.locator('#project-copy').click();
-      assert((await page.locator('#project-copy-status').innerText()).match(/copied|manually/));
+      assert((await page.locator('#project-copy-status').innerText()).includes('manually'));
+      assert.equal(await page.locator('#project-summary').evaluate(el => el.selectionEnd - el.selectionStart), (await page.locator('#project-summary').inputValue()).length);
     }
     await page.locator("#project-draft").fill("Überarbeiteter Arbeitsstand");
     assert(await page.locator("#project-summary-box").isHidden());
