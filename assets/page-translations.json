@@ -378,5 +378,6 @@
   "Der Vergleich zählt Wörter und Zeichen und erkennt identische Texte. Er prüft keine Fakten und vergibt keine Qualitätsnote. Nutze anschließend die Prüfkriterien deiner Lernübung und die Lösungshinweise.": "The comparison counts words and characters and detects identical texts. It does not check facts or assign a quality score. Then use your exercise criteria and solution hints.",
   "Die Spielwiese benötigt JavaScript. Die": "The playground requires JavaScript. The",
   "Vorlagen zum Nachlesen": "readable templates (German)",
-  "sind auch ohne JavaScript verfügbar.": "are also available without JavaScript."
+  "sind auch ohne JavaScript verfügbar.": "are also available without JavaScript.",
+  "Registrieren →": "Register →"
 }

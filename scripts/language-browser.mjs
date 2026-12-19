@@ -34,7 +34,6 @@ try {
   await page.locator('a[href="login-en.html"]').first().click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   assert((await page.locator('h1').innerText()).includes('Welcome'));
-  await page.goto(base+'index-en.html');
   await page.locator('a[href="plattform-en.html"]').first().click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await context.close();
