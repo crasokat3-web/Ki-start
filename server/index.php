@@ -8,7 +8,23 @@ header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Cache-Control: no-store');
 header('Content-Type: text/html; charset=utf-8');
-function stop_request(int $status,string $message): never { http_response_code($status); echo '<!doctype html><html lang="de"><meta charset="utf-8"><title>KI START</title><p>'.$message.'</p></html>'; exit; }
+$english = str_ends_with($path,'-en.html') || (in_array($path,['/login','/logout'],true) && ($_POST['ui_lang'] ?? '')==='en');
+function ui_message(string $message): string {
+    global $english;
+    if (!$english) { return $message; }
+    return strtr($message,[
+        'Die Anfrage ist zu groß.'=>'The request is too large.',
+        'Diese Anfrage wird nicht unterstützt.'=>'This request is not supported.',
+        'Bitte melde dich zuerst an.'=>'Please sign in first.',
+        'Bitte lade die Anmeldung neu und versuche es erneut.'=>'Please reload the login page and try again.',
+        'E-Mail-Adresse oder Passwort ist nicht korrekt.'=>'The email address or password is incorrect.',
+        'Zu viele Anmeldeversuche. Bitte versuche es später erneut.'=>'Too many login attempts. Please try again later.',
+        'Bitte lade die Seite neu.'=>'Please reload the page.',
+        'Die gesuchte Seite wurde nicht gefunden.'=>'The requested page was not found.',
+        'Die Anmeldung ist noch nicht verfügbar. Bitte versuche es später erneut.'=>'Login is not available yet. Please try again later.'
+    ]);
+}
+function stop_request(int $status,string $message): never { global $english; http_response_code($status); echo '<!doctype html><html lang="'.($english?'en':'de').'"><meta charset="utf-8"><title>KI START</title><p>'.ui_message($message).'</p></html>'; exit; }
 function go(string $path): never { header('Location: '.$path,true,303); exit; }
 try {
     require dirname(__DIR__).'/private/auth.php';
@@ -37,20 +53,20 @@ try {
             $message='E-Mail-Adresse oder Passwort ist nicht korrekt.';
         } elseif (!auth_limit($db,$config,$email)) {
             header('Retry-After: 900'); stop_request(429,'Zu viele Anmeldeversuche. Bitte versuche es später erneut.');
-        } elseif (auth_login($db,$email,$password)) { go('/plattform.html'); }
+        } elseif (auth_login($db,$email,$password)) { go($english?'/plattform-en.html':'/plattform.html'); }
         else { $message='E-Mail-Adresse oder Passwort ist nicht korrekt.'; }
-        $file='login.html';
+        $file=$english?'login-en.html':'login.html';
     } elseif ($path==='/logout' && $method==='POST') {
         if (!auth_csrf()) { stop_request(403,'Bitte lade die Seite neu.'); }
         $_SESSION=[];session_destroy();
         setcookie(session_name(),'', ['expires'=>time()-3600,'path'=>'/','secure'=>!$config['http'],'httponly'=>true,'samesite'=>'Lax']);
-        go('/login.html');
+        go($english?'/login-en.html':'/login.html');
     } elseif ($method!=='GET') { stop_request(405,'Diese Anfrage wird nicht unterstützt.'); }
     $public = in_array($file,$manifest['public'],true);
     $protected = in_array($file,$manifest['protected'],true);
     if (!$public && !$protected) { stop_request(404,'Die gesuchte Seite wurde nicht gefunden.'); }
-    if ($protected && !$user) { go('/login.html'); }
-    if ($file==='login.html' && $user) { go('/plattform.html'); }
+    if ($protected && !$user) { go($english?'/login-en.html':'/login.html'); }
+    if (in_array($file,['login.html','login-en.html'],true) && $user) { go($english?'/plattform-en.html':'/plattform.html'); }
     $html = file_get_contents(dirname(__DIR__).'/private/pages/'.$file);
     if ($html===false) { throw new RuntimeException('Page missing'); }
     $csrf = auth_escape($_SESSION['csrf']);
@@ -64,17 +80,28 @@ try {
         $html = str_replace('<!--PREVIEW_LINK--><a class="secondary" href="plattform.html">Öffentliche Vorschau ansehen</a><!--/PREVIEW_LINK-->','',$html);
         $html = str_replace('Die serverseitige Anmeldung wird für die spätere Bereitstellung vorbereitet. Nutzerkonten können in dieser GitHub-Vorschau noch nicht angelegt werden.', 'Melde dich mit deinem durch den Betreiber freigeschalteten Zugang an, um die Lernplattform zu öffnen.', $html);
     }
-    if ($file==='login.html') {
-        $html = preg_replace('/<!--AUTH_COPY-->[\s\S]*?<!--\/AUTH_COPY-->/', 'Deine Anmeldung führt dich zu den freigeschalteten Lerninhalten. Ein Konto wird durch den Betreiber angelegt.', $html);
-        $form='<form method="post" action="/login"><input type="hidden" name="csrf" value="'.$csrf.'"><h2>Bei KI START anmelden</h2>';
+    if (in_array($file,['login.html','login-en.html'],true)) {
+        $html = preg_replace('/<!--AUTH_COPY-->[\s\S]*?<!--\/AUTH_COPY-->/', ($english?'Signing in gives you access to your enabled learning content. Your account is created by the operator.':'Deine Anmeldung führt dich zu den freigeschalteten Lerninhalten. Ein Konto wird durch den Betreiber angelegt.'), $html);
+        $form='<form method="post" action="/login"><input type="hidden" name="ui_lang" value="'.($english?'en':'de').'"><input type="hidden" name="csrf" value="'.$csrf.'"><h2>Bei KI START anmelden</h2>';
         if ($message!=='') { $form.='<p role="alert">'.auth_escape($message).'</p>'; }
         $form.='<label for="email">E-Mail-Adresse<input id="email" name="email" type="email" autocomplete="username" required maxlength="254"></label>';
         $form.='<label for="password">Passwort<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72"></label>';
         $form.='<button class="mainbutton" type="submit">Anmelden →</button><p>Zugangsdaten erhältst du vom Betreiber. Bei Problemen wende dich an den Kontakt im Impressum.</p></form>';
+        if ($english) {
+            $form=strtr($form,[
+                'Bei KI START anmelden'=>'Sign in to KI START',
+                'E-Mail-Adresse oder Passwort ist nicht korrekt.'=>'The email address or password is incorrect.',
+                'E-Mail-Adresse'=>'Email address',
+                'Passwort'=>'Password',
+                'Anmelden →'=>'Sign in →',
+                'Zugangsdaten erhältst du vom Betreiber. Bei Problemen wende dich an den Kontakt im Impressum.'=>'Your login details are provided by the operator. If you need help, use the contact in the legal notice.'
+            ]);
+        }
         $html = preg_replace_callback('/<!--AUTH_FORM-->[\s\S]*?<!--\/AUTH_FORM-->/',fn()=>$form,$html);
     }
     if ($protected) {
-        $bar='<div class="session-bar"><span>Dein Lernbereich</span><form action="/logout" method="post"><input type="hidden" name="csrf" value="'.$csrf.'"><button class="action" type="submit">Abmelden</button></form></div>';
+        $bar='<div class="session-bar"><span>Dein Lernbereich</span><form action="/logout" method="post"><input type="hidden" name="ui_lang" value="'.($english?'en':'de').'"><input type="hidden" name="csrf" value="'.$csrf.'"><button class="action" type="submit">Abmelden</button></form></div>';
+        if ($english) { $bar=strtr($bar,['Dein Lernbereich'=>'Your learning area','Abmelden'=>'Sign out']); }
         $html=preg_replace('/<\/header>/', '</header>'.$bar, $html,1);
     }
     echo $html;

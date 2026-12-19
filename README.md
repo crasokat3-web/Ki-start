@@ -104,3 +104,8 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Öffentliche Hauptseite (`index.html` und `index-en.html`) mit eigenständigem Weltkarten-Hintergrund: blau-türkise Kontinente, Verbindungslinien und Lichtpunkte. Ersetzt dort die Weltkugel; Texte liegen auf einem dunklen Verlauf.
 - Farben der Hauptseite auf Dunkelblau, Cyan und warmes Licht abgestimmt. Alle neuen Styles sind über `.main-map` begrenzt. Die Startseite nach Login und alle Unterseiten behalten ihren Stand, bis der Nutzer die Übernahme freigibt.
 - WebP-Hintergrund (ca. 110 KB), keine externen Bildabrufe; Hosting-Paket berücksichtigt das öffentliche Motiv. Referenzfoto dient nur als Gestaltungsvorbild, die neue Grafik enthält keine Stockfoto-Wasserzeichen oder Bildschirmteile.
+
+## Freigegebene Weltkarten-Gestaltung auf Login und Startseite · 19.12.2026
+- Weiche Weltkarte und abgestimmte Blau-/Cyanfarben auch auf der Lernübersicht nach Login und der Login-Seite; Lime bleibt die Farbe der Login-/Anmeldebuttons. Beide Seiten mit Deutsch-/Englisch-Auswahl; englische Login-Seite neu ergänzt.
+- Sprachwechsel und Links zwischen Hauptseite, Login und Lernübersicht erhalten die Sprache. Lernkapitel und Rechtstexte sind weiterhin deutsch und entsprechend angekündigt.
+- Englische Server-Anmeldung erhält englische Formulartexte, Fehler und Weiterleitungen. Keine Änderung an Zugangsschutz, Berechtigungen oder Zugangsdaten. Die GitHub-Vorschau bleibt ausdrücklich eine Vorschau ohne aktive Anmeldung.

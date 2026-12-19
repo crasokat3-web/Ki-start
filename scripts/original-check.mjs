@@ -47,14 +47,11 @@ if(file==="index.html"||file==="index-en.html"){
 assert.equal(await page.locator("#earth-stage").count(),0,"Main page world map replaces globe");
 assert((await page.locator(".portal-hero").evaluate(el=>getComputedStyle(el).backgroundImage)).includes("world-network-soft.webp"),"World map background");
 }
-if(file==="plattform.html"){
-await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
-assert.equal(await page.locator("#earth-stage").getAttribute("data-engine"),"webgl","3D Earth retained");
-const box=await page.locator("#earth-stage canvas").boundingBox();
-assert(box.width<=341&&box.height<=341,"Responsive enlarged 3D Earth");
-assert.equal(await page.locator("#earth-stage").getAttribute("data-motion"),"running","Automatic rotation");
-assert.equal(await page.locator(".earth-controls,.earth-visual figcaption,#earth-help").count(),0,"No captions or manual controls");
+if(file==="plattform.html"||file==="plattform-en.html"||file==="login.html"||file==="login-en.html"){
+assert.equal(await page.locator("#earth-stage").count(),0,"Approved world map replaces globe");
+assert.equal(await page.locator("body.main-map").count(),1,"Shared map palette");
 }
+
 console.log(file+" at "+width+"px: original palette, font and layout passed");
 }
 assert.equal(removedAssets.length,0,"Removed theme assets are not requested");
@@ -62,9 +59,6 @@ await context.close();
 }
 const context=await browser.newContext({reducedMotion:"reduce"});
 const page=await context.newPage();
-await page.goto(base+"plattform.html");
-await page.waitForFunction(()=>document.getElementById("earth-stage").dataset.engine!=="loading");
-assert.equal(await page.locator("#earth-stage").getAttribute("data-motion"),"paused","Reduced motion retained");
 await page.goto(base+"bibliothek.html");
 await page.locator("#prompt-results a").first().click();
 await page.waitForURL(/spielwiese\.html/);

@@ -17,8 +17,10 @@ try {
  for(const width of [320,768,1280]){
   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const name of ['index','plattform']){
+  for(const name of ['index','plattform','login']){
    await page.goto(base+name+'.html');
+   assert.equal(await page.locator('body.main-map').count(),1);
+   assert.equal(await page.locator('#earth-stage').count(),0);
    await page.locator('.language-switch a[lang="en"]').click();
    assert.equal(await page.locator('html').getAttribute('lang'),'en');
    assert.equal(await page.locator('.language-switch a[aria-current="page"]').innerText(),'EN');
@@ -27,6 +29,10 @@ try {
    await page.locator('.language-switch a[lang="de"]').click();
    assert.equal(await page.locator('html').getAttribute('lang'),'de');
   }
+  await page.goto(base+'index-en.html');
+  await page.locator('a[href="login-en.html"]').first().click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert((await page.locator('h1').innerText()).includes('Welcome'));
   await page.goto(base+'index-en.html');
   await page.locator('a[href="plattform-en.html"]').first().click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');

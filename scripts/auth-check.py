@@ -63,6 +63,13 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert request('/private/pages/ki-grundlagen.html')[0]==404
         assert request('/private/users.sqlite')[0]==404
         assert request('/index.html')[0]==200
+        status,headers,html=request('/login-en.html')
+        assert status==200 and 'Sign in to KI START' in html and 'name="ui_lang" value="en"' in html
+        assert '<fieldset disabled>' not in html and 'action="/login"' in html
+        assert request('/plattform-en.html')[0]==303 and request('/plattform-en.html')[1]['Location']=='/login-en.html'
+        status,headers,html=request('/index-en.html')
+        assert status==200 and 'login-en.html' in html and 'View public preview' not in html
+
         status,headers,html=request('/login.html')
         assert status==200 and 'action="/login"' in html and '<fieldset disabled>' not in html
         token=csrf(html)
@@ -89,6 +96,16 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         status,headers,html=request('/logout',{'csrf':logout_token})
         assert status==303 and headers['Location']=='/login.html'
         assert request('/plattform.html')[0]==303 and request('/assets/templates.js')[0]==401
+        token_en=csrf(request('/login-en.html')[2])
+        status,headers,html=request('/login',{'csrf':token_en,'ui_lang':'en','email':'learner@example.test','password':'wrong-password'})
+        assert status==200 and 'The email address or password is incorrect.' in html and 'lang="en"' in html
+        token_en=csrf(html)
+        status,headers,html=request('/login',{'csrf':token_en,'ui_lang':'en','email':'learner@example.test','password':password})
+        assert status==303 and headers['Location']=='/plattform-en.html'
+        status,headers,html=request('/plattform-en.html')
+        assert status==200 and 'Your learning area' in html and 'Sign out' in html
+        status,headers,html=request('/logout',{'csrf':csrf(html),'ui_lang':'en'})
+        assert status==303 and headers['Location']=='/login-en.html'
         token=csrf(request('/login.html')[2])
         for attempt in range(8):
             assert request('/login',{'csrf':token,'email':'rate@example.test','password':'wrong-password'})[0]==200
