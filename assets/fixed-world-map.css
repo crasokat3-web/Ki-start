@@ -21,3 +21,8 @@ body.world-background::before{background-image:linear-gradient(rgba(5,14,30,.8),
 body.world-background.main-map .hero,body.world-background .hero,body.world-background .portal-hero{padding-top:52px;min-height:0}
 }
 @media print{body.world-background::before{display:none}}
+
+/* Let the same fixed map continue behind the navigation at the top. */
+body.world-background header{background:rgba(5,14,30,.16);border-bottom-color:rgba(167,234,245,.18);box-shadow:0 1px 14px rgba(0,0,0,.12)}
+body.world-background header :is(.logo-link,.site-nav a,.language-switch a){text-shadow:0 1px 5px rgba(0,0,0,.8)}
+body.world-background header :is(.navbutton,.language-switch a[aria-current="page"]){text-shadow:none}

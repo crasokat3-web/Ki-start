@@ -115,3 +115,5 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Gemeinsame Datei `assets/fixed-world-map.css`, als letzte CSS-Datei geladen. Dunkle Verläufe und leicht durchscheinende Leseflächen halten Texte und Formulare lesbar; die Hintergrundebene nimmt keine Klicks entgegen.
 - Frühere Weltkarten in einzelnen Kopfbereichen sind ausgeblendet. Das Hosting-Paket enthält die gemeinsame CSS-Datei im öffentlichen Asset-Bereich.
 - Browserprüfung kontrolliert bei 320/1280 px auf jeder Seite, dass der Hintergrund beim tatsächlichen Scrollen fixiert bleibt.
+
+- Ergänzung: Die Kopfleiste ist durchscheinend, damit dieselbe fixierte Karte bis zum oberen Bildschirmrand dahinter sichtbar bleibt. Kein separates Bild in der Kopfleiste.

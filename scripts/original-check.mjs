@@ -38,6 +38,8 @@ return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded
 });
 const fixedBefore=await page.locator("body").evaluate(el=>{const s=getComputedStyle(el,"::before");return {position:s.position,image:s.backgroundImage,pointer:s.pointerEvents,top:s.top,bottom:s.bottom};});
 assert.equal(fixedBefore.position,"fixed",file+" viewport-fixed map");
+const headerAlpha=await page.locator("header").evaluate(el=>getComputedStyle(el).backgroundColor);
+assert(headerAlpha.includes("0.16"),file+" map visible through header");
 assert.equal(fixedBefore.pointer,"none",file+" background does not intercept inputs");
 assert(fixedBefore.image.includes("world-network-soft.webp"),file+" shared world map");
 const scrollY=await page.evaluate(()=>{window.scrollTo({top:500,behavior:"instant"});return window.scrollY;});
