@@ -17,7 +17,7 @@ try {
  for(const width of [320,768,1280]){
   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const name of ['index','plattform','login','lernpfad','wissenstests']){
+  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt']){
    await page.goto(base+name+'.html');
    assert.equal(await page.locator('body.main-map').count(),1);
    assert.equal(await page.locator('#earth-stage').count(),0);
@@ -59,6 +59,11 @@ try {
   assert.equal(await area.locator('input:checked').count(),0);
   assert(await area.locator('[data-result]').isHidden());
  }
+ await quiz.goto(base+'lernpfad-en.html');
+ await quiz.locator('a[href="abschlussprojekt-en.html"]').click();
+ assert.equal(await quiz.locator('h1').innerText(),'Your final project');
+ await quiz.locator('.language-switch a[lang="de"]').click();
+ assert.equal(await quiz.locator('h1').innerText(),'Dein Abschlussprojekt');
  await interactive.close();
  console.log('Passed: DE/EN selection, return to German, English overview navigation, no JavaScript and 320/768/1280px layouts.');
 } finally {await browser?.close();await new Promise(r=>server.close(r));}

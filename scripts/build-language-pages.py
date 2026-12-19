@@ -28,7 +28,7 @@ class Translate(HTMLParser):
         result = self.source
         for start,end,text in reversed(self.edits): result = result[:start]+text+result[end:]
         return result
-BILINGUAL_PAGES = ('index','plattform','login','lernpfad','wissenstests')
+BILINGUAL_PAGES = ('index','plattform','login','lernpfad','wissenstests','abschlussprojekt')
 
 # Preserve canonical IDs, answer indices and chapter links in both languages.
 source_tests = json.loads((ROOT/'assets/knowledge-data.js').read_text().split('=',1)[1].strip().rstrip(';'))
@@ -54,12 +54,16 @@ for name in BILINGUAL_PAGES:
     # Restore the German language link and alternate metadata.
     result = result.replace('href="'+name+'-en.html" lang="de"','href="'+name+'.html" lang="de"')
     result = result.replace('hreflang="de" href="'+name+'-en.html"','hreflang="de" href="'+name+'.html"')
-    result = result.replace('<main id="inhalt">','<main id="inhalt"><p class="language-note" lang="en">English is available for the main page, login, learning home, learning path and knowledge tests. Other lessons, exercises and legal pages are currently in German.</p>')
+    result = result.replace('<main id="inhalt">','<main id="inhalt"><p class="language-note" lang="en">English is available for the main page, login, learning home, learning path, knowledge tests and final project. Other lessons, exercises, the playground interface and legal pages are currently in German.</p>')
     result = result.replace('placeholder="Nach Freischaltung verfügbar"','placeholder="Available once access is enabled"').replace('placeholder="Noch nicht verfügbar"','placeholder="Not available yet"')
     if name == "wissenstests":
         result = result.replace('src="assets/knowledge-data.js"','src="assets/knowledge-data-en.js"')
+    if name == "abschlussprojekt":
+        result = result.replace("spielwiese.html?projekt=vereins-infotag", "spielwiese.html?projekt=vereins-infotag&amp;sprache=en")
     import re
     result = re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Learn how to use AI with KI START: learning chapters, prompt templates and practical exercises. English overview; course content currently in German.">',result)
+    if name == "abschlussprojekt":
+        result = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Plan a fictional club information day: practise clear AI instructions, check facts and download your English project worksheet.">', result)
     # Foreign-language chapter links stay honest about the untranslated source.
     result = re.sub(r'<a([^>]*href="(?:einstieg|ki-grundlagen|ki-tools|ki-alltag|ki-chancen)\.html[^"]*"[^>]*)>', r'<a lang="de"\1>', result)
     (ROOT/(name+'-en.html')).write_text(result)

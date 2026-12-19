@@ -60,6 +60,7 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert request('/assets/templates.js')[0]==401
         assert request('/wissenstests.html')[0]==303 and request('/abschlussprojekt.html')[0]==303
         assert request('/lernpfad-en.html')[0]==303 and request('/wissenstests-en.html')[1]['Location']=='/login-en.html'
+        assert request('/abschlussprojekt-en.html')[0]==303 and request('/abschlussprojekt-en.html')[1]['Location']=='/login-en.html'
         assert request('/assets/knowledge-data-en.js')[0]==401
         assert request('/assets/knowledge-data.js')[0]==401 and request('/assets/project-prompt.js')[0]==401
         assert request('/private/pages/ki-grundlagen.html')[0]==404

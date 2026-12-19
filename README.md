@@ -1,11 +1,13 @@
 # KI START
 
-## Aktueller nächster Lernschritt · 19.12.2026
-- Neu abgeschlossen: Lernpfad und fünf thematische Wissenstests vollständig auf Deutsch und Englisch, einschließlich 15 Fragen, Antwortoptionen, Lösungshinweisen und lokaler Auswertung.
-- Weiter offen: englische Fassungen der 30 Lernkapitel, 25 regulären Übungen, Prompt-Bibliothek, Spielwiese und Abschlussprojekt. Neue oder geänderte Inhalte weiter gleichzeitig in beiden Sprachen pflegen.
-- Öffentliche Website bleibt deaktiviert; GitHub Pages: Quellbranch None.
+## Aktueller Stand · 19.12.2026
+- Öffentliche Vorschau mit ausdrücklicher Freigabe wieder aktiviert: https://crasokat3-web.github.io/Ki-start/ (GitHub Pages: main, /).
+- Lernpfad, fünf Wissenstests mit 15 Fragen und das vollständige Abschlussprojekt sind auf Deutsch und Englisch verfügbar.
+- Neu abgeschlossen: englisches Projektarbeitsblatt, Lösungshinweise, lokale Rückmeldungen, Selbsteinschätzung sowie Kopieren und UTF-8-Download. Der englische Projektlink lädt einen englischen Auftrag in die noch deutschsprachige Spielwiese; dieser Sprachstand wird am Link erklärt.
+- Nächster offener Schritt: Spielwiese samt lokaler Checks und Rückmeldungen zweisprachig ausbauen. Außerdem offen: 30 englische Lernkapitel, 25 reguläre Übungen und Prompt-Bibliothek.
+- Neue und geänderte Inhalte weiter gleichzeitig in beiden Sprachen pflegen. Echter Login und echte KI-Antworten bleiben für die spätere Serverbereitstellung vorgesehen.
 
-Mehrseitige Lernplattform für KI-Einsteiger. GitHub Pages ist seit 18.12.2026 deaktiviert (Quellbranch: None).
+Mehrseitige Lernplattform für KI-Einsteiger. Frühere Vermerke über die deaktivierte Live-Seite weiter unten dokumentieren den damaligen Stand; maßgeblich ist die aktuelle Veröffentlichungsfreigabe oben.
 
 ## Seiten
 - index.html: kompakte Startseite
@@ -35,7 +37,7 @@ Siehe [KI-ANBINDUNG.md](KI-ANBINDUNG.md). API-Schlüssel niemals im Repository s
 
 ## Prüfung und Veröffentlichung
 GitHub Actions prüft JavaScript-Syntax, Seitenlinks, Vorlagen und Kernfunktionen
-sowie PHP-Syntax. Automatische Neuveröffentlichung ist deaktiviert; GitHub Pages nicht ohne ausdrücklichen Auftrag wieder aktivieren.
+sowie PHP-Syntax. GitHub Pages veröffentlicht den freigegebenen Hauptbranch main automatisch. Veröffentlichung ist seit 19.12.2026 ausdrücklich freigegeben.
 Die PHP-Syntaxprüfung ist kein Ersatz für einen Integrationstest auf dem echten Host.
 
 Lokale Prüfung mit Node.js: `node scripts/verify.mjs`
@@ -134,3 +136,9 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Englische Auswertung, Hinweise bei unbeantworteten Fragen und Wiederholen/Zurücksetzen ergänzt. Keine Speicherung von Testantworten und keine zusätzliche Übertragung. Die verlinkten Originalkapitel bleiben als deutsch gekennzeichnet.
 - Alle neuen englischen Lernseiten und die Fragedaten bleiben im Hosting-Paket zugangsgeschützt. Englische Login-Weiterleitungen bleiben erhalten.
 - Prüfungen: `node scripts/knowledge-project-check.mjs` vergleicht alle Fragen/Antworten und statischen Lösungshinweise; `node scripts/language-browser.mjs` prüft DE/EN, Smartphone-Layouts, richtige/falsche/unvollständige Antworten und Zurücksetzen im Browser. `scripts/auth-check.py` prüft den Zugangsschutz der neuen Seiten und Daten.
+
+## Zweisprachiges Abschlussprojekt · 19.12.2026
+- `abschlussprojekt-en.html` entsteht aus der deutschen Quelle und dem gemeinsamen Übersetzungskatalog. Sprache bleibt zwischen Lernpfad, Tests, Projekt und Übersichten erhalten; die Sprachauswahl funktioniert ohne JavaScript.
+- Beide Fassungen verwenden dieselbe Arbeitsblattlogik. Zusammenfassung, Dateiname und Statusmeldungen folgen der Seitensprache; Eingaben bleiben bis zum Neuladen im Arbeitsspeicher. Änderungen verwerfen Zusammenfassung und Prüfhäkchen.
+- Englischsprachiger Projektauftrag wird nur über die feste Projektkennung und `sprache=en` ausgewählt. Eigene Arbeitsblatttexte werden nicht in URLs übernommen. Die Spielwiesenoberfläche und vertiefende Kapitel sind weiterhin deutsch und als solche angekündigt.
+- Prüfung: bestehende Inhalts- und Interaktionstests sowie DE/EN-Browserprüfung mit 320/768/1280 px, Textdownload, Sprachwechsel, Zurücksetzen und Nutzung ohne JavaScript. Das spätere Hosting-Paket schützt die neue englische Projektseite weiterhin wie die deutsche.
