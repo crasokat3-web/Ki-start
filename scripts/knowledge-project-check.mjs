@@ -9,6 +9,29 @@ assert.equal(tests.length, 5);
 assert.equal(new Set(tests.map(test => test.id)).size, 5);
 const escape = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 const html = read("wissenstests.html");
+const enContext = { window: {} };
+vm.runInNewContext(read("assets/knowledge-data-en.js"), enContext);
+const enTests = enContext.window.KI_START_KNOWLEDGE_TESTS;
+assert.equal(enTests.length, tests.length);
+const enHtml = read("wissenstests-en.html");
+for(const [i,test] of tests.entries()){
+  const translated=enTests[i];
+  assert.equal(translated.id,test.id);
+  assert.notEqual(translated.title,test.title);
+  assert(enHtml.includes(escape(translated.title)));
+  assert.equal(translated.questions.length,test.questions.length);
+  for(const [j,question] of test.questions.entries()){
+    const en=translated.questions[j];
+    assert.equal(en.answer,question.answer);
+    assert.equal(en.chapter,question.chapter);
+    assert.equal(en.options.length,question.options.length);
+    for(const text of [en.text,en.explanation,...en.options])assert(enHtml.includes(escape(text)));
+    assert.notEqual(en.text,question.text);
+  }
+}
+assert(enHtml.includes('src="assets/knowledge-data-en.js"'));
+assert(read("lernpfad-en.html").includes('href="wissenstests-en.html"'));
+
 class Element {
   constructor() { this.hidden = true; this.checked = false; this.value = ""; this.children = []; this.events = {}; this._text = ""; this.queries = {}; this.dataset = {}; }
   set textContent(value) { this._text = value; this.children = []; }

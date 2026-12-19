@@ -59,6 +59,8 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert status==303 and headers['Location']=='/login.html' and 'Dein Wissen' not in html
         assert request('/assets/templates.js')[0]==401
         assert request('/wissenstests.html')[0]==303 and request('/abschlussprojekt.html')[0]==303
+        assert request('/lernpfad-en.html')[0]==303 and request('/wissenstests-en.html')[1]['Location']=='/login-en.html'
+        assert request('/assets/knowledge-data-en.js')[0]==401
         assert request('/assets/knowledge-data.js')[0]==401 and request('/assets/project-prompt.js')[0]==401
         assert request('/private/pages/ki-grundlagen.html')[0]==404
         assert request('/private/users.sqlite')[0]==404
@@ -104,6 +106,8 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert status==303 and headers['Location']=='/plattform-en.html'
         status,headers,html=request('/plattform-en.html')
         assert status==200 and 'Your learning area' in html and 'Sign out' in html
+        assert request('/wissenstests-en.html')[0]==200 and request('/lernpfad-en.html')[0]==200
+        assert request('/assets/knowledge-data-en.js')[0]==200
         status,headers,html=request('/logout',{'csrf':csrf(html),'ui_lang':'en'})
         assert status==303 and headers['Location']=='/login-en.html'
         token=csrf(request('/login.html')[2])

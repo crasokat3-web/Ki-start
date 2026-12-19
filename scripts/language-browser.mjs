@@ -17,7 +17,7 @@ try {
  for(const width of [320,768,1280]){
   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const name of ['index','plattform','login']){
+  for(const name of ['index','plattform','login','lernpfad','wissenstests']){
    await page.goto(base+name+'.html');
    assert.equal(await page.locator('body.main-map').count(),1);
    assert.equal(await page.locator('#earth-stage').count(),0);
@@ -38,5 +38,27 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await context.close();
  }
+ const interactive=await browser.newContext();
+ const quiz=await interactive.newPage();
+ await quiz.goto(base+'wissenstests-en.html');
+ const areas=quiz.locator('[data-knowledge-test]');
+ assert.equal(await areas.count(),5);
+ for(const area of await areas.all()){
+  await area.locator('[data-evaluate]').click();
+  assert((await area.locator('[data-result]').innerText()).includes('still unanswered'));
+  const fields=await area.locator('[data-question]').all();
+  for(const [i,field] of fields.entries())await field.locator('input[value="'+[1,0,2][i]+'"]').check();
+  await area.locator('[data-evaluate]').click();
+  assert((await area.locator('[data-result]').innerText()).includes('3 of 3 answers correct'));
+  assert.equal(await area.locator('[data-result] a[lang="de"]').count(),3);
+  for(const [i,field] of fields.entries())await field.locator('input[value="'+[0,1,0][i]+'"]').check();
+  assert(await area.locator('[data-result]').isHidden());
+  await area.locator('[data-evaluate]').click();
+  assert((await area.locator('[data-result]').innerText()).includes('0 of 3 answers correct'));
+  await area.locator('[data-reset]').click();
+  assert.equal(await area.locator('input:checked').count(),0);
+  assert(await area.locator('[data-result]').isHidden());
+ }
+ await interactive.close();
  console.log('Passed: DE/EN selection, return to German, English overview navigation, no JavaScript and 320/768/1280px layouts.');
 } finally {await browser?.close();await new Promise(r=>server.close(r));}

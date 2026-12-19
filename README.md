@@ -1,5 +1,10 @@
 # KI START
 
+## Aktueller nächster Lernschritt · 19.12.2026
+- Neu abgeschlossen: Lernpfad und fünf thematische Wissenstests vollständig auf Deutsch und Englisch, einschließlich 15 Fragen, Antwortoptionen, Lösungshinweisen und lokaler Auswertung.
+- Weiter offen: englische Fassungen der 30 Lernkapitel, 25 regulären Übungen, Prompt-Bibliothek, Spielwiese und Abschlussprojekt. Neue oder geänderte Inhalte weiter gleichzeitig in beiden Sprachen pflegen.
+- Öffentliche Website bleibt deaktiviert; GitHub Pages: Quellbranch None.
+
 Mehrseitige Lernplattform für KI-Einsteiger. GitHub Pages ist seit 18.12.2026 deaktiviert (Quellbranch: None).
 
 ## Seiten
@@ -122,3 +127,10 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Lernpfad, Bibliothek, Übungen und Spielwiese einschließlich Einstieg, vier Themenbereichen, Vorlagenliste, Wissenstests und Abschlussprojekt übernehmen die Blau-/Cyanfarben, Leseflächen und Eingabefelder des freigegebenen Weltkarten-Designs. Login-/Hauptbuttons bleiben Lime.
 - `assets/course-map.css` ist sprachunabhängig; keine neuen Texte oder Funktionsänderungen. Die noch ausstehenden vollständigen englischen Lerninhalte bleiben auf der Übersetzungs-Merkliste.
 - Öffentliche Vorschau erneut deaktiviert: GitHub Pages hat als Quellbranch „None“. Keine Veröffentlichung ohne neuen ausdrücklichen Auftrag; das Repository bleibt gemäß bestehender Entscheidung öffentlich.
+
+## Zweisprachiger Lernpfad und Wissenstests
+- Neue Seiten: `lernpfad-en.html` und `wissenstests-en.html`; Sprachauswahl funktioniert ohne JavaScript. Hauptseite, Login und Lernübersicht verlinken vorhandene englische Lernbereiche sprachrichtig.
+- `assets/knowledge-translations.en.json` enthält die redaktionellen Übersetzungen. `python3 scripts/build-language-pages.py` erzeugt daraus die englischen Seiten und `assets/knowledge-data-en.js`. IDs, korrekte Antwortindizes und Kapitelziele werden aus der deutschen Quelle übernommen und auf gleiche Fragen-/Optionszahlen geprüft.
+- Englische Auswertung, Hinweise bei unbeantworteten Fragen und Wiederholen/Zurücksetzen ergänzt. Keine Speicherung von Testantworten und keine zusätzliche Übertragung. Die verlinkten Originalkapitel bleiben als deutsch gekennzeichnet.
+- Alle neuen englischen Lernseiten und die Fragedaten bleiben im Hosting-Paket zugangsgeschützt. Englische Login-Weiterleitungen bleiben erhalten.
+- Prüfungen: `node scripts/knowledge-project-check.mjs` vergleicht alle Fragen/Antworten und statischen Lösungshinweise; `node scripts/language-browser.mjs` prüft DE/EN, Smartphone-Layouts, richtige/falsche/unvollständige Antworten und Zurücksetzen im Browser. `scripts/auth-check.py` prüft den Zugangsschutz der neuen Seiten und Daten.
