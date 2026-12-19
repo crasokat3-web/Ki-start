@@ -1,0 +1,23 @@
+/* One viewport-fixed background shared by all pages; no scroll animation. */
+body.world-background{position:relative;isolation:isolate;min-height:100vh;background-color:#080a12}
+body.world-background::before{
+content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-color:#071423;
+background-image:linear-gradient(90deg,rgba(5,14,30,.93),rgba(5,14,30,.76) 48%,rgba(5,14,30,.58)),url("images/world-network-soft.webp");
+background-position:center,center;background-size:cover;background-repeat:no-repeat;
+}
+/* Remove the old section-bound copies so the map stays in one place. */
+body.world-background main,
+body.world-background .hero,
+body.world-background .subhero,
+body.world-background.main-map .hero{background:transparent}
+body.world-background :is(.portal-facts,.benefits,.workbench,.about,.cta){background:rgba(8,24,39,.78)}
+body.world-background :is(.portal-cards article,.portal-access aside,.portal-login-card,.page-link,.entry-teaser,.exercise-panel,.lesson,.prompt-card,.course-lesson,.course-exercise,.card,.step,.portal-legal-grid>a){background:rgba(12,28,44,.91)}
+body.world-background :is(footer,.portal-footer){background:rgba(7,20,35,.89)}
+body.world-background .language-note{background:rgba(11,28,45,.88)}
+@media(max-width:550px){
+body.world-background::before{background-image:linear-gradient(rgba(5,14,30,.8),rgba(5,14,30,.88)),url("images/world-network-soft.webp");background-position:center,60% center}
+/* The map no longer needs a separate empty image band above mobile text. */
+body.world-background.main-map .hero,body.world-background .hero,body.world-background .portal-hero{padding-top:52px;min-height:0}
+}
+@media print{body.world-background::before{display:none}}

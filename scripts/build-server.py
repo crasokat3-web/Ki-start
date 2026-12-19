@@ -7,7 +7,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PAGES = {'login-en.html','index-en.html','index.html','ueber-uns.html','rechtliches.html','impressum.html','datenschutz.html','login.html'}
-PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css','main-map.css'}
+PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css','main-map.css','fixed-world-map.css'}
 
 def build(output: Path):
     output = output.resolve()

@@ -109,3 +109,9 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Weiche Weltkarte und abgestimmte Blau-/Cyanfarben auch auf der Lernübersicht nach Login und der Login-Seite; Lime bleibt die Farbe der Login-/Anmeldebuttons. Beide Seiten mit Deutsch-/Englisch-Auswahl; englische Login-Seite neu ergänzt.
 - Sprachwechsel und Links zwischen Hauptseite, Login und Lernübersicht erhalten die Sprache. Lernkapitel und Rechtstexte sind weiterhin deutsch und entsprechend angekündigt.
 - Englische Server-Anmeldung erhält englische Formulartexte, Fehler und Weiterleitungen. Keine Änderung an Zugangsschutz, Berechtigungen oder Zugangsdaten. Die GitHub-Vorschau bleibt ausdrücklich eine Vorschau ohne aktive Anmeldung.
+
+## Fixierte Weltkarte auf allen Seiten · 19.12.2026
+- Alle deutschen und englischen Seiten verwenden dieselbe statische Weltkarte als viewport-fixierten Hintergrund. Inhalte scrollen darüber; die Karte bewegt sich nicht mit.
+- Gemeinsame Datei `assets/fixed-world-map.css`, als letzte CSS-Datei geladen. Dunkle Verläufe und leicht durchscheinende Leseflächen halten Texte und Formulare lesbar; die Hintergrundebene nimmt keine Klicks entgegen.
+- Frühere Weltkarten in einzelnen Kopfbereichen sind ausgeblendet. Das Hosting-Paket enthält die gemeinsame CSS-Datei im öffentlichen Asset-Bereich.
+- Browserprüfung kontrolliert bei 320/1280 px auf jeder Seite, dass der Hintergrund beim tatsächlichen Scrollen fixiert bleibt.
