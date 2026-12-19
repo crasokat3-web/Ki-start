@@ -13,7 +13,13 @@ const uiText = window.KI_START_PLAYGROUND?.text || (value => value);
   const lesson = lessons[id], check = checks[id];
   byId("exercise-review-name").textContent = lesson.title;
   byId("exercise-source").href = check.source;
-  if(window.KI_START_PLAYGROUND?.english) byId("exercise-source").lang = "de";
+  if(window.KI_START_PLAYGROUND?.english) {
+    const translated = /-en\.html(?:#|$)/.test(check.source);
+    byId("exercise-source").lang = translated ? "en" : "de";
+    byId("exercise-source").textContent = translated
+      ? "Read the task and solution hints →"
+      : "Read the original task and solution hints (German) →";
+  }
   const criteria = [
     check.criterion,
     uiText("Ich habe das Ergebnis mit den Angaben und Grenzen des Arbeitsauftrags abgeglichen."),

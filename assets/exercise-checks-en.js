@@ -1,23 +1,23 @@
 "use strict";
 window.KI_START_EXERCISE_CHECKS={
   "einstieg-1": {
-    "source": "einstieg.html#uebung-1",
+    "source": "einstieg-en.html#uebung-1",
     "criterion": "The task, context, length and limits are clear."
   },
   "einstieg-2": {
-    "source": "einstieg.html#uebung-2",
+    "source": "einstieg-en.html#uebung-2",
     "criterion": "Correct unsupported claims before improving style."
   },
   "einstieg-3": {
-    "source": "einstieg.html#uebung-3",
+    "source": "einstieg-en.html#uebung-3",
     "criterion": "Justify your assessment with a specific passage."
   },
   "einstieg-4": {
-    "source": "einstieg.html#uebung-4",
+    "source": "einstieg-en.html#uebung-4",
     "criterion": "Questions address only missing details. The draft uses both answers without adding new facts."
   },
   "einstieg-5": {
-    "source": "einstieg.html#uebung-5",
+    "source": "einstieg-en.html#uebung-5",
     "criterion": "All three details are in the instruction; the invitation asks about Ben's availability and does not claim he has agreed."
   },
   "ki-grundlagen-1": {

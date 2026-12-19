@@ -34,8 +34,9 @@
         answer.textContent = (english ? "Correct answer: " : "Passende Antwort: ") + question.options[question.answer];
         const link = document.createElement("a");
         link.href = question.chapter;
-        link.textContent = english ? "Read the related chapter (German) →" : "Passendes Kapitel nachlesen →";
-        if (english) link.lang = "de";
+        const translated = /-en\.html(?:#|$)/.test(question.chapter);
+        link.textContent = english ? (translated ? "Read the related chapter →" : "Read the related chapter (German) →") : "Passendes Kapitel nachlesen →";
+        if (english) link.lang = translated ? "en" : "de";
         item.append(explanation, answer, link);
         list.append(item);
       });
@@ -43,7 +44,7 @@
       heading.textContent = english ? score + " of " + test.questions.length + " answers correct" : score + " von " + test.questions.length + " Antworten richtig";
       const next = document.createElement("p");
       next.textContent = score === test.questions.length
-        ? (english ? "All answers in this self-test are correct. Apply what you have learned in the final project (currently in German)." : "Alle Fragen dieses Selbsttests sind richtig beantwortet. Wende das Wissen jetzt im Abschlussprojekt an.")
+        ? (english ? "All answers in this self-test are correct. Apply what you have learned in the final project." : "Alle Fragen dieses Selbsttests sind richtig beantwortet. Wende das Wissen jetzt im Abschlussprojekt an.")
         : (english ? "Read the linked chapters for topics you are unsure about, then try the test again." : "Lies die verlinkten Kapitel zu deinen offenen Themen und probiere den Test danach erneut.");
       result.append(heading, list, next);
       result.focus();

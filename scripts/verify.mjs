@@ -89,7 +89,8 @@ for(const lang of ['de','en']){
  assert(html.includes('href="uebungen-en.html" lang="en"'));
  if(lang==='en'){
   assert(html.includes('spielwiese-en.html?vorlage=vorlage-007'));
-  assert.equal((html.match(/<a lang="de"[^>]*#uebung-/g)||[]).length,10);
+  assert.equal((html.match(/<a lang="de"[^>]*#uebung-/g)||[]).length,8);
+  assert.equal((html.match(/href="einstieg-en.html#uebung-/g)||[]).length,2);
   assert(html.indexOf('src="assets/playground-i18n.js"')<html.indexOf('src="assets/app.js"'));
  }
 }

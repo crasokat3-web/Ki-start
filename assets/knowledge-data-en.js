@@ -13,7 +13,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "Follow-up questions fill the specific gaps. A convincing draft does not make invented details correct.",
         "answer": 1,
-        "chapter": "einstieg.html#kapitel-5"
+        "chapter": "einstieg-en.html#kapitel-5"
       },
       {
         "text": "The playground does not use conversation history. Which follow-up instruction works on its own?",
@@ -24,7 +24,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "The complete instruction repeats the necessary facts and limits. The other versions rely on a conversation history that is not available.",
         "answer": 0,
-        "chapter": "einstieg.html#kapitel-6"
+        "chapter": "einstieg-en.html#kapitel-6"
       },
       {
         "text": "A draft contains a reason for cancelling that was never provided. What should you improve first?",
@@ -35,7 +35,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "Correct factual errors before working on style. Brevity and politeness cannot replace evidence.",
         "answer": 2,
-        "chapter": "einstieg.html#kapitel-3"
+        "chapter": "einstieg-en.html#kapitel-3"
       }
     ],
     "id": "einstieg"

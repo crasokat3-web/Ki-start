@@ -38,7 +38,7 @@ try{
   await page.locator('#clear-prompt').click();assert.equal(await page.locator('#comparison-first').inputValue(),'');assert.equal(await page.locator('#practice-input').inputValue(),'');
   await page.goto(base+'spielwiese-en.html?lektion=einstieg-5&private=do-not-transfer');
   await expect(page.locator('#practice-input')).toHaveValue(/city park entrance/);
-  assert.equal(await page.locator('#exercise-checklist input').count(),3);assert.equal(await page.locator('#exercise-source').getAttribute('lang'),'de');
+  assert.equal(await page.locator('#exercise-checklist input').count(),3);assert.equal(await page.locator('#exercise-source').getAttribute('lang'),'en');
   for(const check of await page.locator('#exercise-checklist input').all())await check.check();
   await expect(page.locator('#exercise-review-status')).toContainText('All criteria self-checked');
   await page.locator('#practice-input').fill('Write a new invitation');assert.equal(await page.locator('#exercise-checklist input:checked').count(),0);
@@ -50,11 +50,16 @@ try{
   assert.equal(transfers.length,0);assert.deepEqual(errors,[]);await context.close();
  }
  const context=await browser.newContext(),page=await context.newPage();
- // Every translated exercise can be loaded and returns to a real German source.
+ // Every translated exercise loads; translated chapter sources stay English.
  const data=JSON.parse(await readFile('assets/playground-content.en.json','utf8'));
  for(const [id,lesson] of Object.entries(data.lessons)){
   await page.goto(base+'spielwiese-en.html?lektion='+id);await expect(page.locator('#exercise-review-name')).toHaveText(lesson.title);
   await expect(page.locator('#practice-input')).toHaveValue(lesson.prompt);await expect(page.locator('#exercise-checklist')).toContainText(lesson.criterion);
+  const translated=id.startsWith('einstieg-');
+  assert.equal(await page.locator('#exercise-source').getAttribute('lang'),translated?'en':'de');
+  await page.locator('#exercise-source').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),translated?'en':'de');
+  assert(await page.locator(new URL(page.url()).hash).evaluate(node=>node.open));
  }
  for(const query of ['vorlage=unknown','lektion=__proto__','projekt=unknown']){
   await page.goto(base+'spielwiese-en.html?'+query);await expect(page.locator('#practice-feedback')).toContainText('not found');

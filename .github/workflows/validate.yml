@@ -15,7 +15,9 @@ jobs:
         with:
           node-version: '22'
       - name: JavaScript, content and interaction checks
-        run: node scripts/verify.mjs
+        run: |
+          node scripts/verify.mjs
+          python3 scripts/lesson-language-check.py
       - name: Exercise self-review checks
         run: |
           node scripts/exercise-review-check.mjs

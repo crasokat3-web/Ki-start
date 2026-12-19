@@ -5,7 +5,8 @@
 - Lernpfad, fünf Wissenstests mit 15 Fragen und das vollständige Abschlussprojekt sind auf Deutsch und Englisch verfügbar.
 - Neu abgeschlossen: englisches Projektarbeitsblatt, Lösungshinweise, lokale Rückmeldungen, Selbsteinschätzung sowie Kopieren und UTF-8-Download. Der englische Projektlink lädt einen englischen Auftrag in die noch deutschsprachige Spielwiese; dieser Sprachstand wird am Link erklärt.
 - Neu: vollständige englische Spielwiese mit 80 übersetzten Vorlagen, 25 Übungsaufträgen samt Kriterien, englischem lokalem Prompt-Check, Ergebnisvergleich und Statusmeldungen. Beide Sprachen verwenden dieselbe Interaktionslogik.
-- Nächster offener Schritt: 30 englische Lernkapitel übersetzen; anschließend die eigenständigen Bibliotheksseiten. Die Vorlagen selbst sind in der Spielwiese bereits zweisprachig.
+- Nächster offener Schritt: die verbleibenden 24 englischen Lernkapitel in Grundlagen, Werkzeugen, Alltag und Chancen übersetzen; anschließend die eigenständigen Bibliotheksseiten. Die Vorlagen selbst sind in der Spielwiese bereits zweisprachig.
+- Neu: Einstieg vollständig auf Englisch mit sechs Kapiteln, fünf Übungen, Lösungshinweisen und übersetzter Erklärgrafik. Verknüpfungen aus Lernübersichten, Wissenstests und Spielwiese öffnen die englische Fassung.
 - Neu: englische Übungenübersicht mit zehn vertiefenden Aufgabenverweisen, Prompt-Vergleich und dreiteiligem Selbstcheck. Kapitel und Lösungshinweise bleiben als Deutsch gekennzeichnet.
 - Neue und geänderte Inhalte weiter gleichzeitig in beiden Sprachen pflegen. Echter Login und echte KI-Antworten bleiben für die spätere Serverbereitstellung vorgesehen.
 
@@ -15,7 +16,7 @@ Mehrseitige Lernplattform für KI-Einsteiger. Frühere Vermerke über die deakti
 - index.html: kompakte Hauptseite mit „Jetzt registrieren“
 - registrieren.html / registrieren-en.html: Registrierungsformular-Vorschau und Verbindung zum Login
 - lernpfad.html: kompakte Übersicht der Lernbereiche
-- einstieg.html: ausführlicher Einstieg mit sechs Kapiteln und fünf Übungen
+- einstieg.html / einstieg-en.html: ausführlicher Einstieg mit sechs Kapiteln und fünf Übungen auf Deutsch und Englisch
 - ki-grundlagen.html: Grundlagen und Grenzen
 - ki-tools.html: Werkzeugarten und Auswahlkriterien
 - ki-alltag.html: praktische Alltagsbeispiele
@@ -166,3 +167,11 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Ohne JavaScript bleiben Aufgaben und Fragen lesbar; ein Hinweis verweist auf die statischen Lösungen der Wissenstests. Das Hosting-Paket behandelt die neue Seite automatisch als geschützt.
 - Lokal bestanden: Gesamtcheck, Übungs-Selbstchecks, Ergebnisvergleich und Wissenstests/Abschlussprojekt. Browserprüfungen für beide Quizsprachen, Sprachwechsel, Promptübergabe und 320/768/1280 px erweitert; hier nicht ausführbar, weil der installierte Chromium-Starter keine Browserdatei hat und der Browserdownload mit HTTP 403 scheitert. Diese Prüfungen laufen weiterhin in GitHub CI.
 - GitHub Pages bleibt deaktiviert. Nächster Schritt: vollständige englische Lernkapitel, anschließend Bibliotheksseiten.
+
+## Englische Einstiegskapitel · 19.12.2026
+- `einstieg-en.html` enthält alle sechs Kapitel, fünf Übungen, redaktionellen Beispiele, Lösungshinweise, Lernziele, Zusammenfassungen und die vierteilige Erklärgrafik des Einstiegs. Alternativtext des Bildes sowie zugängliche Navigationsbeschriftungen sind englisch. Beide Fassungen zeigen nun korrekt fünf praktische Übungen an.
+- `assets/lesson-translations.en.json` ergänzt den gemeinsamen Übersetzungskatalog. Der Sprachgenerator bricht für übersetzte Lernbereiche bei fehlenden Texten ab. Die deutschen Inhalte bleiben die strukturelle Quelle; Kapitel- und Übungskennungen sind identisch.
+- Die fünf angezeigten englischen Arbeitsaufträge und Prüfkriterien stimmen exakt mit den entsprechenden Spielwiesendaten überein. Alle fünf Rückverweise aus der Spielwiese und die drei Kapitelverweise des Einstiegs-Wissenstests öffnen englische Kapitel. Noch deutsche Kapitel bleiben ausdrücklich gekennzeichnet. Die Live-Seite bleibt deaktiviert.
+- Lokal bestanden: `node scripts/verify.mjs`, `python3 scripts/lesson-language-check.py`, Übungs-Selbstchecks, Ergebnisvergleich sowie Wissenstests/Abschlussprojekt. Der neue Sprachcheck prüft vollständige Textabdeckung, Alt-/ARIA-Texte, Struktur, identische Aufträge/Kriterien, reproduzierbare Generierung und geschützte Ablage im Hosting-Paket.
+- Browserprüfungen erweitert: alle Einstiegskapitel und Lösungen ohne JavaScript bei 320/768/1280 px; aufgeklappte Kapitel bei Direktlinks; Übung → englische Spielwiese → englische Lösungshinweise; Wissenstest → englisches Kapitel. Die bestehende lokale Chromium-Einschränkung bleibt bestehen; Ausführung ist in GitHub CI vorgesehen.
+- Als Nächstes offen: 24 Kapitel und ihre Übungen/Lösungshinweise in den vier weiteren Lernbereichen übersetzen, danach die Bibliotheksseiten. Insgesamt bleiben 30 Kapitel und 25 reguläre Übungen erhalten.
