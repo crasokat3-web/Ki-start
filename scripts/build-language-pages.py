@@ -28,7 +28,7 @@ class Translate(HTMLParser):
         result = self.source
         for start,end,text in reversed(self.edits): result = result[:start]+text+result[end:]
         return result
-BILINGUAL_PAGES = ('index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese')
+BILINGUAL_PAGES = ('index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese','registrieren')
 
 # Preserve canonical IDs, answer indices and chapter links in both languages.
 source_tests = json.loads((ROOT/'assets/knowledge-data.js').read_text().split('=',1)[1].strip().rstrip(';'))
@@ -45,7 +45,7 @@ for original, translated in zip(source_tests, translated_tests):
 for name in BILINGUAL_PAGES:
     source = (ROOT/(name+'.html')).read_text()
     result = Translate(source).result().replace('lang="de" data-theme','lang="en" data-theme')
-    for de,en in {'Deutsch':'German','Englisch':'English','Sprachauswahl':'Language selection','Hauptnavigation':'Main navigation','Fußnavigation':'Footer navigation','KI START Startseite':'KI START home','Schematische Weltkugel als Ersatzdarstellung':'Schematic globe fallback'}.items():
+    for de,en in {'Deutsch':'German','Englisch':'English','Sprachauswahl':'Language selection','Hauptnavigation':'Main navigation','Fußnavigation':'Footer navigation','KI START Startseite':'KI START home','Schematische Weltkugel als Ersatzdarstellung':'Schematic globe fallback','Registrierungsformular (Vorschau)':'Registration form (preview)'}.items():
         result = result.replace('aria-label="'+de+'"','aria-label="'+en+'"')
     result = result.replace('hreflang="de" aria-current="page"','hreflang="de"').replace('lang="en" hreflang="en"','lang="en" hreflang="en" aria-current="page"')
     # Preserve language between all available translated pages.
@@ -54,7 +54,7 @@ for name in BILINGUAL_PAGES:
     # Restore the German language link and alternate metadata.
     result = result.replace('href="'+name+'-en.html" lang="de"','href="'+name+'.html" lang="de"')
     result = result.replace('hreflang="de" href="'+name+'-en.html"','hreflang="de" href="'+name+'.html"')
-    result = result.replace('<main id="inhalt">','<main id="inhalt"><p class="language-note" lang="en">English is available for the main page, login, learning home, learning path, knowledge tests, final project and playground. The full lessons, exercise overview, library pages and legal pages are currently in German.</p>')
+    result = result.replace('<main id="inhalt">','<main id="inhalt"><p class="language-note" lang="en">English is available for the main page, login, registration, learning home, learning path, knowledge tests, final project and playground. The full lessons, exercise overview, library pages and legal pages are currently in German.</p>')
     result = result.replace('placeholder="Nach Freischaltung verfügbar"','placeholder="Available once access is enabled"').replace('placeholder="Noch nicht verfügbar"','placeholder="Not available yet"')
     if name == "wissenstests":
         result = result.replace('src="assets/knowledge-data.js"','src="assets/knowledge-data-en.js"')

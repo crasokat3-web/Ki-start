@@ -174,3 +174,13 @@ assert(read("index.html").includes("<!--ACCESS_STATUS-->"),"Static preview acces
 
 
 await import("./playground-language-check.mjs");
+
+for(const suffix of ["", "-en"]){
+ const home=read("index"+suffix+".html"),register=read("registrieren"+suffix+".html"),login=read("login"+suffix+".html");
+ assert(home.includes('href="registrieren'+suffix+'.html"'));
+ assert(register.includes('href="login'+suffix+'.html"'));
+ assert(login.includes('href="registrieren'+suffix+'.html"'));
+ assert(register.includes('<!--REGISTER_FORM-->')&&register.includes('<fieldset disabled>'));
+ assert(!register.includes('action="/register"'));
+}
+console.log("Passed: bilingual registration links and disabled static account previews.");

@@ -18,7 +18,7 @@ try {
  for(const width of [320,768,1280]){
   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese']){
+  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese','registrieren']){
    await page.goto(base+name+'.html');
    assert.equal(await page.locator('body.main-map').count(),1);
    assert.equal(await page.locator('#earth-stage').count(),0);
@@ -64,6 +64,14 @@ try {
  assert.equal(await quiz.locator('h1').innerText(),'Your final project');
  await quiz.locator('.language-switch a[lang="de"]').click();
  assert.equal(await quiz.locator('h1').innerText(),'Dein Abschlussprojekt');
+ await quiz.goto(base+'index-en.html');
+ await quiz.locator('#start a[href="registrieren-en.html"]').click();
+ assert.equal(await quiz.locator('h1').innerText(),'Register now.');
+ assert.equal(await quiz.locator('fieldset[disabled] input').count(),4);
+ assert.equal(await quiz.locator('form[action]').count(),0,'Static preview cannot submit account details');
+ await quiz.locator('a[href="login-en.html"]').first().click();
+ assert.equal(await quiz.locator('html').getAttribute('lang'),'en');
+ assert.equal(await quiz.locator('a[href="registrieren-en.html"]').count(),1);
  await interactive.close();
  console.log('Passed: DE/EN selection, return to German, English overview navigation, no JavaScript and 320/768/1280px layouts.');
 } finally {await browser?.close();await new Promise(r=>server.close(r));}

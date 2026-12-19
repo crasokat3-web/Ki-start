@@ -11,7 +11,8 @@
 Mehrseitige Lernplattform für KI-Einsteiger. Frühere Vermerke über die deaktivierte Live-Seite weiter unten dokumentieren den damaligen Stand; maßgeblich ist die aktuelle Veröffentlichungsfreigabe oben.
 
 ## Seiten
-- index.html: kompakte Startseite
+- index.html: kompakte Hauptseite mit „Jetzt registrieren“
+- registrieren.html / registrieren-en.html: Registrierungsformular-Vorschau und Verbindung zum Login
 - lernpfad.html: kompakte Übersicht der Lernbereiche
 - einstieg.html: ausführlicher Einstieg mit sechs Kapiteln und fünf Übungen
 - ki-grundlagen.html: Grundlagen und Grenzen
@@ -150,3 +151,10 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Sprachwechsel übernimmt ausschließlich feste Vorlagen-, Übungs- und Projektkennungen. Eigene Eingaben, Vergleiche und Häkchen werden nicht übertragen oder gespeichert; vor einem Seitenwechsel weiterhin bewusst sichern. Der englische Projektlink öffnet direkt die englische Spielwiese.
 - Deutsch bleibt erhalten. Statusmeldungen und Vergleichslogik werden gemeinsam gepflegt; englische Formulierungsanalyse nutzt englische Wortmuster. Kein automatischer Qualitätsnachweis und keine Faktenprüfung.
 - Prüfungen: `scripts/playground-language-check.mjs` läuft mit dem Gesamtcheck; `scripts/playground-language-browser.mjs` mit dem Sprach-Browsercheck. Abgedeckt: Datenabgleich, alle 25 Übungsübernahmen, Kategorien, Prompt-Feedback, Zurücksetzen, Sprachwechsel, 320/768/1280 px und simulierte KI-Antworten/Fehler ohne echte Anfrage. GitHub Pages bleibt ausdrücklich öffentlich.
+
+## Registrierung und Login vorbereiten · 19.12.2026
+- Hauptbutton heißt „Jetzt registrieren“ / „Register now“ und führt zur neuen Registrierungsseite. Name, E-Mail, Passwort und Passwortbestätigung sind vorgesehen; Login und Registrierung sind gegenseitig verknüpft und behalten Deutsch/Englisch bei.
+- GitHub Pages bleibt öffentliche Vorschau: Formulare sind deaktiviert und erfassen keine Kontodaten. Der Nutzer hat bestätigt, dass Hosting noch nicht verfügbar ist und Seiten sowie Serverfunktion vorbereitet werden sollen.
+- Serverpaket: Registrierung ist standardmäßig deaktiviert. Mit `KI_START_REGISTRATION_ENABLED=1` werden CSRF-geschützte Kontoanlage, validierte Eingaben, Passwort-Hash, Begrenzung der Versuche und anschließender Login nutzbar. Neue Schemafelder erhalten Bestandskonten. Registrierung ersetzt keine Kaufberechtigung und bestätigt noch keinen E-Mail-Besitz.
+- Auf dem PHP-Host schützen vorhandene Sitzungsprüfungen sämtliche Lernseiten und Lernassets. GitHub Pages führt diesen Servercode nicht aus. E-Mail-Bestätigung, Passwort-Wiederherstellung und tatsächliche Bereitstellung bleiben offen; Details in SERVER-LOGIN.md.
+- Prüfung: bestehende Inhalts-/Browserprüfungen plus Registrierung → Login → geschützte Lernseiten → Logout, Ablehnung ungültiger/duplizierter Daten, Migration, Rate-Limits, CSRF und deaktivierter Standardzustand.

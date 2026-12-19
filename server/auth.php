@@ -18,6 +18,10 @@ function auth_db(array $config): PDO {
     $db = new PDO('sqlite:' . $config['directory'] . '/users.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $db->exec('PRAGMA busy_timeout=5000');
     $db->exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1)');
+    // Migrate existing operator-created accounts without replacing their data.
+    $columns = $db->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_COLUMN, 1);
+    if (!in_array('display_name', $columns, true)) { $db->exec("ALTER TABLE users ADD COLUMN display_name TEXT NOT NULL DEFAULT ''"); }
+    if (!in_array('created_at', $columns, true)) { $db->exec('ALTER TABLE users ADD COLUMN created_at INTEGER NOT NULL DEFAULT 0'); }
     $db->exec('CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL)');
     $db->exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
     $dummy = $db->query("SELECT value FROM settings WHERE key='dummy'")->fetchColumn();
@@ -63,10 +67,11 @@ function auth_csrf(): bool {
     return is_string($token) && strlen($token) === 64 && hash_equals($_SESSION['csrf'], $token);
 }
 
-function auth_limit(PDO $db, array $config, string $email): bool {
+function auth_limit(PDO $db, array $config, string $email, bool $registration = false): bool {
+    $prefix = $registration ? "register:" : "login:";
     $keys = [
-        'ip:' . hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown', $config['secret']) => 20,
-        'email:' . hash_hmac('sha256', $email, $config['secret']) => 8
+        $prefix . 'ip:' . hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown', $config['secret']) => ($registration ? 5 : 20),
+        $prefix . 'email:' . hash_hmac('sha256', $email, $config['secret']) => ($registration ? 3 : 8)
     ];
     $now = time();
     $db->exec('BEGIN IMMEDIATE');
@@ -98,11 +103,19 @@ function auth_login(PDO $db, string $email, string $password): bool {
     return true;
 }
 
-function auth_create_user(PDO $db, string $email, string $password): void {
+function auth_create_user(PDO $db, string $email, string $password, string $name = ""): void {
     $email = strtolower(trim($email));
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email)>254 || !preg_match('//u',$password)
-        || preg_match_all('/./us',$password)<12 || strlen($password)>72) { throw new InvalidArgumentException('Invalid email or password length'); }
-    $db->prepare('INSERT INTO users(email,password_hash) VALUES (?,?)')->execute([$email,password_hash($password,PASSWORD_DEFAULT)]);
+        || str_contains($password, chr(0)) || preg_match_all('/./us',$password)<12 || strlen($password)>72) { throw new InvalidArgumentException('Invalid email or password length'); }
+    $db->prepare('INSERT INTO users(email,password_hash,display_name,created_at) VALUES (?,?,?,?)')->execute([$email,password_hash($password,PASSWORD_DEFAULT),$name,time()]);
+}
+
+function auth_registration_valid(string $name, string $email, string $password, string $confirmation): bool {
+    return $name !== '' && preg_match('//u', $name) === 1 && !preg_match('/[\x00-\x1F\x7F]/u', $name)
+        && preg_match_all('/./us', $name) <= 100
+        && filter_var($email, FILTER_VALIDATE_EMAIL) !== false && strlen($email) <= 254
+        && preg_match('//u', $password) === 1 && preg_match_all('/./us', $password) >= 12
+        && !str_contains($password, chr(0)) && strlen($password) <= 72 && $password === $confirmation;
 }
 
 function auth_escape(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }

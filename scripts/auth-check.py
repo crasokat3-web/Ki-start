@@ -126,3 +126,5 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
     finally:
         process.terminate();process.wait(timeout=10);db.close();log.close()
 
+
+subprocess.run(["python3", str(ROOT/"scripts/registration-check.py")], check=True)

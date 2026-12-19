@@ -2,7 +2,7 @@
 
 ## Was jetzt vorhanden ist
 - index.html: öffentliche Hauptseite mit kurzer Angebotsbeschreibung
-- login.html: klar gekennzeichnete, deaktivierte GitHub-Vorschau
+- login.html und registrieren.html (auch Englisch): klar gekennzeichnete, deaktivierte GitHub-Vorschauen
 - plattform.html: bisherige Homepage als Einstieg in die Lernplattform
 - server/: echter PHP-Login mit Datenbank, Sitzungen und geschützter Auslieferung
 - scripts/build-server.py: erzeugt ein neues Serverpaket
@@ -32,8 +32,8 @@ Workflow-Artefakt, ohne Testkonten oder Datenbanken.
 - var/ oder KI_START_DATA_DIR: private Datenbank und Sitzungen, niemals öffentlich
 
 Alle Lernseiten und Lerninhalte, einschließlich assets/templates.js, werden auf dem
-Server vor dem Ausliefern auf eine gültige Sitzung geprüft. Nur Startseite, Über uns,
-Login, Rechtliches, Impressum und Datenschutz sind öffentlich.
+Server vor dem Ausliefern auf eine gültige Sitzung geprüft. Nur Hauptseite, Über uns,
+Login, Registrierung, Rechtliches, Impressum und Datenschutz sind öffentlich.
 
 ## Hosting einrichten
 Die Anwendung ist für eine eigene Domain oder Subdomain an deren Wurzel vorbereitet.
@@ -46,14 +46,14 @@ Folgende Umgebungsvariablen im PHP-Prozess setzen:
 - KI_START_AUTH_SECRET: zufälliger geheimer Wert, mindestens 32 Zeichen
 - KI_START_DATA_DIR: privates, für PHP schreibbares Verzeichnis außerhalb des Webroots
 - KI_START_DEV_HTTP: im echten Betrieb NICHT setzen
+- KI_START_REGISTRATION_ENABLED: nur nach Bereitstellungsprüfung ausdrücklich auf `1` setzen, um die öffentliche Kontoanlage zu aktivieren. Ohne diesen Wert bleibt das Registrierungsformular gesperrt; POST /register antwortet mit 503.
 
 Hinter einem HTTPS-Proxy muss der Hoster HTTPS korrekt in der PHP-Serverumgebung
 abbilden. Die Anwendung vertraut nicht blind auf vom Client gesetzte Forwarded-Header.
 Fehlende Konfiguration führt zu 503; die Anwendung schaltet keinen unsicheren Login frei.
 
 ## Ein Konto administrativ anlegen
-Es gibt bewusst noch keine öffentliche Registrierung oder Kauf-Freischaltung.
-Konten werden zunächst durch den Betreiber angelegt.
+Die administrative Kontoanlage bleibt zusätzlich zur vorbereiteten öffentlichen Registrierung verfügbar. Eine Kauf-Freischaltung ist nicht enthalten.
 
 E-Mail-Adresse als erstes Argument, Passwort über Standardeingabe an
 `php private/create-user.php E-MAIL` übergeben. Das Passwort nicht als
@@ -71,6 +71,15 @@ unset ki_account_password ki_account_email
 Passwörter werden gehasht, nicht im Klartext gespeichert. Eine Selbstbedienungsfunktion
 für vergessene Passwörter ist noch nicht enthalten; diese ist für einen größeren
 Kundenbetrieb vor dem Start zu ergänzen.
+
+## Registrierung
+GET /registrieren.html bzw. /registrieren-en.html liefert nach Aktivierung ein echtes Formular mit CSRF-Token. POST /register prüft Namen (1–100 Zeichen), E-Mail, Passwort (mindestens 12 Zeichen und höchstens 72 UTF-8-Bytes) und Passwortbestätigung. Ungültige Eingaben und doppelte E-Mail-Adressen überschreiben kein bestehendes Konto. Name und E-Mail werden bei Fehlern HTML-escaped angezeigt, Passwörter niemals zurückgesendet.
+
+Gespeichert werden Name, normalisierte E-Mail-Adresse, Erstellungszeitpunkt und Passwort-Hash; keine Passwortbestätigung und kein Klartextpasswort. Bestehende Datenbanken erhalten zusätzliche Spalten, bestehende Konten bleiben erhalten. Neue Konten sind im vorbereiteten Basismodell aktiv. Das ist noch keine bezahlte Kursberechtigung; Kauf und gesonderte Kursfreigaben sind nicht implementiert.
+
+Nach Registrierung führt eine Weiterleitung zum Login, mit einmaligem Erfolgshinweis. Ein Konto wird nicht automatisch angemeldet. Erst die Anmeldung öffnet die bestehenden geschützten Lernseiten. Name und E-Mail werden nicht für Marketing verwendet. Es wird keine Bestätigungs-E-Mail verschickt; die E-Mail-Adresse ist damit noch nicht auf Besitz geprüft. E-Mail-Verifizierung und Passwort-Wiederherstellung sind vor einem offenen Kundenbetrieb noch zu ergänzen.
+
+Registrierung ist getrennt vom Login auf fünf Versuche pro IP-Kennung und drei pro E-Mail-Kennung innerhalb 15 Minuten begrenzt. Keine produktive Aktivierung durch dieses Code-Update. Die echte Bereitstellung bei Haendel-IT ist noch nicht verfügbar; laut Auftrag bleiben die öffentlichen GitHub-Formulare deaktiviert.
 
 ## Anmeldeablauf
 GET /login.html liefert auf dem Server das aktive Formular mit CSRF-Token.
@@ -93,12 +102,12 @@ Anmeldeversuchen nach Ablauf bereinigt; ein regelmäßiger Aufräumjob ist einzu
 4. GitHub Pages für die Lerninhalte abschalten und das Repository mit den
    Lerninhalten vor einem geschützten Verkauf privat stellen oder entsprechend trennen.
    Bereits zuvor öffentlich veröffentlichte Inhalte werden dadurch nicht rückwirkend geheim.
-5. Verkauf, Registrierung, Passwort-Wiederherstellung und echte KI separat fertigstellen.
+5. E-Mail-Verifizierung, Passwort-Wiederherstellung, Verkauf/Kursberechtigungen und echte KI vor einem offenen Kundenbetrieb ergänzen; Registrierung erst danach bewusst aktivieren.
    Dieses Paket aktiviert weder Käufe noch die OpenAI-API.
 
 ## Prüfung
 `python3 scripts/auth-check.py` baut ein Wegwerf-Paket, legt ausschließlich darin
-ein zufälliges Testkonto an und testet den echten PHP-Server. Das freigegebene
+ein zufälliges Testkonto an und testet den echten PHP-Server. Anschließend prüft `scripts/registration-check.py` Registrierung, Datenbankmigration und nachfolgenden Login in einem weiteren Wegwerf-Paket. Das freigegebene
 Bereitstellungspaket wird anschließend neu und ohne dieses Testkonto gebaut.
 Offizielle PHP-Dokumentation:
 https://www.php.net/manual/en/session.security.ini.php
