@@ -1,0 +1,463 @@
+{
+  "categories": {
+    "Alltag": "Everyday life",
+    "Beruf & Kommunikation": "Work & communication",
+    "Lernen": "Learning",
+    "Texte & Inhalte": "Writing & content",
+    "Marketing": "Marketing",
+    "Eigene Projekte": "Personal projects",
+    "Technik & Code": "Technology & code",
+    "Kreativität & Bilder": "Creativity & images",
+    "Organisation": "Organisation",
+    "Bewerbung & Karriere": "Applications & careers"
+  },
+  "templates": {
+    "vorlage-001": {
+      "title": "Organise a shopping list",
+      "prompt": "Sort this shopping list by typical supermarket sections: [list]. Output: a table with section, item and specified quantity. Quality: combine duplicate items; do not add products or quantities."
+    },
+    "vorlage-002": {
+      "title": "Plan a week of meals",
+      "prompt": "Plan five simple dinners for [number of people], within [budget] and with [dietary preferences]. Available cooking time: [minutes]. Output: a table with dish, ingredients and estimated preparation time, followed by a shopping list. Quality: label costs and times as estimates and respect the stated intolerances."
+    },
+    "vorlage-003": {
+      "title": "Find gift ideas",
+      "prompt": "Suggest eight gifts for [person and interests] for [occasion], with a budget of [amount]. Output: a list with the idea, its personal relevance and an inexpensive alternative. Quality: do not invent current retailer offers or delivery times."
+    },
+    "vorlage-004": {
+      "title": "Share household tasks",
+      "prompt": "Share these tasks fairly among [people and available time]: [tasks]. Output: a weekly plan with responsibility and approximate duration. Quality: account for shift patterns and free time; ask about unclear tasks."
+    },
+    "vorlage-005": {
+      "title": "Write a friendly message",
+      "prompt": "Write a friendly message to [person] about [request]. Goal: [result]. Facts: [details]. Output: two versions of no more than 60 words each, one informal and one slightly more formal. Quality: do not invent reasons or make accusations."
+    },
+    "vorlage-006": {
+      "title": "Create a packing list",
+      "prompt": "Create a packing list for a [type of trip] to [destination] for [duration] with [number of people]. Activities: [details]. Output: a checklist grouped into documents, clothing, technology and other items. Quality: flag weather-dependent items and do not invent entry requirements."
+    },
+    "vorlage-007": {
+      "title": "Cancel an appointment",
+      "prompt": "Write a cancellation for [appointment] to [recipient]. Alternative period: [period]. Output: subject line and message of no more than 80 words. Quality: stay polite; do not invent a reason for cancelling."
+    },
+    "vorlage-008": {
+      "title": "Draft a private sales listing",
+      "prompt": "Create a private sales listing for [item] using these details: [condition, accessories, price, collection]. Output: a headline and clearly structured listing. Quality: do not invent features, legal assurances or guarantees; mark missing details."
+    },
+    "vorlage-009": {
+      "title": "Prepare a meeting",
+      "prompt": "Plan a meeting about [topic] with [participants], lasting [minutes]. Goal: [decision]. Output: an agenda with time blocks, guiding questions and the desired result for each item. Quality: stay within the available time and distinguish information from decisions."
+    },
+    "vorlage-010": {
+      "title": "Write an email to a customer",
+      "prompt": "Write a factual email to [customer] about [request]. Known facts: [facts]. Output: subject, short introduction, request and next step; no more than 150 words. Quality: do not invent delivery dates or service commitments."
+    },
+    "vorlage-011": {
+      "title": "Give constructive feedback",
+      "prompt": "Write feedback to [role] about this observed situation: [observation]. Desired change: [goal]. Output: one sentence each for the observation, impact and specific request. Quality: describe behaviour rather than judging the person; do not assign blame."
+    },
+    "vorlage-012": {
+      "title": "Summarise a conversation",
+      "prompt": "Summarise these anonymised conversation notes: [notes]. Output: sections for decisions, tasks with responsibilities and open questions. Quality: do not invent decisions, names or deadlines."
+    },
+    "vorlage-013": {
+      "title": "Answer a customer enquiry",
+      "prompt": "Draft a reply to this anonymised enquiry: [enquiry]. Our confirmed service scope: [details]. Output: a friendly reply with follow-up questions for missing details. Quality: only promise services explicitly stated."
+    },
+    "vorlage-014": {
+      "title": "Structure meeting minutes",
+      "prompt": "Turn these meeting notes into a record of outcomes: [notes]. Output: a table with topic, result, task, responsibility and date. Quality: mark unspecified responsibilities and dates as [undecided]."
+    },
+    "vorlage-015": {
+      "title": "Ask precise follow-up questions",
+      "prompt": "Write three precise follow-up questions about this unclear instruction: [instruction]. Output: questions about the goal, necessary information and acceptance criteria. Quality: only ask for information that is not already provided."
+    },
+    "vorlage-016": {
+      "title": "Structure a shift handover",
+      "prompt": "Organise these anonymised handover notes: [notes]. Output: sections for current status, open tasks, reported deviations and contacts identified by role. Quality: do not invent approvals or safety instructions; refer unclear matters for consultation."
+    },
+    "vorlage-017": {
+      "title": "Explain a concept simply",
+      "prompt": "Explain [concept] for [audience and prior knowledge]. Output: a short explanation, an everyday analogy and a concrete example. Quality: explain new technical terms and state the limits of the analogy."
+    },
+    "vorlage-018": {
+      "title": "Create flashcards",
+      "prompt": "Create flashcards from this learning text: [text]. Output: ten question-and-answer pairs, each covering one learning point. Quality: use only the source text; flag questions it cannot answer."
+    },
+    "vorlage-019": {
+      "title": "Create a learning plan",
+      "prompt": "Create a learning plan for [topic]. Goal: [skill]. I have [minutes] each day for [weeks]. Output: a weekly plan with learning goal, exercise and self-check. Quality: start from [prior knowledge], include revision and stay within the time budget."
+    },
+    "vorlage-020": {
+      "title": "Summarise learning material",
+      "prompt": "Summarise the following material for [level]: [text]. Output: five key points, three important terms and two comprehension questions. Quality: add no new facts; flag unclear claims in the source."
+    },
+    "vorlage-021": {
+      "title": "Practise a language dialogue",
+      "prompt": "Practise a dialogue with me in [language] at [level]. Situation: [situation]. Output: start with exactly one short utterance and wait for my reply. Quality: then correct no more than two errors and explain them simply."
+    },
+    "vorlage-022": {
+      "title": "Create practice exercises",
+      "prompt": "Create six exercises on [topic] for [level]. Output: three difficulty levels, followed by separate solutions with working or reasoning. Quality: the exercises must be solvable with the stated prior knowledge."
+    },
+    "vorlage-023": {
+      "title": "Test my knowledge",
+      "prompt": "Test my knowledge of [topic] at [level]. Output: ask only one question initially; wait for my answer, then explain the solution. Quality: adapt the next question to my answer and do not skip explanations."
+    },
+    "vorlage-024": {
+      "title": "Distinguish two concepts",
+      "prompt": "Explain the difference between [concept A] and [concept B] for [audience]. Output: a comparison table with definition, use case and one example per concept. Quality: include similarities and avoid misleading simplification."
+    },
+    "vorlage-025": {
+      "title": "Outline an article",
+      "prompt": "Outline an article about [topic] for [audience]. Goal: [benefit]. Output: a suggested title, an introduction idea and five sections, each with a key question. Quality: do not invent studies or sources; mark points requiring research."
+    },
+    "vorlage-026": {
+      "title": "Write an introduction",
+      "prompt": "Write an introduction for a [text type] about [topic]. Audience: [people]. Facts: [facts]. Output: three different openings of no more than 60 words each. Quality: avoid exaggerated promises and use only the given facts."
+    },
+    "vorlage-027": {
+      "title": "Proofread a text",
+      "prompt": "Check this text for spelling, grammar and clarity: [text]. Output: a corrected version and a short list of the main changes. Quality: do not change the meaning or personal tone without noting it."
+    },
+    "vorlage-028": {
+      "title": "Shorten a long text",
+      "prompt": "Shorten this text to [word count] words for [audience]: [text]. Output: a shortened version and three bullet points about omitted details. Quality: preserve key facts and flag unavoidable loss of meaning."
+    },
+    "vorlage-029": {
+      "title": "Simplify a text",
+      "prompt": "Simplify this text for [audience]: [text]. Output: short paragraphs and explanations of necessary technical terms. Quality: retain conditions, limitations and important numbers."
+    },
+    "vorlage-030": {
+      "title": "Adapt a writing style",
+      "prompt": "Revise this text in a [factual, friendly or informal] style: [text]. Audience: [details]. Output: one revised version of no more than [word count] words. Quality: do not invent facts and explain three important stylistic changes."
+    },
+    "vorlage-031": {
+      "title": "Develop headlines",
+      "prompt": "Develop twelve headlines for [content] for [audience]. Output: four informative, four curiosity-provoking and four very short versions. Quality: no misleading claims or unsupported superlatives."
+    },
+    "vorlage-032": {
+      "title": "Check a summary",
+      "prompt": "Compare the source [text] with this summary: [summary]. Output: a list of correctly retained points, omissions and unsupported additions. Quality: support each criticism with a short passage and correct factual errors."
+    },
+    "vorlage-033": {
+      "title": "Explain an offer's value",
+      "prompt": "Explain the benefits of [offer] for [audience]. Supported features: [facts]. Output: three benefit statements, each with a concrete use case. Quality: no success guarantees or invented customer experiences."
+    },
+    "vorlage-034": {
+      "title": "Develop post ideas",
+      "prompt": "Develop ten post ideas for [channel] about [topic]. Audience: [people]. Output: a table with idea, opening, value and possible call to action. Quality: respect [tone and goal]; do not invent trends or reach figures."
+    },
+    "vorlage-035": {
+      "title": "Plan content",
+      "prompt": "Create a four-week content plan for [offer] on [channel]. Resources: [time and material]. Output: a table with week, topic, format, goal and preparation effort. Quality: keep the effort realistic and avoid identical posts."
+    },
+    "vorlage-036": {
+      "title": "Write an FAQ for an offer",
+      "prompt": "Create an FAQ about [product or service]. Confirmed information: [facts]. Output: eight realistic customer questions with short answers. Quality: if the facts do not support an answer, ask a follow-up question instead of guessing."
+    },
+    "vorlage-037": {
+      "title": "Draft a newsletter",
+      "prompt": "Write a newsletter about [occasion] for [audience]. Information: [facts]. Output: subject, preview text, main text of up to 200 words and a call to action. Quality: no artificial scarcity or invented discounts."
+    },
+    "vorlage-038": {
+      "title": "Write a product description",
+      "prompt": "Describe [product] using these verified features: [facts]. Audience: [people]. Output: a headline, three benefits and a factual text of up to 120 words. Quality: do not invent certificates, reviews or guarantees."
+    },
+    "vorlage-039": {
+      "title": "Structure a homepage",
+      "prompt": "Draft homepage copy for [offer]. Audience: [people], supported benefits: [facts]. Output: main headline, introduction, three benefit sections and a call to action. Quality: distinguish supported claims from assumptions requiring checks."
+    },
+    "vorlage-040": {
+      "title": "Collect audience research questions",
+      "prompt": "Develop interview questions for possible users of [idea]. Output: ten open questions about previous problems, existing solutions and actual behaviour. Quality: avoid leading questions and do not treat hypothetical interest as demonstrated demand."
+    },
+    "vorlage-041": {
+      "title": "Outline a service proposal",
+      "prompt": "Create a proposal outline for [service] for [audience]. Scope: [services]. Output: sections on goals, services, exclusions, customer contributions and missing details. Quality: do not invent prices, dates or legal assurances."
+    },
+    "vorlage-042": {
+      "title": "Develop digital product ideas",
+      "prompt": "Develop five small digital product ideas based on my skills [skills] for [audience]. Output: a table with problem, product, effort, required materials and first test. Quality: label demand as an assumption and make no revenue promises."
+    },
+    "vorlage-043": {
+      "title": "Plan a simple prototype",
+      "prompt": "Plan a first prototype for [idea]. Target users: [people], time budget: [hours]. Output: three core features, explicitly deferred features and a test procedure. Quality: limit the scope to fit the time budget."
+    },
+    "vorlage-044": {
+      "title": "Compare ideas",
+      "prompt": "Compare these ideas [ideas] using [criteria]. Available resources: [time and budget]. Output: a decision table with reasoned assessments and open assumptions. Quality: no invented market data; propose a test for the main uncertainty."
+    },
+    "vorlage-045": {
+      "title": "Prepare a customer conversation",
+      "prompt": "Prepare an initial conversation about [project idea] with [audience]. Output: a short opening, five open questions and a notes template. Quality: ask about real experiences rather than seeking expected agreement."
+    },
+    "vorlage-046": {
+      "title": "Write a project brief",
+      "prompt": "Create a project brief from these details: [goal, audience, scope, deadline, budget]. Output: sections on problem, outcome, requirements, exclusions and acceptance. Quality: mark missing details as [undecided] and do not invent requirements."
+    },
+    "vorlage-047": {
+      "title": "Organise project costs",
+      "prompt": "Organise these planned expenses for [project]: [cost list]. Output: a table with one-off costs, recurring costs, known amounts and open items. Quality: use only given figures and show how subtotals are calculated."
+    },
+    "vorlage-048": {
+      "title": "Evaluate test feedback",
+      "prompt": "Evaluate this anonymised feedback on [prototype]: [feedback]. Output: a table with observation, possible problem, frequency in the material and next test. Quality: separate observations from interpretations; do not generalise beyond the sample."
+    },
+    "vorlage-049": {
+      "title": "Explain code",
+      "prompt": "Explain this code for a beginner: [code]. Environment: [language and version]. Output: overview, explanation of key steps and a small input/output example. Quality: do not claim to have executed the code; state unclear dependencies."
+    },
+    "vorlage-050": {
+      "title": "Design a CSS layout",
+      "prompt": "Create a responsive CSS layout for [page area]. Existing HTML: [HTML]. Output: CSS and a short explanation for smartphone, tablet and desktop. Quality: consider keyboard operation and avoid unnecessary animations."
+    },
+    "vorlage-051": {
+      "title": "Investigate an error message",
+      "prompt": "Analyse this error message [message] for this code [code] in [environment]. Output: likely causes, safe checks and the smallest practical correction. Quality: label guesses and do not claim successful execution."
+    },
+    "vorlage-052": {
+      "title": "Create an HTML page",
+      "prompt": "Create a simple HTML page for [purpose]. Content: [content]. Output: complete HTML with semantic elements and embedded CSS. Quality: no external trackers, secret keys or unrequested external services."
+    },
+    "vorlage-053": {
+      "title": "Develop a JSON example",
+      "prompt": "Create a JSON data model for [use case]. Required fields: [fields]. Output: a valid example with fictional data, followed by field descriptions. Quality: no real personal data; keep data types consistent."
+    },
+    "vorlage-054": {
+      "title": "Draft a Python script",
+      "prompt": "Write a Python script for [task]. Input: [format], desired output: [format]. Output: code, execution instructions and two meaningful test cases. Quality: do not overwrite or delete files; handle invalid inputs clearly."
+    },
+    "vorlage-055": {
+      "title": "Explain an SQL query",
+      "prompt": "Explain and, if needed, improve this read-only SQL query: [query]. Schema: [schema]. Output: explanation, possible problems and a SELECT alternative. Quality: no write commands; state database-dependent assumptions."
+    },
+    "vorlage-056": {
+      "title": "Derive test cases",
+      "prompt": "Develop test cases for this function: [description and code]. Output: a table with normal inputs, boundary cases, errors and expected behaviour. Quality: test the desired behaviour rather than merely reproducing the code."
+    },
+    "vorlage-057": {
+      "title": "Describe an image composition",
+      "prompt": "Develop an image prompt for [subject] for use as [purpose]. Style: [style]. Output: description of subject, composition, lighting, colours and aspect ratio. Quality: no contradictory style instructions; describe the main subject clearly."
+    },
+    "vorlage-058": {
+      "title": "Develop a colour palette",
+      "prompt": "Develop three colour palettes for [project] with the intended effect [effect]. Output: five hex colours per palette, with their roles and a short usage example. Quality: label contrast values as unverified unless they have been calculated."
+    },
+    "vorlage-059": {
+      "title": "Plan a product photo",
+      "prompt": "Plan a photo of [product] using available equipment [equipment]. Output: setup, background, lighting, viewpoint and a pre-shoot checklist. Quality: do not assume equipment that was not mentioned."
+    },
+    "vorlage-060": {
+      "title": "Write a story opening",
+      "prompt": "Write a story opening about [character] in [place and situation]. Tone: [tone]. Output: no more than 250 words with a concrete conflict at the end. Quality: avoid clichés and follow these instructions: [instructions]."
+    },
+    "vorlage-061": {
+      "title": "Create a logo brief",
+      "prompt": "Create a logo brief for [project name] in [industry]. Audience: [people]. Output: sections on intended effect, symbol idea, typeface, colours and uses. Quality: do not promise trademark clearance; describe the idea rather than claiming a finished logo."
+    },
+    "vorlage-062": {
+      "title": "Develop name ideas",
+      "prompt": "Develop 15 names for [project] with [intended effect]. Output: a list with meaning, pronunciation and possible connection to the offer. Quality: do not claim domain or trademark availability; flag the required checks."
+    },
+    "vorlage-063": {
+      "title": "Draft a storyboard",
+      "prompt": "Create a storyboard for a [duration]-second clip about [topic]. Audience: [people]. Output: a table with scene, image, narration and duration. Quality: scene durations must add up to the total duration."
+    },
+    "vorlage-064": {
+      "title": "Compare visual styles",
+      "prompt": "Describe the same subject [subject] in three image styles: [styles]. Output: one complete image prompt per style with the same main subject and image format. Quality: change only style, lighting and material appearance so versions remain comparable."
+    },
+    "vorlage-065": {
+      "title": "Plan a working week",
+      "prompt": "Plan my week using these tasks [tasks], appointments [appointments] and time slots [times]. Output: a daily plan with priorities, time blocks and buffer time. Quality: do not overbook time slots; mark tasks that do not fit."
+    },
+    "vorlage-066": {
+      "title": "Prioritise tasks",
+      "prompt": "Order these tasks by urgency and importance: [tasks with deadlines]. Output: a table with priority, reason and next concrete step. Quality: flag missing urgency information rather than guessing."
+    },
+    "vorlage-067": {
+      "title": "Create a checklist",
+      "prompt": "Create a checklist for [recurring process]. Existing steps: [steps]. Output: a checklist grouped into preparation, execution and completion. Quality: distinguish specified steps from additional suggestions; do not invent safety-critical instructions."
+    },
+    "vorlage-068": {
+      "title": "Prepare a decision",
+      "prompt": "Help me decide between [options]. Goals: [goals], limits: [limits]. Output: a list of criteria, a comparison and open questions before deciding. Quality: do not give a falsely precise rating without a clear basis."
+    },
+    "vorlage-069": {
+      "title": "Extract meeting tasks",
+      "prompt": "Extract tasks from these anonymised notes: [notes]. Output: a table with task, stated responsible role, deadline and dependency. Quality: do not invent responsibilities; mark missing deadlines as [undecided]."
+    },
+    "vorlage-070": {
+      "title": "Break a project into steps",
+      "prompt": "Break this project [description] into practical steps. Resources: [resources]. Output: phases with result, dependencies and rough effort estimate. Quality: label estimates and identify the first actionable task."
+    },
+    "vorlage-071": {
+      "title": "Simplify routines",
+      "prompt": "Examine this recurring process: [process]. Goal: [time savings or fewer errors]. Output: three simplifications with benefits, effort and a small test. Quality: do not remove necessary checks or safety steps."
+    },
+    "vorlage-072": {
+      "title": "Estimate time requirements",
+      "prompt": "Estimate the effort for [tasks] under these conditions: [conditions]. Output: a table with optimistic and cautious estimates and assumptions. Quality: avoid false precision; account for dependencies and buffer time."
+    },
+    "vorlage-073": {
+      "title": "Structure a cover letter",
+      "prompt": "Draft a cover letter for [position] using these anonymised experiences [experience] and requirements [requirements]. Output: a factual version of no more than 300 words. Quality: do not invent qualifications, employers or years of experience."
+    },
+    "vorlage-074": {
+      "title": "Describe work experience",
+      "prompt": "Describe these actual duties for a CV: [duties]. Target job: [position]. Output: five precise bullet points using active verbs. Quality: do not invent metrics or achievements; preserve the actual level of responsibility."
+    },
+    "vorlage-075": {
+      "title": "Write a job application email",
+      "prompt": "Write an email applying for [position] at [company]. Known details: [facts]. Output: subject and message of no more than 90 words. Quality: mention only documents actually attached: [documents]."
+    },
+    "vorlage-076": {
+      "title": "Develop a training plan",
+      "prompt": "Plan training for the goal [professional skill]. Starting point: [knowledge], time: [time budget]. Output: three learning phases with practice, evidence and estimated effort. Quality: do not invent training providers or recognition of qualifications."
+    },
+    "vorlage-077": {
+      "title": "Prepare a development conversation",
+      "prompt": "Prepare an employee conversation about [development goal]. Actual contributions: [examples]. Output: an opening, three evidence-based arguments and concrete questions. Quality: stay factual and do not invent performance evidence."
+    },
+    "vorlage-078": {
+      "title": "Write a professional profile",
+      "prompt": "Write a professional profile from these facts: [skills and experience]. Audience: [people]. Output: one 50-word and one 100-word version. Quality: no exaggerated superlatives or invented specialisms."
+    },
+    "vorlage-079": {
+      "title": "Analyse a job advertisement",
+      "prompt": "Analyse this job advertisement [text] using my anonymised knowledge [knowledge]. Output: a table with requirement, existing evidence and open point. Quality: do not infer personal characteristics from missing information."
+    },
+    "vorlage-080": {
+      "title": "Practise a job interview",
+      "prompt": "Practise an interview with me for [position]. Actual experience: [experience]. Output: initially ask exactly one typical question and wait for my reply. Quality: then give specific feedback on content and clarity without inventing new experiences."
+    }
+  },
+  "lessons": {
+    "einstieg-1": {
+      "title": "Turn a vague request into an instruction",
+      "prompt": "Write a friendly message cancelling an appointment with Tom. Our private appointment on Tuesday needs to be moved. Ask for another appointment next week. No more than 70 words. Do not invent a reason or an exact alternative date.",
+      "criterion": "The task, context, length and limits are clear."
+    },
+    "einstieg-2": {
+      "title": "Spot an invented reason",
+      "prompt": "Revise this draft: “Hi Tom, I cannot come on Tuesday because of my night shift. Thursday at 6 pm works for me.” Known facts: the Tuesday appointment is being moved; an alternative is to be found next week. Remove the invented reason and the unagreed fixed time. Write briefly and politely.",
+      "criterion": "Correct unsupported claims before improving style."
+    },
+    "einstieg-3": {
+      "title": "Compare two versions meaningfully",
+      "prompt": "Compare these two messages for completeness, friendly tone and unsupported details. Requirements: cancel Friday's appointment with Lea, suggest next week, no reason, no more than 60 words. Text A: [your version]. Text B: “Hi Lea, unfortunately I need to cancel our appointment on Friday. Would you have time next week instead? Best wishes!” Give a short reason for each criterion.",
+      "criterion": "Justify your assessment with a specific passage."
+    },
+    "einstieg-4": {
+      "title": "Clarify first, then write",
+      "prompt": "Help me in two steps with an invitation to my fictional friend Ben for Saturday. The time and meeting point are missing. First ask exactly two questions about these details and wait for my answer. Do not write an invitation yet or invent details. After my answer: a friendly invitation of no more than 50 words.",
+      "criterion": "Questions address only missing details. The draft uses both answers without adding new facts."
+    },
+    "einstieg-5": {
+      "title": "Write a complete follow-up instruction",
+      "prompt": "Write a friendly invitation to my fictional friend Ben for Saturday at 3 pm at the city park entrance. Ask whether he has time. No more than 50 words. Do not invent an occasion, other guests or acceptance. This request contains all necessary details; do not rely on assumed conversation history.",
+      "criterion": "All three details are in the instruction; the invitation asks about Ben's availability and does not claim he has agreed."
+    },
+    "ki-grundlagen-1": {
+      "title": "Choose the right tool",
+      "prompt": "Compare these tasks: calculate 48 plus 27; turn bullet points into an invitation; find open tasks in notes. Explain for beginners which task can use a fixed calculation rule and where language processing can help. Output a table and suggest a suitable result check for each task.",
+      "criterion": "Justify the choice using the task rather than the AI label."
+    },
+    "ki-grundlagen-2": {
+      "title": "Separate supported and invented details",
+      "prompt": "Check this answer using only the source. Source: “The course starts at 2 pm. It lasts two hours. The participation fee has not been decided.” Answer: “The course ends at 4 pm and costs 25 euros.” Output a table with claim, classification as stated/deduced/unsupported and reason.",
+      "criterion": "Do not confuse a valid deduction with an invented detail."
+    },
+    "ki-grundlagen-3": {
+      "title": "Define a checking strategy",
+      "prompt": "Develop a short checking strategy for three cases: an invoice total, a summary of an existing text and an alleged quotation from a website. For each, name an independent checking step and explain why confirmation by the same AI is not evidence.",
+      "criterion": "Each check uses the input data or an independent source."
+    },
+    "ki-grundlagen-4": {
+      "title": "Correct an exaggerated summary",
+      "prompt": "Check this summary only against the source. Source: “The workshop is planned for Friday at 10 am. The room is undecided. Lea will ask about a room by Tuesday. Costs have not been discussed.” Summary: “The workshop takes place on Friday at 10 am in room 4 and is free.” For each claim give evidence status and reason. Then write a corrected summary of no more than 60 words. Preserve uncertainty and invent no details.",
+      "criterion": "The summary invents neither a room nor a price commitment and preserves the tentative date."
+    },
+    "ki-grundlagen-5": {
+      "title": "Check calculations independently",
+      "prompt": "Check this fictional invoice: 3 notebooks at 4 euros each and 2 pens at 3 euros each. Claimed total: 21 euros. Show both subtotals and the total. Compare with the claimed amount. Use only the given prices; do not invent tax, shipping or discounts.",
+      "criterion": "The subtotals are 12 and 6 euros, totalling 18 euros; identify the 3-euro error."
+    },
+    "ki-tools-1": {
+      "title": "Define five requirements",
+      "prompt": "Help me define requirements for a tool that converts anonymised club notes into task lists. Give five testable must-have requirements and two optional features. I need text output only, no automatic emails or account connections.",
+      "criterion": "For each must-have requirement, you can clearly say whether it was met."
+    },
+    "ki-tools-2": {
+      "title": "Find an invented responsibility",
+      "prompt": "Check the evidence for this table row: “Mia will book the room by Wednesday.” Source notes: “Mia will check the flyer by Wednesday. The room is undecided. Ben will ask about a date next week.” Identify incorrect assignments and produce a corrected task list. Invent no details.",
+      "criterion": "Check which task a name belongs to, not just whether it appears somewhere."
+    },
+    "ki-tools-3": {
+      "title": "Document a comparison clearly",
+      "prompt": "Create a blank comparison table for tools A and B using completeness, unsupported details, format compliance and correction time as criteria. Add a column for concrete observations. Do not invent results or tool ratings.",
+      "criterion": "Distinguish prepared criteria from actually measured results."
+    },
+    "ki-tools-4": {
+      "title": "Compare quality and effort together",
+      "prompt": "Evaluate only these fictional test data: A: preparation 2 minutes, output check 1 minute, correction 9 minutes; one invented deadline. B: preparation 3 minutes, output check 2 minutes, correction 2 minutes; missing deadline remains undecided. Calculate total time per tool, compare data quality and name a useful further test. Do not make a general product recommendation from this single trial.",
+      "criterion": "Your explanation includes total time and data quality and explicitly limits the judgement to this test."
+    },
+    "ki-tools-5": {
+      "title": "Plan a second test with equal conditions",
+      "prompt": "Create an unfilled test sheet for tools A and B. Both receive: “Nora will check the flyer by Tuesday. Room undecided.” Requirement: a table with task, person and deadline; mark missing details as undecided. Criteria: completeness, invented details, format, preparation time, checking time, correction time. Enter no results or ratings. Write the identical test instruction for both tools.",
+      "criterion": "Both receive identical data and instructions; the sheet contains no invented results."
+    },
+    "ki-alltag-1": {
+      "title": "Make a polite request precise",
+      "prompt": "Write an informal and polite request to the fictional neighbour Nora. I would like to borrow her ladder for about two hours on Saturday. Ask for permission and a suitable collection time. No more than 70 words. Do not assume agreement or invent a fixed collection time.",
+      "criterion": "Do not accidentally present a question as an existing agreement."
+    },
+    "ki-alltag-2": {
+      "title": "Correct an overfilled plan",
+      "prompt": "Plan a 90-minute time slot. Tasks: cleaning 40 minutes, shopping 35 minutes, organising documents 30 minutes. Keep a 15-minute buffer. Do not shorten any duration. Documents can be postponed. Show the calculation and state explicitly what does not fit.",
+      "criterion": "The total duration is correct, and postponed tasks are named explicitly."
+    },
+    "ki-alltag-3": {
+      "title": "Understand rather than just read",
+      "prompt": "Use a fictional price of 50 euros to explain a ten-percent discount. Show the discount amount and remaining price separately. Then give a new exercise using 30 euros without immediately giving its solution. Use simple language.",
+      "criterion": "You can repeat the calculation step in your own words without the explanation."
+    },
+    "ki-alltag-4": {
+      "title": "Keep missing details visible",
+      "prompt": "Organise these fictional notes in a table with task, person and deadline: “Lina will bring paper on Thursday. Omar will ask about a projector; deadline undecided. Drinks unresolved.” Use undecided for missing details. Do not apply Thursday to other tasks. Do not invent responsibilities. Then ask exactly two questions about missing details.",
+      "criterion": "All three tasks are recorded. Thursday applies only to Lina; other missing details remain visibly undecided."
+    },
+    "ki-alltag-5": {
+      "title": "Apply new details precisely",
+      "prompt": "Update this fictional task list as a table: Lina brings paper on Thursday; Omar asks about a projector, deadline undecided; drinks, person and deadline undecided. New detail: Nora takes care of drinks, deadline still undecided. Change only the supported responsibility. Then briefly list what changed. Do not apply Thursday to other tasks.",
+      "criterion": "Only responsibility for drinks changes to Nora; other details and undecided deadlines remain intact."
+    },
+    "ki-chancen-1": {
+      "title": "Make a broad idea concrete",
+      "prompt": "Help me refine a small project idea. My experience: [experience]. Audience: [people]. Observed problem: [specific process]. Develop three small example outputs I can test using fictional data. Separate known observations from assumptions and invent no demand or revenue data.",
+      "criterion": "Audience, problem and result are specific enough for a small test."
+    },
+    "ki-chancen-2": {
+      "title": "Define an observable test criterion",
+      "prompt": "Develop a small user test for a fictional task overview. The participant should find three open tasks and recognise a missing responsibility. Output the test instruction, observation sheet and three limits on the conclusions. Invent no results.",
+      "criterion": "You can observe success without asking for general agreement."
+    },
+    "ki-chancen-3": {
+      "title": "Turn feedback into a next step",
+      "prompt": "Evaluate this fictional feedback: A overlooks the undecided field. B understands it but cannot find the date. C completes the task without asking questions. Separate observations from possible causes. Suggest one small change and a concrete follow-up test. Do not generalise beyond these three trials.",
+      "criterion": "Your change responds to observations and can be tested again."
+    },
+    "ki-chancen-4": {
+      "title": "Run a test without assuming success",
+      "prompt": "Develop a small practical example from these fictional club notes: “Alex checks the flyer by Monday. Room unresolved. Sam asks about chairs by Wednesday.” Create a task overview, mark missing details as undecided and write a test instruction with an observable success criterion. Add a blank observation sheet with fields for task found, missing responsibility recognised, questions and duration. Invent no results, demand or revenue.",
+      "criterion": "Your example can be tested directly. Set the success criterion beforehand; do not invent observations or commercial success."
+    },
+    "ki-chancen-5": {
+      "title": "Test one change with the same task",
+      "prompt": "Plan a follow-up test for a fictional task overview. First-test observation: one person overlooked a missing responsibility. Only change: label the field “Person: still undecided”. Keep the test task: find three tasks and the missing responsibility. Create a blank before/after sheet for tasks found, missing responsibility recognised, questions and duration. Mention possible familiarity effects. Invent no results or commercial success.",
+      "criterion": "There is exactly one stated change, the same test task, blank result fields and a note on familiarity effects."
+    }
+  }
+}

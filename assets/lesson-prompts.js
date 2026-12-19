@@ -102,15 +102,17 @@ window.KI_START_LESSON_PROMPTS={
   }
 };
 (function(){
+const uiText = window.KI_START_PLAYGROUND?.text || (value => value);
+
 const id=new URLSearchParams(location.search).get("lektion");
 if(!id)return;
 const input=document.getElementById("practice-input");
 const feedback=document.getElementById("practice-feedback");
 if(!input||!feedback)return;
 const item=Object.prototype.hasOwnProperty.call(window.KI_START_LESSON_PROMPTS,id)?window.KI_START_LESSON_PROMPTS[id]:null;
-if(!item){feedback.textContent="Diese Lernübung wurde nicht gefunden. Wähle eine Vorlage oder schreibe einen eigenen Prompt.";return;}
+if(!item){feedback.textContent=uiText("Diese Lernübung wurde nicht gefunden. Wähle eine Vorlage oder schreibe einen eigenen Prompt.");return;}
 input.value=item.prompt;
-feedback.textContent="Lernübung übernommen: „"+item.title+"“. Passe den Arbeitsauftrag an und prüfe deinen Prompt.";
+feedback.textContent=uiText("Lernübung übernommen: „")+item.title+uiText("“. Passe den Arbeitsauftrag an und prüfe deinen Prompt.");
 })();
 
 

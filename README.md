@@ -4,7 +4,8 @@
 - Öffentliche Vorschau mit ausdrücklicher Freigabe wieder aktiviert: https://crasokat3-web.github.io/Ki-start/ (GitHub Pages: main, /).
 - Lernpfad, fünf Wissenstests mit 15 Fragen und das vollständige Abschlussprojekt sind auf Deutsch und Englisch verfügbar.
 - Neu abgeschlossen: englisches Projektarbeitsblatt, Lösungshinweise, lokale Rückmeldungen, Selbsteinschätzung sowie Kopieren und UTF-8-Download. Der englische Projektlink lädt einen englischen Auftrag in die noch deutschsprachige Spielwiese; dieser Sprachstand wird am Link erklärt.
-- Nächster offener Schritt: Spielwiese samt lokaler Checks und Rückmeldungen zweisprachig ausbauen. Außerdem offen: 30 englische Lernkapitel, 25 reguläre Übungen und Prompt-Bibliothek.
+- Neu: vollständige englische Spielwiese mit 80 übersetzten Vorlagen, 25 Übungsaufträgen samt Kriterien, englischem lokalem Prompt-Check, Ergebnisvergleich und Statusmeldungen. Beide Sprachen verwenden dieselbe Interaktionslogik.
+- Nächster offener Schritt: 30 englische Lernkapitel und die Übungenübersicht übersetzen; anschließend die eigenständigen Bibliotheksseiten. Die Vorlagen selbst sind in der Spielwiese bereits zweisprachig.
 - Neue und geänderte Inhalte weiter gleichzeitig in beiden Sprachen pflegen. Echter Login und echte KI-Antworten bleiben für die spätere Serverbereitstellung vorgesehen.
 
 Mehrseitige Lernplattform für KI-Einsteiger. Frühere Vermerke über die deaktivierte Live-Seite weiter unten dokumentieren den damaligen Stand; maßgeblich ist die aktuelle Veröffentlichungsfreigabe oben.
@@ -142,3 +143,10 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Beide Fassungen verwenden dieselbe Arbeitsblattlogik. Zusammenfassung, Dateiname und Statusmeldungen folgen der Seitensprache; Eingaben bleiben bis zum Neuladen im Arbeitsspeicher. Änderungen verwerfen Zusammenfassung und Prüfhäkchen.
 - Englischsprachiger Projektauftrag wird nur über die feste Projektkennung und `sprache=en` ausgewählt. Eigene Arbeitsblatttexte werden nicht in URLs übernommen. Die Spielwiesenoberfläche und vertiefende Kapitel sind weiterhin deutsch und als solche angekündigt.
 - Prüfung: bestehende Inhalts- und Interaktionstests sowie DE/EN-Browserprüfung mit 320/768/1280 px, Textdownload, Sprachwechsel, Zurücksetzen und Nutzung ohne JavaScript. Das spätere Hosting-Paket schützt die neue englische Projektseite weiterhin wie die deutsche.
+
+## Englische Spielwiese · 19.12.2026
+- `spielwiese-en.html`: vollständige englische Bedienung, Platzhalterhinweise, sieben thematische Prompt-Profile plus allgemeiner Rückfall, Ergebnisvergleich, Selbstchecks und vorbereitete KI-Status-/Fehlermeldungen.
+- `assets/playground-content.en.json` enthält 80 übersetzte Vorlagen in zehn Kategorien und 25 Übungsaufträge mit ihren Kriterien. Der Sprachgenerator prüft die Kennungen und übernimmt die Originalquellen; erzeugte Daten bleiben im späteren Serverpaket geschützt. Ausführliche Kapitel, Bibliotheksseiten und Rechtstexte sind weiterhin deutsch und entsprechend angekündigt.
+- Sprachwechsel übernimmt ausschließlich feste Vorlagen-, Übungs- und Projektkennungen. Eigene Eingaben, Vergleiche und Häkchen werden nicht übertragen oder gespeichert; vor einem Seitenwechsel weiterhin bewusst sichern. Der englische Projektlink öffnet direkt die englische Spielwiese.
+- Deutsch bleibt erhalten. Statusmeldungen und Vergleichslogik werden gemeinsam gepflegt; englische Formulierungsanalyse nutzt englische Wortmuster. Kein automatischer Qualitätsnachweis und keine Faktenprüfung.
+- Prüfungen: `scripts/playground-language-check.mjs` läuft mit dem Gesamtcheck; `scripts/playground-language-browser.mjs` mit dem Sprach-Browsercheck. Abgedeckt: Datenabgleich, alle 25 Übungsübernahmen, Kategorien, Prompt-Feedback, Zurücksetzen, Sprachwechsel, 320/768/1280 px und simulierte KI-Antworten/Fehler ohne echte Anfrage. GitHub Pages bleibt ausdrücklich öffentlich.

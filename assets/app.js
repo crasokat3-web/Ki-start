@@ -1,29 +1,30 @@
 
 "use strict";
+const playgroundText = window.KI_START_PLAYGROUND?.text || (value => value);
 const $=id=>document.getElementById(id);
 const templates=window.KI_START_TEMPLATES||[];
-const categories=[...new Set(templates.map(t=>t.category))].sort((a,b)=>a.localeCompare(b,"de"));
+const categories=[...new Set(templates.map(t=>t.category))].sort((a,b)=>a.localeCompare(b,window.KI_START_PLAYGROUND?.english?"en":"de"));
 function addCategories(select){for(const category of categories){const option=document.createElement("option");option.value=category;option.textContent=category;select.append(option);}}
 function templateUrl(t){return "spielwiese.html?vorlage="+encodeURIComponent(t.id);}
-function filterTemplates(query,category){const words=query.toLocaleLowerCase("de").trim().split(/\s+/).filter(Boolean);return templates.filter(t=>(!category||t.category===category)&&words.every(w=>(t.title+" "+t.category+" "+t.prompt).toLocaleLowerCase("de").includes(w)));}
+function filterTemplates(query,category){const words=query.toLocaleLowerCase(window.KI_START_PLAYGROUND?.english?"en":"de").trim().split(/\s+/).filter(Boolean);return templates.filter(t=>(!category||t.category===category)&&words.every(w=>(t.title+" "+t.category+" "+t.prompt).toLocaleLowerCase(window.KI_START_PLAYGROUND?.english?"en":"de").includes(w)));}
 if($("prompt-results")){
 addCategories($("prompt-category"));let page=0;const pageSize=12;
 function renderTemplates(){
 const matches=filterTemplates($("prompt-search").value,$("prompt-category").value);
 const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.min(page,pages-1);
 $("prompt-results").replaceChildren();
-$("prompt-count").textContent=matches.length+" von "+templates.length+" Vorlagen · Seite "+(page+1)+" von "+pages;
+$("prompt-count").textContent=matches.length+playgroundText(" von ")+templates.length+playgroundText(" Vorlagen · Seite ")+(page+1)+playgroundText(" von ")+pages;
 for(const t of matches.slice(page*pageSize,(page+1)*pageSize)){
 const card=document.createElement("article");card.className="prompt-card";
 const label=document.createElement("small");label.textContent=t.category;
 const heading=document.createElement("h2");heading.textContent=t.title;
 const p=document.createElement("p");p.textContent=t.prompt;
-const use=document.createElement("a");use.className="action";use.href=templateUrl(t);use.textContent="In der Spielwiese öffnen →";
-const copy=document.createElement("button");copy.type="button";copy.className="action";copy.textContent="Vorlage kopieren";
-copy.addEventListener("click",async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t.prompt);$("copy-status").textContent="„"+t.title+"“ kopiert.";}catch{$("copy-status").textContent="Kopieren ist hier nicht verfügbar. Markiere den Vorlagentext und kopiere ihn manuell.";}});
+const use=document.createElement("a");use.className="action";use.href=templateUrl(t);use.textContent=playgroundText("In der Spielwiese öffnen →");
+const copy=document.createElement("button");copy.type="button";copy.className="action";copy.textContent=playgroundText("Vorlage kopieren");
+copy.addEventListener("click",async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t.prompt);$("copy-status").textContent="„"+t.title+playgroundText("“ kopiert.");}catch{$("copy-status").textContent=playgroundText("Kopieren ist hier nicht verfügbar. Markiere den Vorlagentext und kopiere ihn manuell.");}});
 card.append(label,heading,p,use,copy);$("prompt-results").append(card);
 }
-if(!matches.length){const p=document.createElement("p");p.textContent="Keine passende Vorlage. Probiere einen anderen Suchbegriff oder alle Kategorien.";$("prompt-results").append(p);}
+if(!matches.length){const p=document.createElement("p");p.textContent=playgroundText("Keine passende Vorlage. Probiere einen anderen Suchbegriff oder alle Kategorien.");$("prompt-results").append(p);}
 $("previous-page").disabled=page===0;$("next-page").disabled=page>=pages-1;
 }
 $("prompt-search").addEventListener("input",()=>{page=0;renderTemplates();});
@@ -33,6 +34,7 @@ $("next-page").addEventListener("click",()=>{page++;renderTemplates();$("prompt-
 renderTemplates();
 }
 function analysePrompt(value){
+if(window.KI_START_PLAYGROUND?.english)return window.KI_START_PLAYGROUND.analyse(value);
 const quote=text=>"„"+text.slice(0,160)+(text.length>160?"…":"")+"“";
 const profiles=[
 {pattern:/\b(e-?mail|brief|anschreiben|absage|kündigung)\b/i,name:"Nachricht",question:"An wen geht die Nachricht, was soll sie bewirken und welche Fakten müssen hinein?",format:"Gib einen Betreff und einen kurzen Nachrichtentext aus.",quality:"Erfinde keine Namen, Termine oder Gründe; kennzeichne fehlende Angaben.",context:/\ban\s+\S+|empfänger|kund|kolleg|chef|vermieter/i},
@@ -65,32 +67,32 @@ return {category:p.name,strengths,hints,revised:additions.length?value+"\n\n"+ad
 }
 
 if($("practice-input")){
-function useTemplate(t){$("practice-input").value=t.prompt;$("practice-feedback").textContent="„"+t.title+"“ übernommen. Ersetze die Platzhalter durch deine Angaben.";$("practice-input").focus();}
+function useTemplate(t){$("practice-input").value=t.prompt;$("practice-feedback").textContent="„"+t.title+playgroundText("“ übernommen. Ersetze die Platzhalter durch deine Angaben.");$("practice-input").focus();}
 addCategories($("suggestion-category"));
 function fillSuggestions(){
 const matches=filterTemplates("",$("suggestion-category").value);$("suggestion-template").replaceChildren();
 for(const t of matches){const option=document.createElement("option");option.value=t.id;option.textContent=t.title;$("suggestion-template").append(option);}
-$("suggestion-count").textContent=matches.length+" passende Vorlagen aus der Bibliothek";
+$("suggestion-count").textContent=matches.length+playgroundText(" passende Vorlagen aus der Bibliothek");
 }
 $("suggestion-category").addEventListener("change",fillSuggestions);
 $("use-suggestion").addEventListener("click",()=>{const t=templates.find(t=>t.id===$("suggestion-template").value);if(t)useTemplate(t);});
 fillSuggestions();
 const selected=new URLSearchParams(location.search).get("vorlage");
-if(selected){const t=templates.find(t=>t.id===selected);if(t){$("suggestion-template").value=t.id;useTemplate(t);}else{$("practice-feedback").textContent="Diese Vorlage wurde nicht gefunden. Wähle eine Vorlage aus der Liste.";}}
-$("clear-prompt").addEventListener("click",()=>{$("practice-input").value="";$("practice-feedback").textContent="Eingabe geleert. Du kannst einen neuen Prompt ausprobieren.";$("practice-input").focus();});
+if(selected){const t=templates.find(t=>t.id===selected);if(t){$("suggestion-template").value=t.id;useTemplate(t);}else{$("practice-feedback").textContent=playgroundText("Diese Vorlage wurde nicht gefunden. Wähle eine Vorlage aus der Liste.");}}
+$("clear-prompt").addEventListener("click",()=>{$("practice-input").value="";$("practice-feedback").textContent=playgroundText("Eingabe geleert. Du kannst einen neuen Prompt ausprobieren.");$("practice-input").focus();});
 $("check-prompt").addEventListener("click",()=>{
 const value=$("practice-input").value.trim();const box=$("practice-feedback");box.replaceChildren();
-if(!value){box.textContent="Gib zuerst einen Prompt ein oder wähle eine Vorlage aus der Bibliothek.";$("practice-input").focus();return;}
+if(!value){box.textContent=playgroundText("Gib zuerst einen Prompt ein oder wähle eine Vorlage aus der Bibliothek.");$("practice-input").focus();return;}
 const result=analysePrompt(value);
-const intro=document.createElement("p");intro.textContent="Erkannter Schwerpunkt: "+result.category+". Lokale, regelbasierte Analyse deiner Formulierungen; keine Bewertung durch eine KI.";
+const intro=document.createElement("p");intro.textContent=playgroundText("Erkannter Schwerpunkt: ")+result.category+playgroundText(". Lokale, regelbasierte Analyse deiner Formulierungen; keine Bewertung durch eine KI.");
 box.append(intro);
 function addList(title,items){if(!items.length)return;const h=document.createElement("h4");h.textContent=title;const ul=document.createElement("ul");ul.className="feedback-list";for(const item of items){const li=document.createElement("li");li.textContent=item;ul.append(li);}box.append(h,ul);}
-addList("Was dein Prompt bereits vorgibt",result.strengths);
-addList("Dazu passende Verbesserungen",result.hints);
-const h=document.createElement("h4");h.textContent=result.hasAdditions?"Dein Prompt mit passenden Ergänzungen":"Dein Prompt zur weiteren Prüfung";
+addList(playgroundText("Was dein Prompt bereits vorgibt"),result.strengths);
+addList(playgroundText("Dazu passende Verbesserungen"),result.hints);
+const h=document.createElement("h4");h.textContent=result.hasAdditions?playgroundText("Dein Prompt mit passenden Ergänzungen"):playgroundText("Dein Prompt zur weiteren Prüfung");
 const p=document.createElement("p");p.id="improved-prompt";p.textContent=result.revised;
 box.append(h,p);
-if(result.hasAdditions){const use=document.createElement("button");use.type="button";use.className="action";use.textContent="Überarbeitung ins Eingabefeld übernehmen";
+if(result.hasAdditions){const use=document.createElement("button");use.type="button";use.className="action";use.textContent=playgroundText("Überarbeitung ins Eingabefeld übernehmen");
 use.addEventListener("click",()=>{$("practice-input").value=result.revised;$("practice-input").focus();});box.append(use);}
 });
 

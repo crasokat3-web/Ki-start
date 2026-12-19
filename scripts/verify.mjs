@@ -172,3 +172,5 @@ assert(read("login.html").includes("<!--AUTH_FORM-->")&&read("login.html").inclu
 assert(read("index.html").includes("<!--ACCESS_STATUS-->"),"Static preview access status is explicit");
 
 
+
+await import("./playground-language-check.mjs");

@@ -1,5 +1,7 @@
 "use strict";
 (function () {
+const uiText = window.KI_START_PLAYGROUND?.text || (value => value);
+
   const byId = id => document.getElementById(id);
   const panel = byId("exercise-review");
   if (!panel) return;
@@ -11,10 +13,11 @@
   const lesson = lessons[id], check = checks[id];
   byId("exercise-review-name").textContent = lesson.title;
   byId("exercise-source").href = check.source;
+  if(window.KI_START_PLAYGROUND?.english) byId("exercise-source").lang = "de";
   const criteria = [
     check.criterion,
-    "Ich habe das Ergebnis mit den Angaben und Grenzen des Arbeitsauftrags abgeglichen.",
-    "Ich kann meine Bewertung an einer konkreten Stelle meines Ergebnisses begründen."
+    uiText("Ich habe das Ergebnis mit den Angaben und Grenzen des Arbeitsauftrags abgeglichen."),
+    uiText("Ich kann meine Bewertung an einer konkreten Stelle meines Ergebnisses begründen.")
   ];
   const inputs = criteria.map((criterion, index) => {
     const label = document.createElement("label");
@@ -36,8 +39,8 @@
     status.replaceChildren();
     const summary = document.createElement("p");
     summary.textContent = open.length
-      ? (criteria.length - open.length) + " von " + criteria.length + " Punkten selbst geprüft. Nächster Schritt: Prüfe diese offenen Punkte und überarbeite deinen Auftrag bei Bedarf."
-      : "Alle Punkte selbst geprüft. Vergleiche dein Ergebnis jetzt mit den Lösungshinweisen. Das ist keine unabhängige Bestätigung der Richtigkeit.";
+      ? (criteria.length - open.length) + uiText(" von ") + criteria.length + uiText(" Punkten selbst geprüft. Nächster Schritt: Prüfe diese offenen Punkte und überarbeite deinen Auftrag bei Bedarf.")
+      : uiText("Alle Punkte selbst geprüft. Vergleiche dein Ergebnis jetzt mit den Lösungshinweisen. Das ist keine unabhängige Bestätigung der Richtigkeit.");
     status.append(summary);
     if (open.length) {
       const list = document.createElement("ul");

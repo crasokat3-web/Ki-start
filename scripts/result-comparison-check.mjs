@@ -45,6 +45,6 @@ for (const clear of ["clear-comparison", "clear-prompt"]) {
   n(clear).click(); assert(["comparison-first", "comparison-second", "comparison-reason"].every(id => n(id).value === ""));
   assert.equal(n("comparison-first-count").textContent, "0 Wörter · 0 Zeichen"); assert(status().includes("geleert"));
 }
-vm.runInNewContext(read("assets/result-comparison.js"), { document: { getElementById: () => null } });
+vm.runInNewContext(read("assets/result-comparison.js"), { window: {}, document: { getElementById: () => null } });
 assert(!/localStorage|sessionStorage|fetch\(|innerHTML/.test(read("assets/result-comparison.js")));
 console.log("Passed: missing drafts, empty text, identical/different drafts, word and Unicode counts, reflection, reset integration, prompt changes and safe text handling.");
