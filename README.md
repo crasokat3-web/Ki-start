@@ -1,7 +1,7 @@
 # KI START
 
 ## Aktueller Stand · 19.12.2026
-- Öffentliche Vorschau mit ausdrücklicher Freigabe wieder aktiviert: https://crasokat3-web.github.io/Ki-start/ (GitHub Pages: main, /).
+- Aktuelle Freigabe: Öffentliche Website auf Nutzerauftrag wieder deaktiviert. GitHub Pages: Quellbranch None; öffentlicher Aufruf liefert 404. Erst nach erneutem ausdrücklichem Auftrag wieder veröffentlichen. Das Repository bleibt gemäß bestehender Entscheidung öffentlich.
 - Lernpfad, fünf Wissenstests mit 15 Fragen und das vollständige Abschlussprojekt sind auf Deutsch und Englisch verfügbar.
 - Neu abgeschlossen: englisches Projektarbeitsblatt, Lösungshinweise, lokale Rückmeldungen, Selbsteinschätzung sowie Kopieren und UTF-8-Download. Der englische Projektlink lädt einen englischen Auftrag in die noch deutschsprachige Spielwiese; dieser Sprachstand wird am Link erklärt.
 - Neu: vollständige englische Spielwiese mit 80 übersetzten Vorlagen, 25 Übungsaufträgen samt Kriterien, englischem lokalem Prompt-Check, Ergebnisvergleich und Statusmeldungen. Beide Sprachen verwenden dieselbe Interaktionslogik.
@@ -39,7 +39,7 @@ Siehe [KI-ANBINDUNG.md](KI-ANBINDUNG.md). API-Schlüssel niemals im Repository s
 
 ## Prüfung und Veröffentlichung
 GitHub Actions prüft JavaScript-Syntax, Seitenlinks, Vorlagen und Kernfunktionen
-sowie PHP-Syntax. GitHub Pages veröffentlicht den freigegebenen Hauptbranch main automatisch. Veröffentlichung ist seit 19.12.2026 ausdrücklich freigegeben.
+sowie PHP-Syntax. GitHub Pages ist wieder deaktiviert (Quellbranch None). Keine erneute Veröffentlichung ohne ausdrücklichen Nutzerauftrag; Quellcode und Prüfungen bleiben verfügbar.
 Die PHP-Syntaxprüfung ist kein Ersatz für einen Integrationstest auf dem echten Host.
 
 Lokale Prüfung mit Node.js: `node scripts/verify.mjs`
