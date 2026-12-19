@@ -18,7 +18,7 @@ try {
  for(const width of [320,768,1280]){
   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese','registrieren']){
+  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese','registrieren','uebungen']){
    await page.goto(base+name+'.html');
    assert.equal(await page.locator('body.main-map').count(),1);
    assert.equal(await page.locator('#earth-stage').count(),0);
@@ -38,6 +38,34 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await context.close();
  }
+ const exerciseContext=await browser.newContext();
+ const exercise=await exerciseContext.newPage();
+ for(const suffix of ['', '-en']){
+  const english=suffix==='-en';
+  await exercise.goto(base+'uebungen'+suffix+'.html');
+  const form=exercise.locator('#quiz-form'), result=exercise.locator('#quiz-result');
+  await form.evaluate(f=>f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+  assert((await result.innerText()).includes(english?'all three questions':'alle drei Fragen'));
+  for(const [name,value] of [['q1','b'],['q2','a'],['q3','b']])await form.locator(`[name="${name}"][value="${value}"]`).check();
+  await form.locator('[type="submit"]').click();
+  assert((await result.innerText()).includes(english?'3 of 3 answers correct':'3 von 3 Antworten richtig'));
+  assert((await result.innerText()).includes(english?'Check important facts':'Wichtige Fakten prüfen'));
+  await form.locator('[name="q1"][value="a"]').check();
+  assert(await result.isHidden(),'An answer change invalidates the score');
+  await form.locator('[type="submit"]').click();
+  assert((await result.innerText()).includes(english?'2 of 3':'2 von 3'));
+  await form.locator('[type="reset"]').click();
+  assert(await result.isHidden());
+  assert.equal(await form.locator(':checked').count(),0);
+ }
+ await exercise.goto(base+'plattform-en.html');
+ await exercise.locator('a[href="uebungen-en.html"]').first().click();
+ assert.equal(await exercise.locator('h1').innerText(),'Exercises');
+ assert.equal(await exercise.locator('a[lang="de"][href*="#uebung-"]').count(),10);
+ await exercise.locator('a[href="spielwiese-en.html?vorlage=vorlage-007"]').click();
+ assert.equal(await exercise.locator('#practice-input').inputValue(),await exercise.evaluate(()=>window.KI_START_TEMPLATES.find(t=>t.id==='vorlage-007').prompt));
+ assert((await exercise.locator('#practice-input').inputValue()).includes('email'));
+ await exerciseContext.close();
  const interactive=await browser.newContext();
  const quiz=await interactive.newPage();
  await quiz.goto(base+'wissenstests-en.html');

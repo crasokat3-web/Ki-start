@@ -70,7 +70,14 @@ const messages={
   "Lernübung übernommen: „": "Exercise loaded: “",
   "“. Passe den Arbeitsauftrag an und prüfe deinen Prompt.": "”. Adapt the instruction and check your prompt.",
   "Dieses Abschlussprojekt wurde nicht gefunden. Wähle eine Vorlage oder Lernübung.": "This final project was not found. Choose a template or exercise.",
-  "Mehrere Aufgaben wurden angefordert. Öffne das Abschlussprojekt über seinen eigenen Link, damit der richtige Auftrag geladen wird.": "Multiple tasks were requested. Open the final project using its own link so the correct instruction is loaded."
+  "Mehrere Aufgaben wurden angefordert. Öffne das Abschlussprojekt über seinen eigenen Link, damit der richtige Auftrag geladen wird.": "Multiple tasks were requested. Open the final project using its own link so the correct instruction is loaded.",
+  "Wichtige Fakten prüfen: Auch eine sichere Formulierung kann Fehler enthalten.": "Check important facts: even a confident response can contain errors.",
+  "Eine konkrete Aufgabe mit Zielgruppe und Format erleichtert die Beurteilung des Ergebnisses.": "A specific task with an audience and format makes the result easier to assess.",
+  "Für Übungen eignen sich ausgedachte Daten. Vertrauliche Informationen gehören nicht in öffentliche KI-Werkzeuge.": "Use fictional data for exercises. Do not enter confidential information into public AI tools.",
+  "Richtig. ": "Correct. ",
+  "Noch einmal ansehen. ": "Review this answer. ",
+  " von 3 Antworten richtig": " of 3 answers correct",
+  "Bitte beantworte zuerst alle drei Fragen.": "Please answer all three questions first."
 };
 window.KI_START_PLAYGROUND={english,text:value=>english&&Object.prototype.hasOwnProperty.call(messages,value)?messages[value]:value};
 })();

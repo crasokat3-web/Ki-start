@@ -5,7 +5,8 @@
 - Lernpfad, fünf Wissenstests mit 15 Fragen und das vollständige Abschlussprojekt sind auf Deutsch und Englisch verfügbar.
 - Neu abgeschlossen: englisches Projektarbeitsblatt, Lösungshinweise, lokale Rückmeldungen, Selbsteinschätzung sowie Kopieren und UTF-8-Download. Der englische Projektlink lädt einen englischen Auftrag in die noch deutschsprachige Spielwiese; dieser Sprachstand wird am Link erklärt.
 - Neu: vollständige englische Spielwiese mit 80 übersetzten Vorlagen, 25 Übungsaufträgen samt Kriterien, englischem lokalem Prompt-Check, Ergebnisvergleich und Statusmeldungen. Beide Sprachen verwenden dieselbe Interaktionslogik.
-- Nächster offener Schritt: 30 englische Lernkapitel und die Übungenübersicht übersetzen; anschließend die eigenständigen Bibliotheksseiten. Die Vorlagen selbst sind in der Spielwiese bereits zweisprachig.
+- Nächster offener Schritt: 30 englische Lernkapitel übersetzen; anschließend die eigenständigen Bibliotheksseiten. Die Vorlagen selbst sind in der Spielwiese bereits zweisprachig.
+- Neu: englische Übungenübersicht mit zehn vertiefenden Aufgabenverweisen, Prompt-Vergleich und dreiteiligem Selbstcheck. Kapitel und Lösungshinweise bleiben als Deutsch gekennzeichnet.
 - Neue und geänderte Inhalte weiter gleichzeitig in beiden Sprachen pflegen. Echter Login und echte KI-Antworten bleiben für die spätere Serverbereitstellung vorgesehen.
 
 Mehrseitige Lernplattform für KI-Einsteiger. Frühere Vermerke über die deaktivierte Live-Seite weiter unten dokumentieren den damaligen Stand; maßgeblich ist die aktuelle Veröffentlichungsfreigabe oben.
@@ -158,3 +159,10 @@ Textbelege, Werkzeugvergleich, offene Angaben und einen kleinen Projekttest.
 - Serverpaket: Registrierung ist standardmäßig deaktiviert. Mit `KI_START_REGISTRATION_ENABLED=1` werden CSRF-geschützte Kontoanlage, validierte Eingaben, Passwort-Hash, Begrenzung der Versuche und anschließender Login nutzbar. Neue Schemafelder erhalten Bestandskonten. Registrierung ersetzt keine Kaufberechtigung und bestätigt noch keinen E-Mail-Besitz.
 - Auf dem PHP-Host schützen vorhandene Sitzungsprüfungen sämtliche Lernseiten und Lernassets. GitHub Pages führt diesen Servercode nicht aus. E-Mail-Bestätigung, Passwort-Wiederherstellung und tatsächliche Bereitstellung bleiben offen; Details in SERVER-LOGIN.md.
 - Prüfung: bestehende Inhalts-/Browserprüfungen plus Registrierung → Login → geschützte Lernseiten → Logout, Ablehnung ungültiger/duplizierter Daten, Migration, Rate-Limits, CSRF und deaktivierter Standardzustand.
+
+## Englische Übungenübersicht · 19.12.2026
+- `uebungen-en.html` wird aus der deutschen Seite und dem gemeinsamen Übersetzungskatalog erzeugt. DE/EN-Umschaltung, Navigation und der Beispielprompt führen zu den passenden vorhandenen Sprachfassungen. Die zehn Aufgaben- und Kapitelverweise kennzeichnen ihre weiterhin deutschen Ziele.
+- Der dreiteilige Selbstcheck nutzt dieselbe Logik in beiden Sprachen. Unvollständige Antworten erhalten keine Punktzahl. Änderungen verwerfen die alte Auswertung; Zurücksetzen leert Antworten und Ergebnis. Keine Speicherung und keine Übertragung.
+- Ohne JavaScript bleiben Aufgaben und Fragen lesbar; ein Hinweis verweist auf die statischen Lösungen der Wissenstests. Das Hosting-Paket behandelt die neue Seite automatisch als geschützt.
+- Lokal bestanden: Gesamtcheck, Übungs-Selbstchecks, Ergebnisvergleich und Wissenstests/Abschlussprojekt. Browserprüfungen für beide Quizsprachen, Sprachwechsel, Promptübergabe und 320/768/1280 px erweitert; hier nicht ausführbar, weil der installierte Chromium-Starter keine Browserdatei hat und der Browserdownload mit HTTP 403 scheitert. Diese Prüfungen laufen weiterhin in GitHub CI.
+- GitHub Pages bleibt deaktiviert. Nächster Schritt: vollständige englische Lernkapitel, anschließend Bibliotheksseiten.

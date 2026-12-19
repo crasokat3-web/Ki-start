@@ -35,12 +35,14 @@ addEventListener(name,fn){this.listeners[name]=fn;}
 setAttribute(k,v){this.attributes[k]=v;}
 focus(){} scrollIntoView(){}
 }
-function environment(ids,search=""){
+function environment(ids,search="",lang=null){
 const nodes={};
 for(const id of ids){const node=nodes[id]=new Element(id.includes("category")||id==="suggestion-template"?"select":"div");
 if(id.includes("category")){const placeholder=new Element("option");placeholder.value="";node.append(placeholder);}}
 const context={window:{KI_START_TEMPLATES:templates},document:{getElementById:id=>nodes[id]??null,createElement:tag=>new Element(tag)},location:{search,href:"https://example.test/spielwiese.html",hash:""},URL,URLSearchParams,navigator:{clipboard:{writeText:async()=>{}}},FormData:class{constructor(form){this.answers=form.answers;}get(key){return this.answers[key];}}};
-vm.createContext(context);vm.runInContext(app,context);
+vm.createContext(context);
+if(lang){context.document.documentElement={lang};vm.runInContext(read("assets/playground-i18n.js"),context);}
+vm.runInContext(app,context);
 return {nodes,context};
 }
 const library=environment(["prompt-results","prompt-category","prompt-search","prompt-count","copy-status","previous-page","next-page"]).nodes;
@@ -67,6 +69,31 @@ quiz["quiz-form"].answers={q1:"a",q2:"b",q3:"a"};
 quiz["quiz-form"].listeners.submit({preventDefault(){},currentTarget:quiz["quiz-form"]});
 assert.equal(quiz["quiz-result"].children[0].textContent,"0 von 3 Antworten richtig");
 quiz["quiz-form"].listeners.reset();assert(quiz["quiz-result"].hidden);
+// The introductory quiz uses shared logic and complete translations in both languages.
+for(const lang of ['de','en']){
+ const exercise=environment(['quiz-form','quiz-result'],'',lang);
+ const form=exercise.nodes['quiz-form'],result=exercise.nodes['quiz-result'];
+ const submit=()=>form.listeners.submit({preventDefault(){},currentTarget:form});
+ form.answers={q1:'b'};submit();
+ assert(result.textContent.includes(lang==='en'?'all three questions':'alle drei Fragen'));
+ form.answers={q1:'b',q2:'a',q3:'b'};submit();
+ assert.equal(result.children[0].textContent,lang==='en'?'3 of 3 answers correct':'3 von 3 Antworten richtig');
+ assert(result.children[1].children[0].textContent.includes(lang==='en'?'Correct. Check important facts':'Richtig. Wichtige Fakten prüfen'));
+ form.listeners.change();assert(result.hidden);
+ form.answers={q1:'a',q2:'b',q3:'a'};submit();
+ assert(result.children[0].textContent.startsWith('0 '));
+ assert(result.children[1].children[0].textContent.includes(lang==='en'?'Review this answer':'Noch einmal ansehen'));
+ form.listeners.reset();assert(result.hidden);
+ const html=read('uebungen'+(lang==='en'?'-en':'')+'.html');
+ assert(html.includes('href="uebungen.html" lang="de"'));
+ assert(html.includes('href="uebungen-en.html" lang="en"'));
+ if(lang==='en'){
+  assert(html.includes('spielwiese-en.html?vorlage=vorlage-007'));
+  assert.equal((html.match(/<a lang="de"[^>]*#uebung-/g)||[]).length,10);
+  assert(html.indexOf('src="assets/playground-i18n.js"')<html.indexOf('src="assets/app.js"'));
+ }
+}
+console.log('Passed: bilingual exercise quiz, incomplete answers, scoring, explanations, invalidation, reset and language links.');
 const client=read("assets/ai-client.js");
 function aiEnvironment(endpoint){
 const ids=["practice-input","ask-ai","cancel-ai","ai-answer","ai-status","ai-transfer","clear-prompt"];

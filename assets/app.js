@@ -98,6 +98,8 @@ use.addEventListener("click",()=>{$("practice-input").value=result.revised;$("pr
 
 }
 if($("quiz-form")){
+const clearQuizResult=()=>{$("quiz-result").replaceChildren();$("quiz-result").hidden=true;};
+$("quiz-form").addEventListener("change",clearQuizResult);
 $("quiz-form").addEventListener("submit",event=>{
 event.preventDefault();
 const answers=new FormData(event.currentTarget);
@@ -106,13 +108,16 @@ const questions=[
 ["q2","a","Eine konkrete Aufgabe mit Zielgruppe und Format erleichtert die Beurteilung des Ergebnisses."],
 ["q3","b","Für Übungen eignen sich ausgedachte Daten. Vertrauliche Informationen gehören nicht in öffentliche KI-Werkzeuge."]
 ];
+if(questions.some(q=>!["a","b"].includes(answers.get(q[0])))){
+const result=$("quiz-result");result.replaceChildren();result.textContent=playgroundText("Bitte beantworte zuerst alle drei Fragen.");result.hidden=false;return;
+}
 let score=0;const list=document.createElement("ul");list.className="feedback-list";
-questions.forEach((q,index)=>{const correct=answers.get(q[0])===q[1];if(correct)score++;const li=document.createElement("li");li.textContent=(index+1)+": "+(correct?"Richtig. ":"Noch einmal ansehen. ")+q[2];list.append(li);});
+questions.forEach((q,index)=>{const correct=answers.get(q[0])===q[1];if(correct)score++;const li=document.createElement("li");li.textContent=(index+1)+": "+playgroundText(correct?"Richtig. ":"Noch einmal ansehen. ")+playgroundText(q[2]);list.append(li);});
 const result=$("quiz-result");result.replaceChildren();
-const heading=document.createElement("h3");heading.textContent=score+" von 3 Antworten richtig";
+const heading=document.createElement("h3");heading.textContent=score+playgroundText(" von 3 Antworten richtig");
 result.append(heading,list);result.hidden=false;
 });
-$("quiz-form").addEventListener("reset",()=>{$("quiz-result").replaceChildren();$("quiz-result").hidden=true;});
+$("quiz-form").addEventListener("reset",clearQuizResult);
 
 
 }
