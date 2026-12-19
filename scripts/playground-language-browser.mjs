@@ -59,7 +59,7 @@ try{
   assert.equal(await page.locator('#exercise-source').getAttribute('lang'),translated?'en':'de');
   await page.locator('#exercise-source').click();
   assert.equal(await page.locator('html').getAttribute('lang'),translated?'en':'de');
-  assert(await page.locator(new URL(page.url()).hash).evaluate(node=>node.open));
+  await page.waitForFunction(()=>document.getElementById(location.hash.slice(1))?.open);
  }
  for(const query of ['vorlage=unknown','lektion=__proto__','projekt=unknown']){
   await page.goto(base+'spielwiese-en.html?'+query);await expect(page.locator('#practice-feedback')).toContainText('not found');
