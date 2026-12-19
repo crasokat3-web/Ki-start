@@ -39,7 +39,8 @@ return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded
 const fixedBefore=await page.locator("body").evaluate(el=>{const s=getComputedStyle(el,"::before");return {position:s.position,image:s.backgroundImage,pointer:s.pointerEvents,top:s.top,bottom:s.bottom};});
 assert.equal(fixedBefore.position,"fixed",file+" viewport-fixed map");
 const headerAlpha=await page.locator("header").evaluate(el=>getComputedStyle(el).backgroundColor);
-assert(headerAlpha.includes("0.16"),file+" map visible through header");
+const isHome=file==="index.html"||file==="index-en.html";
+assert(headerAlpha.includes(isHome?"0.94":"0.16"),file+" intended header transparency");
 assert.equal(fixedBefore.pointer,"none",file+" background does not intercept inputs");
 assert(fixedBefore.image.includes("world-network-soft.webp"),file+" shared world map");
 const scrollY=await page.evaluate(()=>{window.scrollTo({top:500,behavior:"instant"});return window.scrollY;});
@@ -56,8 +57,13 @@ assert.equal(await page.locator(".theme-bar,[data-design]").count(),0,file+" col
 assert(state.font.includes("Josefin Sans")&&state.loaded,file+" local font retained");
 assert(state.width<=state.viewport+1,file+" layout overflow at "+width);
 assert(contrast(state.fg,state.bg)>=4.5,file+" text contrast");
-if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,"rgb(198, 255, 0)",file+" primary button palette");}
-assert(["rgb(8, 10, 18)","rgb(5, 11, 24)"].includes(state.bg),file+" dark original background");
+if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,isHome?"rgb(208, 178, 116)":"rgb(198, 255, 0)",file+" primary button palette");}
+assert((isHome?["rgb(16, 63, 70)"]:["rgb(8, 10, 18)","rgb(5, 11, 24)"]).includes(state.bg),file+" intended background");
+if(isHome){
+const panel=await page.locator(".portal-offer").evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
+assert.equal(panel.bg,"rgb(255, 255, 255)",file+" white reading surface");
+assert(contrast(panel.fg,panel.bg)>=4.5,file+" petrol text on white");
+}
 if(file==="index.html"||file==="index-en.html"){
 assert.equal(await page.locator("#earth-stage").count(),0,"Main page world map replaces globe");
 assert((await page.locator("body").evaluate(el=>getComputedStyle(el,"::before").backgroundImage)).includes("world-network-soft.webp"),"World map background");
