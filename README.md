@@ -1,6 +1,9 @@
-# KI START
+# Calvyn
 
-## Aktueller Stand · 19.12.2026
+## Aktueller Stand · 20.12.2026
+- Markenwechsel: Calvyn mit dem freigegebenen Logo (Petrol/Gold) und dem Slogan „Wissen was dich weiter bringt“. Name, Seitentitel, Navigation, Fußzeilen, Projekttexte und vorbereitete Serveroberfläche sind angepasst; Deutsch und Englisch verwenden dasselbe Markenlogo.
+- Prüfung des Markenwechsels: lokale Link-, Inhalts-, Sprach- und Interaktionsprüfungen bestanden; Sprachseiten reproduzierbar erzeugt. Browser- und PHP-Checks laufen in GitHub CI, da lokal die Chromium-Binärdatei und PHP fehlen. GitHub-Pages-Einstellungen am 20.12.2026 geprüft: deaktiviert, Quellbranch `None`.
+- Technische Kennungen (`KI_START_*`), bestehende Exportdateinamen und Repository-/Hostingpfade bleiben aus Kompatibilitätsgründen erhalten. Das Logo ist auch vor dem Login im späteren Serverpaket verfügbar. Keine Veröffentlichung: GitHub Pages bleibt deaktiviert.
 - Aktuelle Freigabe: Öffentliche Website auf Nutzerauftrag wieder deaktiviert. GitHub Pages: Quellbranch None; öffentlicher Aufruf liefert 404. Erst nach erneutem ausdrücklichem Auftrag wieder veröffentlichen. Das Repository bleibt gemäß bestehender Entscheidung öffentlich.
 - Lernpfad, fünf Wissenstests mit 15 Fragen und das vollständige Abschlussprojekt sind auf Deutsch und Englisch verfügbar.
 - Neu abgeschlossen: englisches Projektarbeitsblatt, Lösungshinweise, lokale Rückmeldungen, Selbsteinschätzung sowie Kopieren und UTF-8-Download. Der englische Projektlink lädt einen englischen Auftrag in die noch deutschsprachige Spielwiese; dieser Sprachstand wird am Link erklärt.

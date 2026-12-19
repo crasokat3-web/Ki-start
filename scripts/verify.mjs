@@ -178,7 +178,7 @@ console.log("Passed: 30 learning chapters, 25 exercises and solutions, exercise 
 
 for(const page of learningPages){
 const html=read(page);
-const images=[...html.matchAll(/<img\b[^>]*>/g)];
+const images=[...html.matchAll(/<img\b[^>]*>/g)].filter(([tag])=>!tag.includes('class="calvyn-logo"'));
 assert.equal(images.length,1,"One focused theme image per learning area: "+page);
 for(const [tag] of images){
 assert(/alt="[^"]+"/.test(tag),"Meaningful image alternative text: "+page);

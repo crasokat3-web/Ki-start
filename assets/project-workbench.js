@@ -38,7 +38,7 @@
     generation++;
     const sections = inputs.map((input, index) => labels[index] + "\n" + (input.value.trim() || tr("[offen]", "[undecided]")));
     const checklist = checks.map(check => (check.checked ? tr("[selbst geprüft] ", "[self-checked] ") : tr("[noch offen] ", "[not yet checked] ")) + check.parentElement.textContent.trim());
-    summary.value = tr("KI START · Abschlussprojekt Vereins-Infotag\nArbeitsstand · eigene Angaben, keine automatische Bewertung\n\n", "KI START · Final project: club information day\nWork in progress · your own entries, no automatic assessment\n\n")
+    summary.value = tr("Calvyn · Abschlussprojekt Vereins-Infotag\nArbeitsstand · eigene Angaben, keine automatische Bewertung\n\n", "Calvyn · Final project: club information day\nWork in progress · your own entries, no automatic assessment\n\n")
       + sections.join("\n\n") + tr("\n\nErgebnisprüfung\n", "\n\nResult checklist\n") + checklist.join("\n");
     box.hidden = false;
     byId("project-copy-status").textContent = tr("Arbeitsstand erstellt. Kopiere ihn, bevor du diese Seite verlässt.", "Your work has been compiled. Copy or download it before leaving this page.");

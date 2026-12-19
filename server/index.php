@@ -28,7 +28,7 @@ function ui_message(string $message): string {
         'Die Anmeldung ist noch nicht verfügbar. Bitte versuche es später erneut.'=>'Login is not available yet. Please try again later.'
     ]);
 }
-function stop_request(int $status,string $message): never { global $english; http_response_code($status); echo '<!doctype html><html lang="'.($english?'en':'de').'"><meta charset="utf-8"><title>KI START</title><p>'.ui_message($message).'</p></html>'; exit; }
+function stop_request(int $status,string $message): never { global $english; http_response_code($status); echo '<!doctype html><html lang="'.($english?'en':'de').'"><meta charset="utf-8"><title>Calvyn</title><p>'.ui_message($message).'</p></html>'; exit; }
 function go(string $path): never { header('Location: '.$path,true,303); exit; }
 try {
     require dirname(__DIR__).'/private/auth.php';
@@ -118,7 +118,7 @@ try {
     }
     if (in_array($file,['login.html','login-en.html'],true)) {
         $html = preg_replace('/<!--AUTH_COPY-->[\s\S]*?<!--\/AUTH_COPY-->/', ($english?'Sign in with your account to access your learning area.':'Melde dich mit deinem Konto an, um deinen Lernbereich zu öffnen.'), $html);
-        $form='<form method="post" action="/login"><input type="hidden" name="ui_lang" value="'.($english?'en':'de').'"><input type="hidden" name="csrf" value="'.$csrf.'"><h2>Bei KI START anmelden</h2>';
+        $form='<form method="post" action="/login"><input type="hidden" name="ui_lang" value="'.($english?'en':'de').'"><input type="hidden" name="csrf" value="'.$csrf.'"><h2>Bei Calvyn anmelden</h2>';
         if (!empty($_SESSION['registration_notice'])) {
             $form.='<p role="status">'.($english?'Your account has been created. You can now sign in.':'Dein Konto wurde angelegt. Du kannst dich jetzt anmelden.').'</p>';
             unset($_SESSION['registration_notice']);
@@ -129,7 +129,7 @@ try {
         $form.='<button class="mainbutton" type="submit">Anmelden →</button><p>Noch kein Konto? Nutze den Registrierungslink unter diesem Formular. Bei Problemen wende dich an den Kontakt im Impressum.</p></form>';
         if ($english) {
             $form=strtr($form,[
-                'Bei KI START anmelden'=>'Sign in to KI START',
+                'Bei Calvyn anmelden'=>'Sign in to Calvyn',
                 'E-Mail-Adresse oder Passwort ist nicht korrekt.'=>'The email address or password is incorrect.',
                 'E-Mail-Adresse'=>'Email address',
                 'Passwort'=>'Password',

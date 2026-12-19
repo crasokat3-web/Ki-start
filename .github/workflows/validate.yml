@@ -1,4 +1,4 @@
-name: Validate KI START
+name: Validate Calvyn
 on:
   push:
     branches: [main, 'build/**']

@@ -163,7 +163,7 @@ footer{flex-direction:column;text-align:center}
 }
 
 
-/* KI START: Mitternachtsschwarz, elektrisches Kobaltblau und Acid Lime */
+/* Calvyn: Mitternachtsschwarz, elektrisches Kobaltblau und Acid Lime */
 :root{--blue:#c6ff00;--purple:#2455ff;--muted:#aab1c2;--panel:#111522}
 body{background:#080a12;color:#f4f6fc}
 header{background:rgba(8,10,18,.96);border-color:#252c40}
@@ -368,3 +368,9 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 html{color-scheme:dark}
 
 .session-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 7%;background:#101526;border-bottom:1px solid #2a385d;color:#bac2d5;font-size:13px}.session-bar .action{margin:0;font-size:12px;padding:7px 12px}
+
+/* Calvyn: approved petrol-and-gold logo, including the original slogan. */
+header{height:auto;min-height:85px;padding-top:8px;padding-bottom:8px}
+header .logo{width:180px;max-width:100%;line-height:0;letter-spacing:normal}
+header .calvyn-logo{display:block;width:100%;height:auto;border-radius:6px}
+@media(max-width:550px){header .logo{width:150px}}

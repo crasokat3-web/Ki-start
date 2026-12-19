@@ -59,7 +59,7 @@ for name in BILINGUAL_PAGES:
     result = translator.result().replace('lang="de" data-theme','lang="en" data-theme')
     if name in TRANSLATED_LESSONS and translator.missing:
         raise ValueError(f'Missing lesson translations for {name}: {sorted(translator.missing)}')
-    for de,en in {'Deutsch':'German','Englisch':'English','Sprachauswahl':'Language selection','Hauptnavigation':'Main navigation','Fußnavigation':'Footer navigation','KI START Startseite':'KI START home','Schematische Weltkugel als Ersatzdarstellung':'Schematic globe fallback','Registrierungsformular (Vorschau)':'Registration form (preview)','Brotkrumennavigation':'Breadcrumb navigation','Lernbereiche':'Learning areas','Inhalt dieses Lernbereichs':'Contents of this learning area'}.items():
+    for de,en in {'Deutsch':'German','Englisch':'English','Sprachauswahl':'Language selection','Hauptnavigation':'Main navigation','Fußnavigation':'Footer navigation','Calvyn Startseite':'Calvyn home','Schematische Weltkugel als Ersatzdarstellung':'Schematic globe fallback','Registrierungsformular (Vorschau)':'Registration form (preview)','Brotkrumennavigation':'Breadcrumb navigation','Lernbereiche':'Learning areas','Inhalt dieses Lernbereichs':'Contents of this learning area'}.items():
         result = result.replace('aria-label="'+de+'"','aria-label="'+en+'"').replace('title="'+de+'"','title="'+en+'"')
     result = result.replace('hreflang="de" aria-current="page"','hreflang="de"').replace('lang="en" hreflang="en"','lang="en" hreflang="en" aria-current="page"')
     # Preserve language between all available translated pages.
@@ -90,7 +90,7 @@ for name in BILINGUAL_PAGES:
         for asset in ("templates", "lesson-prompts", "exercise-checks"):
             result = result.replace('src="assets/'+asset+'.js"','src="assets/'+asset+'-en.js"')
         result = result.replace('<script src="assets/app.js"', '<script src="assets/playground-i18n.js" defer></script><script src="assets/playground-analysis.js" defer></script><script src="assets/app.js"')
-    result = re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Learn how to use AI with KI START: learning chapters, prompt templates and practical exercises. All learning chapters, exercises and solution hints are available in English.">',result)
+    result = re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Learn how to use AI with Calvyn: learning chapters, prompt templates and practical exercises. All learning chapters, exercises and solution hints are available in English.">',result)
     if name == "abschlussprojekt":
         result = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Plan a fictional club information day: practise clear AI instructions, check facts and download your English project worksheet.">', result)
     if name == "spielwiese":

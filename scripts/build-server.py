@@ -27,7 +27,7 @@ def build(output: Path):
         if not source.is_file():
             continue
         relative = source.relative_to(ROOT/'assets')
-        static = str(relative) in PUBLIC_ASSETS or relative.parts[0] in {'fonts','vendor'} or (str(relative).startswith('images/earth-') or str(relative) in {'images/world-network.webp','images/world-network-soft.webp'})
+        static = str(relative) in PUBLIC_ASSETS or relative.parts[0] in {'fonts','vendor'} or (str(relative).startswith('images/earth-') or str(relative) in {'images/world-network.webp','images/world-network-soft.webp','images/calvyn-logo.png'})
         target = (public if static else private)/'assets'/relative
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source,target)

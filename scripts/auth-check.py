@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert request('/private/users.sqlite')[0]==404
         assert request('/index.html')[0]==200
         status,headers,html=request('/login-en.html')
-        assert status==200 and 'Sign in to KI START' in html and 'name="ui_lang" value="en"' in html
+        assert status==200 and 'Sign in to Calvyn' in html and 'name="ui_lang" value="en"' in html
         assert '<fieldset disabled>' not in html and 'action="/login"' in html
         assert request('/plattform-en.html')[0]==303 and request('/plattform-en.html')[1]['Location']=='/login-en.html'
         status,headers,html=request('/index-en.html')

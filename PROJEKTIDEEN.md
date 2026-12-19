@@ -1,4 +1,4 @@
-# KI START – Zukunftsnotizen
+# Calvyn – Zukunftsnotizen
 
 ## Aus Nutzerfragen neue Lernideen entwickeln
 Auf Wunsch von Christian Rasokat zunächst nur vormerken, nicht aktivieren:

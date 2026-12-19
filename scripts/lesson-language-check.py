@@ -27,7 +27,7 @@ def assignment(file):
 translations = json.loads((ROOT/'assets/page-translations.json').read_text())
 translations.update(json.loads((ROOT/'assets/lesson-translations.en.json').read_text()))
 labels = {'Deutsch':'German', 'Englisch':'English', 'Sprachauswahl':'Language selection',
-          'KI START Startseite':'KI START home', 'Hauptnavigation':'Main navigation',
+          'Calvyn Startseite':'Calvyn home', 'Hauptnavigation':'Main navigation',
           'Brotkrumennavigation':'Breadcrumb navigation', 'Lernbereiche':'Learning areas',
           'Inhalt dieses Lernbereichs':'Contents of this learning area', 'Fußnavigation':'Footer navigation'}
 prompts = assignment('assets/lesson-prompts-en.js')

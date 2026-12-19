@@ -78,7 +78,7 @@ if ($serialized === false || !rewind($fh) || !ftruncate($fh, 0)
 unlockState($fh);
 $payload = json_encode([
     'model' => $model,
-    'instructions' => 'Du bist der Assistent der Lernplattform KI START. Bearbeite den konkreten Auftrag des Nutzers, statt nur seinen Prompt zu bewerten. Antworte verständlich auf Deutsch, sofern keine andere Sprache verlangt wird. Frage bei entscheidenden fehlenden Informationen nach. Kennzeichne Unsicherheit. Behaupte keine aktuelle Recherche, wenn du keine durchgeführt hast. Erzeuge nur Text; behaupte nicht, Bilder erstellt oder Code ausgeführt zu haben.',
+    'instructions' => 'Du bist der Assistent der Lernplattform Calvyn. Bearbeite den konkreten Auftrag des Nutzers, statt nur seinen Prompt zu bewerten. Antworte verständlich auf Deutsch, sofern keine andere Sprache verlangt wird. Frage bei entscheidenden fehlenden Informationen nach. Kennzeichne Unsicherheit. Behaupte keine aktuelle Recherche, wenn du keine durchgeführt hast. Erzeuge nur Text; behaupte nicht, Bilder erstellt oder Code ausgeführt zu haben.',
     'input' => trim($prompt),
     'max_output_tokens' => 1200,
     'store' => false
