@@ -2,7 +2,7 @@
 
 Status: Oberfläche und PHP-Proxy vorhanden, echte KI derzeit deaktiviert.
 GitHub Pages führt PHP nicht aus. `api/ai.php` muss auf einem separaten PHP-Host
-bereitgestellt werden. Haendel-IT ist der vorgeschlagene, noch zu bestätigende Host.
+bereitgestellt werden. Der Host ist noch zu bestimmen.
 Kein API-Schlüssel gehört in GitHub, den Browser oder einen Chat.
 
 ## Voraussetzungen

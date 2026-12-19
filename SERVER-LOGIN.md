@@ -79,7 +79,7 @@ Gespeichert werden Name, normalisierte E-Mail-Adresse, Erstellungszeitpunkt und 
 
 Nach Registrierung führt eine Weiterleitung zum Login, mit einmaligem Erfolgshinweis. Ein Konto wird nicht automatisch angemeldet. Erst die Anmeldung öffnet die bestehenden geschützten Lernseiten. Name und E-Mail werden nicht für Marketing verwendet. Es wird keine Bestätigungs-E-Mail verschickt; die E-Mail-Adresse ist damit noch nicht auf Besitz geprüft. E-Mail-Verifizierung und Passwort-Wiederherstellung sind vor einem offenen Kundenbetrieb noch zu ergänzen.
 
-Registrierung ist getrennt vom Login auf fünf Versuche pro IP-Kennung und drei pro E-Mail-Kennung innerhalb 15 Minuten begrenzt. Keine produktive Aktivierung durch dieses Code-Update. Die echte Bereitstellung bei Haendel-IT ist noch nicht verfügbar; laut Auftrag bleiben die öffentlichen GitHub-Formulare deaktiviert.
+Registrierung ist getrennt vom Login auf fünf Versuche pro IP-Kennung und drei pro E-Mail-Kennung innerhalb 15 Minuten begrenzt. Keine produktive Aktivierung durch dieses Code-Update. Die echte Bereitstellung auf dem PHP-Server ist noch nicht verfügbar; laut Auftrag bleiben die öffentlichen GitHub-Formulare deaktiviert.
 
 ## Anmeldeablauf
 GET /login.html liefert auf dem Server das aktive Formular mit CSRF-Token.
