@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const pages=["einstieg.html","ki-grundlagen.html","ki-tools.html","ki-alltag.html","ki-chancen.html"];
+const pages=["einstieg.html","ki-grundlagen.html","ki-tools.html","ki-alltag.html","ki-chancen.html","einstieg-en.html","ki-grundlagen-en.html","ki-tools-en.html","ki-alltag-en.html","ki-chancen-en.html"];
 const browser=await chromium.launch();
 try{
 for(const width of [320,768,1280]){

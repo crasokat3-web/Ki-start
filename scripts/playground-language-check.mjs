@@ -10,7 +10,7 @@ for(const item of en){assert(item.title&&item.prompt.length>100&&item.prompt.len
 const lessons=data('assets/lesson-prompts.js','KI_START_LESSON_PROMPTS'), english=data('assets/lesson-prompts-en.js','KI_START_LESSON_PROMPTS');
 const checks=data('assets/exercise-checks.js','KI_START_EXERCISE_CHECKS'), englishChecks=data('assets/exercise-checks-en.js','KI_START_EXERCISE_CHECKS');
 assert.equal(Object.keys(english).length,25);assert.deepEqual(Object.keys(english).sort(),Object.keys(lessons).sort());
-for(const id of Object.keys(lessons)){assert(english[id].prompt&&english[id].title&&englishChecks[id].criterion);assert.notEqual(english[id].prompt,lessons[id].prompt);assert.equal(englishChecks[id].source,checks[id].source.replace(/^einstieg\.html/,"einstieg-en.html"));}
+for(const id of Object.keys(lessons)){assert(english[id].prompt&&english[id].title&&englishChecks[id].criterion);assert.notEqual(english[id].prompt,lessons[id].prompt);assert.equal(englishChecks[id].source,checks[id].source.replace(".html","-en.html"));}
 for(const lang of ['de','en']){
  const c={window:{},document:{documentElement:{lang}}};vm.createContext(c);
  for(const f of ['playground-i18n.js','playground-analysis.js'])vm.runInContext(read('assets/'+f),c);

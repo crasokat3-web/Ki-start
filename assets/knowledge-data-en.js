@@ -53,7 +53,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "2 pm plus two hours is 4 pm. There is no information about the fee; undecided does not mean free.",
         "answer": 1,
-        "chapter": "ki-grundlagen.html#kapitel-5"
+        "chapter": "ki-grundlagen-en.html#kapitel-5"
       },
       {
         "text": "Three notebooks cost 4 euros each and two pens cost 3 euros each. Which check is correct?",
@@ -64,7 +64,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "The subtotals are 12 and 6 euros, totalling 18 euros. Confirmation by the same system is not an independent calculation check.",
         "answer": 0,
-        "chapter": "ki-grundlagen.html#kapitel-6"
+        "chapter": "ki-grundlagen-en.html#kapitel-6"
       },
       {
         "text": "An answer includes a convincing quotation without a source. What is the appropriate next step?",
@@ -75,7 +75,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "A supposed quotation needs verifiable evidence. If you cannot find it, the attribution remains unconfirmed.",
         "answer": 2,
-        "chapter": "ki-grundlagen.html#kapitel-4"
+        "chapter": "ki-grundlagen-en.html#kapitel-4"
       }
     ],
     "id": "ki-grundlagen"
@@ -93,7 +93,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "The same source data and criteria make observations more comparable. Unfavourable results belong in the record too.",
         "answer": 1,
-        "chapter": "ki-tools.html#kapitel-6"
+        "chapter": "ki-tools-en.html#kapitel-6"
       },
       {
         "text": "A needs 2 minutes to prepare, 1 minute to check and 9 minutes to correct. B needs 3, 2 and 2 minutes. Which statement fits?",
@@ -104,7 +104,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "The total times are 12 and 7 minutes. Data quality and other tasks still matter; one attempt does not establish a general ranking.",
         "answer": 0,
-        "chapter": "ki-tools.html#kapitel-5"
+        "chapter": "ki-tools-en.html#kapitel-5"
       },
       {
         "text": "The second test has not been carried out yet. What belongs on the test sheet?",
@@ -115,7 +115,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "A planned test has no results yet. Keep criteria and measurement fields separate from data actually collected.",
         "answer": 2,
-        "chapter": "ki-tools.html#kapitel-6"
+        "chapter": "ki-tools-en.html#kapitel-6"
       }
     ],
     "id": "ki-tools"
@@ -133,7 +133,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "A deadline belongs to the task it was given for. Do not copy missing details from neighbouring rows.",
         "answer": 1,
-        "chapter": "ki-alltag.html#kapitel-5"
+        "chapter": "ki-alltag-en.html#kapitel-5"
       },
       {
         "text": "New information: Nora will handle drinks, but no deadline is given. What should you change in the existing list?",
@@ -144,7 +144,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "The new message identifies a responsible person, but no deadline. All other details stay unchanged.",
         "answer": 0,
-        "chapter": "ki-alltag.html#kapitel-6"
+        "chapter": "ki-alltag-en.html#kapitel-6"
       },
       {
         "text": "You have 90 minutes and need a 15-minute buffer. Tasks take 40, 35 and 30 minutes. Which plan fits?",
@@ -155,7 +155,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "After reserving the buffer, 75 minutes remain for work. Two tasks fill that time; all three need 105 minutes before adding a buffer.",
         "answer": 2,
-        "chapter": "ki-alltag.html#kapitel-2"
+        "chapter": "ki-alltag-en.html#kapitel-2"
       }
     ],
     "id": "ki-alltag"
@@ -173,7 +173,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "A limited change is easier to examine. Keep the task the same and record whether the difficulty occurs again.",
         "answer": 1,
-        "chapter": "ki-chancen.html#kapitel-6"
+        "chapter": "ki-chancen-en.html#kapitel-6"
       },
       {
         "text": "What limitation applies when you test again with the same person?",
@@ -184,7 +184,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "Familiarity can make the task easier. Record this repetition effect and avoid generalising from a few attempts.",
         "answer": 0,
-        "chapter": "ki-chancen.html#kapitel-6"
+        "chapter": "ki-chancen-en.html#kapitel-6"
       },
       {
         "text": "Three people could use a fictional task overview. What can you safely report?",
@@ -195,7 +195,7 @@ window.KI_START_KNOWLEDGE_TESTS=[
         ],
         "explanation": "A small user test produces specific observations. It does not demonstrate general demand or commercial success.",
         "answer": 2,
-        "chapter": "ki-chancen.html#kapitel-5"
+        "chapter": "ki-chancen-en.html#kapitel-5"
       }
     ],
     "id": "ki-chancen"

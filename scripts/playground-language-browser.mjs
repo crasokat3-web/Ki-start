@@ -55,7 +55,7 @@ try{
  for(const [id,lesson] of Object.entries(data.lessons)){
   await page.goto(base+'spielwiese-en.html?lektion='+id);await expect(page.locator('#exercise-review-name')).toHaveText(lesson.title);
   await expect(page.locator('#practice-input')).toHaveValue(lesson.prompt);await expect(page.locator('#exercise-checklist')).toContainText(lesson.criterion);
-  const translated=id.startsWith('einstieg-');
+  const translated=true;
   assert.equal(await page.locator('#exercise-source').getAttribute('lang'),translated?'en':'de');
   await page.locator('#exercise-source').click();
   assert.equal(await page.locator('html').getAttribute('lang'),translated?'en':'de');

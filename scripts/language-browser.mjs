@@ -18,7 +18,7 @@ try {
  for(const width of [320,768,1280]){
   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese','registrieren','uebungen','einstieg']){
+  for(const name of ['index','plattform','login','lernpfad','wissenstests','abschlussprojekt','spielwiese','registrieren','uebungen','einstieg','ki-grundlagen','ki-tools','ki-alltag','ki-chancen']){
    await page.goto(base+name+'.html');
    assert.equal(await page.locator('body.main-map').count(),1);
    assert.equal(await page.locator('#earth-stage').count(),0);
@@ -26,11 +26,11 @@ try {
    assert.equal(await page.locator('html').getAttribute('lang'),'en');
    assert.equal(await page.locator('.language-switch a[aria-current="page"]').innerText(),'EN');
    assert((await page.locator('.language-note').innerText()).includes('currently in German'));
-   if(name==='einstieg'){
+   if(['einstieg','ki-grundlagen','ki-tools','ki-alltag','ki-chancen'].includes(name)){
     assert.equal(await page.locator('.course-lesson').count(),6);
     assert.equal(await page.locator('.course-solution').count(),5);
     await page.locator('details').evaluateAll(nodes=>nodes.forEach(node=>{node.open=true;}));
-    assert((await page.locator('.course-illustration img').getAttribute('alt')).startsWith('Illustration of a study space'));
+    assert((await page.locator('.course-illustration img').getAttribute('alt')).length>30);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow at '+width);
    await page.locator('.language-switch a[lang="de"]').click();
@@ -67,11 +67,11 @@ try {
  await exercise.goto(base+'plattform-en.html');
  await exercise.locator('a[href="uebungen-en.html"]').first().click();
  assert.equal(await exercise.locator('h1').innerText(),'Exercises');
- assert.equal(await exercise.locator('a[lang="de"][href*="#uebung-"]').count(),8);
- assert.equal(await exercise.locator('a[href^="einstieg-en.html#uebung-"]').count(),2);
+ assert.equal(await exercise.locator('a[lang="de"][href*="#uebung-"]').count(),0);
+ assert.equal(await exercise.locator('a[href*="-en.html#uebung-"]').count(),10);
  await exercise.locator('a[href="spielwiese-en.html?vorlage=vorlage-007"]').click();
  assert.equal(await exercise.locator('#practice-input').inputValue(),await exercise.evaluate(()=>window.KI_START_TEMPLATES.find(t=>t.id==='vorlage-007').prompt));
- assert((await exercise.locator('#practice-input').inputValue()).includes('email'));
+ assert.equal(await exercise.locator('html').getAttribute('lang'),'en');
  await exerciseContext.close();
  const lessons=await browser.newContext();
  const chapter=await lessons.newPage();
@@ -108,7 +108,7 @@ try {
   for(const [i,field] of fields.entries())await field.locator('input[value="'+[1,0,2][i]+'"]').check();
   await area.locator('[data-evaluate]').click();
   assert((await area.locator('[data-result]').innerText()).includes('3 of 3 answers correct'));
-  assert.equal(await area.locator('[data-result] a[lang="de"]').count(),(await area.getAttribute('data-knowledge-test'))==='einstieg'?0:3);
+  assert.equal(await area.locator('[data-result] a[lang="en"]').count(),3);
   for(const [i,field] of fields.entries())await field.locator('input[value="'+[0,1,0][i]+'"]').check();
   assert(await area.locator('[data-result]').isHidden());
   await area.locator('[data-evaluate]').click();

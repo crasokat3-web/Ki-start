@@ -23,7 +23,7 @@ for(const [i,test] of tests.entries()){
   for(const [j,question] of test.questions.entries()){
     const en=translated.questions[j];
     assert.equal(en.answer,question.answer);
-    assert.equal(en.chapter,question.chapter.replace(/^einstieg\.html/,"einstieg-en.html"));
+    assert.equal(en.chapter,question.chapter.replace(".html","-en.html"));
     assert.equal(en.options.length,question.options.length);
     for(const text of [en.text,en.explanation,...en.options])assert(enHtml.includes(escape(text)));
     assert.notEqual(en.text,question.text);
