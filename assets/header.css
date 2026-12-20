@@ -1,0 +1,24 @@
+/* Calvyn: einheitliche Kopfzeile für alle Seiten (entspricht der Startseite) */
+html body header.top{display:block!important;position:static!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;background:#fff!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#10292b!important;font-family:"Josefin Sans",Arial,sans-serif!important;font-size:18px!important;line-height:1.65!important;text-align:left!important}
+html body header.top .wrap{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;width:min(1160px,100% - 48px)!important;max-width:none!important;margin:0 auto!important;padding:0!important;min-height:96px!important}
+html body header.top .brand{display:block!important;width:auto!important;padding:0!important;margin:0!important;border:0!important}
+html body header.top .brand img{display:block!important;width:auto!important;height:76px!important;max-width:100%!important;border-radius:0!important;box-shadow:none!important}
+html body header.top nav{display:flex!important;align-items:center!important;gap:30px!important;margin:0!important;padding:0!important;width:auto!important;font-size:16px!important;font-weight:500!important;background:none!important;border:0!important}
+html body header.top nav a{display:inline-block!important;padding:6px 0!important;margin:0!important;color:#10292b!important;text-decoration:none!important;text-shadow:none!important;font-size:16px!important;font-weight:500!important;line-height:1.65!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;transition:none}
+html body header.top nav a:hover,html body header.top nav a[aria-current="page"]{border-bottom-color:#d9a441!important;color:#10292b!important}
+html body header.top nav a.btn{padding:8px 20px!important;font-weight:600!important;background:#d9a441!important;border:2px solid #d9a441!important;border-radius:3px!important;color:#10292b!important}
+html body header.top nav a.btn:hover,html body header.top nav a.btn[aria-current="page"]{background:#e4b559!important;border-color:#e4b559!important}
+html body header.top .lang{display:flex!important;gap:2px!important;margin-left:6px!important;font-size:14px!important}
+html body header.top .lang a{padding:4px 9px!important;font-size:14px!important;font-weight:500!important;color:#4b6264!important;border:1px solid rgba(16,41,43,.14)!important;background:none!important;border-radius:0!important}
+html body header.top .lang a:first-child{border-radius:4px 0 0 4px!important}
+html body header.top .lang a:last-child{border-radius:0 4px 4px 0!important}
+html body header.top .lang a[aria-current]{background:#0a5e62!important;border-color:#0a5e62!important;color:#fff!important}
+html body header.top a:focus-visible{outline:3px solid #d9a441!important;outline-offset:3px!important}
+@media (max-width:900px){
+  html body header.top .wrap{flex-wrap:wrap!important;padding:14px 0!important;gap:10px 18px!important}
+  html body header.top nav{flex-wrap:wrap!important;gap:6px 18px!important;width:100%!important;order:3}
+  html body header.top .brand img{height:60px!important}
+}
+html body .session-bar .barlink{margin-left:14px;font-weight:600;color:#0a5e62}
+
+html{scrollbar-gutter:stable}

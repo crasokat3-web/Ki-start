@@ -42,9 +42,9 @@ try{
   for(const check of await page.locator('#exercise-checklist input').all())await check.check();
   await expect(page.locator('#exercise-review-status')).toContainText('All criteria self-checked');
   await page.locator('#practice-input').fill('Write a new invitation');assert.equal(await page.locator('#exercise-checklist input:checked').count(),0);
-  await page.locator('.language-switch a[lang="de"]').click();
+  await page.locator('.language-switch a[lang="de"], .lang a[lang="de"]').click();
   assert(new URL(page.url()).search==='?lektion=einstieg-5');assert((await page.locator('#practice-input').inputValue()).includes('Stadtparks'));
-  await page.locator('.language-switch a[lang="en"]').click();assert((await page.locator('#practice-input').inputValue()).includes('city park entrance'));
+  await page.locator('.language-switch a[lang="en"], .lang a[lang="en"]').click();assert((await page.locator('#practice-input').inputValue()).includes('city park entrance'));
   await page.locator('#practice-input').fill('Private draft must disappear');await page.reload();assert(!(await page.locator('#practice-input').inputValue()).includes('Private draft'));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+width);
   assert.equal(transfers.length,0);assert.deepEqual(errors,[]);await context.close();
@@ -64,7 +64,7 @@ try{
  for(const query of ['vorlage=unknown','lektion=__proto__','projekt=unknown']){
   await page.goto(base+'spielwiese-en.html?'+query);await expect(page.locator('#practice-feedback')).toContainText('not found');
  }
- await page.goto(base+'abschlussprojekt-en.html');await page.locator('a[href="spielwiese-en.html?projekt=vereins-infotag"]').click();
+ await page.goto(base+'spielwiese-en.html?projekt=vereins-infotag');
  await expect(page.locator('#practice-input')).toHaveValue(/Respond in English/);await expect(page.locator('#practice-feedback')).toContainText('Final project loaded');
  // Fake server replies only: exercise translated consent, success and error paths.
  await page.route('**/assets/ai-config.js',route=>route.fulfill({contentType:'text/javascript',body:'window.KI_START_AI={endpoint:"https://ai.example.test/answer"};'}));

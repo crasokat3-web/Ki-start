@@ -7,13 +7,15 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PAGES = {'registrieren.html','registrieren-en.html','login-en.html','index-en.html','index.html','ueber-uns.html','rechtliches.html','impressum.html','datenschutz.html','login.html'}
-PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css','main-map.css','fixed-world-map.css','course-map.css','profile.css'}
+# Seiten, die im Server-Paket (noch) nicht ausgeliefert werden. Zum Wiedereinschalten hier entfernen und die Verweise in den Seiten ergänzen.
+HIDDEN_PAGES = {'uebungen.html','uebungen-en.html','spielwiese.html','spielwiese-en.html'}
+PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css','main-map.css','fixed-world-map.css','course-map.css','profile.css','home.css','header.css','footer.css'}
 
 def build(output: Path):
     output = output.resolve()
     if output.exists():
         raise SystemExit('Choose a new, empty output path; existing directories are never overwritten.')
-    pages = sorted(ROOT.glob('*.html'))
+    pages = sorted(p for p in ROOT.glob('*.html') if p.name not in HIDDEN_PAGES)
     if not (ROOT/'plattform.html').is_file():
         raise SystemExit('plattform.html is required')
     public = output/'public'
@@ -27,7 +29,7 @@ def build(output: Path):
         if not source.is_file():
             continue
         relative = source.relative_to(ROOT/'assets')
-        static = str(relative) in PUBLIC_ASSETS or relative.parts[0] in {'fonts','vendor'} or (str(relative).startswith('images/earth-') or str(relative) in {'images/world-network.webp','images/world-network-soft.webp','images/calvyn-logo.png'})
+        static = str(relative) in PUBLIC_ASSETS or relative.parts[0] in {'fonts','vendor'} or (str(relative).startswith('images/earth-') or str(relative) in {'images/world-network.webp','images/world-network-soft.webp','images/calvyn-logo.png','images/calvyn-logo-frei.png'})
         target = (public if static else private)/'assets'/relative
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source,target)

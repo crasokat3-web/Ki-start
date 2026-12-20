@@ -102,7 +102,7 @@ for name in BILINGUAL_PAGES:
                 result = result.replace(attribute+'="'+escape(original,quote=True)+'"', attribute+'="'+escape(translated,quote=True)+'"')
         result = result.replace('spielwiese.html?lektion=', 'spielwiese-en.html?lektion=')
     # Foreign-language chapter links stay honest about the untranslated source.
-    result = re.sub(r'<a([^>]*href="(?:einstieg|ki-grundlagen|ki-tools|ki-alltag|ki-chancen)\.html[^"]*"[^>]*)>', r'<a lang="de"\1>', result)
+    result = re.sub(r'<a((?![^>]*\blang=)[^>]*href="(?:einstieg|ki-grundlagen|ki-tools|ki-alltag|ki-chancen)\.html[^"]*"[^>]*)>', r'<a lang="de"\1>', result)
     (ROOT/(name+'-en.html')).write_text(result.rstrip()+'\n')
 
 # Keep canonical identifiers and original German source links aligned.

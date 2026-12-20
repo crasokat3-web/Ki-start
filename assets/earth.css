@@ -3,7 +3,7 @@
 .earth-visual{margin:0;display:grid;place-items:center;min-width:0;max-width:100%;width:100%}
 .earth-stage{width:min(340px,76vw);max-width:100%;aspect-ratio:1;position:relative;display:grid;place-items:center}
 .earth-stage canvas{display:block;width:100%;height:auto;max-width:340px;pointer-events:none}
-.weltkugel{width:85%;aspect-ratio:1;border-radius:50%;background:#173d79 url("images/earth-original.svg") center/200% 100% repeat-x;box-shadow:inset -25px -15px 40px rgba(0,0,0,.8),0 0 25px rgba(56,189,248,.4)}
+.weltkugel{width:85%;aspect-ratio:1;border-radius:50%;background:#e2ebe9 url("images/earth-original.svg") center/200% 100% repeat-x;box-shadow:inset -25px -15px 40px rgba(16,41,43,.8),0 0 25px rgba(217,164,65,.4)}
 .hero h1{font-size:clamp(36px,4.8vw,60px);line-height:1.15;letter-spacing:-.4px;font-weight:500}
 .hero p{font-size:17px;line-height:1.75}
 .hero .tag{font-size:11px;letter-spacing:1.5px}

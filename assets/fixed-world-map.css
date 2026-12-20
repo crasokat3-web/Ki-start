@@ -1,9 +1,9 @@
 /* One viewport-fixed background shared by all pages; no scroll animation. */
-body.world-background{position:relative;isolation:isolate;min-height:100vh;background-color:#080a12}
+body.world-background{position:relative;isolation:isolate;min-height:100vh;background-color:#ffffff}
 body.world-background::before{
 content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-background-color:#071423;
-background-image:linear-gradient(90deg,rgba(5,14,30,.93),rgba(5,14,30,.76) 48%,rgba(5,14,30,.58)),url("images/world-network-soft.webp");
+background-color:#eef3f2;
+background-image:linear-gradient(90deg,rgba(255,255,255,.93),rgba(255,255,255,.76) 48%,rgba(255,255,255,.58)),url("images/world-network-soft.webp");
 background-position:center,center;background-size:cover;background-repeat:no-repeat;
 }
 /* Remove the old section-bound copies so the map stays in one place. */
@@ -11,36 +11,36 @@ body.world-background main,
 body.world-background .hero,
 body.world-background .subhero,
 body.world-background.main-map .hero{background:transparent}
-body.world-background :is(.portal-facts,.benefits,.workbench,.about,.cta){background:rgba(8,24,39,.78)}
-body.world-background :is(.portal-cards article,.portal-access aside,.portal-login-card,.page-link,.entry-teaser,.exercise-panel,.lesson,.prompt-card,.course-lesson,.course-exercise,.card,.step,.portal-legal-grid>a){background:rgba(12,28,44,.91)}
-body.world-background :is(footer,.portal-footer){background:rgba(7,20,35,.89)}
-body.world-background .language-note{background:rgba(11,28,45,.88)}
+body.world-background :is(.portal-facts,.benefits,.workbench,.about,.cta){background:rgba(238,243,242,.78)}
+body.world-background :is(.portal-cards article,.portal-access aside,.portal-login-card,.page-link,.entry-teaser,.exercise-panel,.lesson,.prompt-card,.course-lesson,.course-exercise,.card,.step,.portal-legal-grid>a){background:rgba(238,243,242,.91)}
+body.world-background :is(footer,.portal-footer){background:rgba(238,243,242,.89)}
+body.world-background .language-note{background:rgba(238,243,242,.88)}
 @media(max-width:550px){
-body.world-background::before{background-image:linear-gradient(rgba(5,14,30,.8),rgba(5,14,30,.88)),url("images/world-network-soft.webp");background-position:center,60% center}
+body.world-background::before{background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.88)),url("images/world-network-soft.webp");background-position:center,60% center}
 /* The map no longer needs a separate empty image band above mobile text. */
 body.world-background.main-map .hero,body.world-background .hero,body.world-background .portal-hero{padding-top:52px;min-height:0}
 }
 @media print{body.world-background::before{display:none}}
 
 /* Let the same fixed map continue behind the navigation at the top. */
-body.world-background header{background:rgba(5,14,30,.16);border-bottom-color:rgba(167,234,245,.18);box-shadow:0 1px 14px rgba(0,0,0,.12)}
-body.world-background header :is(.logo-link,.site-nav a,.language-switch a){text-shadow:0 1px 5px rgba(0,0,0,.8)}
+body.world-background header{background:rgba(255,255,255,.16);border-bottom-color:rgba(201,149,58,.18);box-shadow:0 1px 14px rgba(16,41,43,.12)}
+body.world-background header :is(.logo-link,.site-nav a,.language-switch a){text-shadow:none}
 body.world-background header :is(.navbutton,.language-switch a[aria-current="page"]){text-shadow:none}
 
 /* Calvyn public landing page, DE/EN: petrol, matte gold and white.
    Scoped explicitly so learning pages and authentication keep their design. */
 body.world-background.calvyn-home{
- --blue:#b99a55;--muted:#526967;--panel:#fff;
+ --blue:#0a5e62;--muted:#4b6264;--panel:#eef3f2;
  --home-petrol:#103f46;--home-deep:#092e34;--home-gold:#d0b274;
- color:#fff;background:#103f46;
+ color:#fff;background:#e2ebe9;
 }
 body.world-background.calvyn-home::before{
- background-color:#103f46;
- background-image:linear-gradient(90deg,rgba(9,46,52,.97),rgba(9,46,52,.87) 48%,rgba(9,46,52,.74)),url("images/world-network-soft.webp");
+ background-color:#e2ebe9;
+ background-image:linear-gradient(90deg,rgba(238,243,242,.97),rgba(238,243,242,.87) 48%,rgba(238,243,242,.74)),url("images/world-network-soft.webp");
  background-blend-mode:normal,luminosity;background-position:center;background-size:cover;
 }
 body.calvyn-home header{
- background:rgba(9,46,52,.94);border-bottom:1px solid rgba(208,178,116,.3);
+ background:rgba(238,243,242,.94);border-bottom:1px solid rgba(201,149,58,.3);
  box-shadow:none;backdrop-filter:blur(12px);padding-inline:max(6%,calc((100vw - 1200px)/2));
 }
 body.calvyn-home header :is(.logo-link,.site-nav a,.language-switch a){text-shadow:none}
@@ -55,69 +55,69 @@ html[data-theme] body.calvyn-home .portal-hero h1{
  font-size:clamp(38px,4.7vw,64px);line-height:1.16;font-weight:500;
  letter-spacing:-1px;text-shadow:none;max-width:20ch;margin-bottom:28px;
 }
-body.calvyn-home .portal-hero h1 span{color:#e0c58f}
-body.calvyn-home .portal-hero p{color:#e0eae8;max-width:58ch;font-size:18px}
-body.calvyn-home .tag{color:#e0c58f;font-size:11px;letter-spacing:1.9px;font-weight:600}
-body.calvyn-home .portal-hero .portal-status{color:#c3d4d1;font-size:13px;max-width:58ch;margin-left:0}
+body.calvyn-home .portal-hero h1 span{color:#0a5e62}
+body.calvyn-home .portal-hero p{color:#10292b;max-width:58ch;font-size:18px}
+body.calvyn-home .tag{color:#0a5e62;font-size:11px;letter-spacing:1.9px;font-weight:600}
+body.calvyn-home .portal-hero .portal-status{color:#10292b;font-size:13px;max-width:58ch;margin-left:0}
 body.calvyn-home :is(a.mainbutton,a.navbutton),
 body.calvyn-home a.mainbutton[href="login.html"],
 body.calvyn-home a.navbutton[href="login.html"]{
- background:#d0b274;border:1px solid #d0b274;color:#092e34;
+ background:#d9a441;border:1px solid #c9953a;color:#10292b;
  border-radius:4px;box-shadow:none;text-shadow:none;font-weight:600;transform:none;
 }
 body.calvyn-home :is(a.mainbutton,a.navbutton):hover,
 body.calvyn-home a.mainbutton[href="login.html"]:hover,
 body.calvyn-home a.navbutton[href="login.html"]:hover{
- background:#e0c58f;border-color:#e0c58f;color:#092e34;transform:none;
+ background:#d9a441;border-color:#c9953a;color:#10292b;transform:none;
 }
 body.calvyn-home .mainbutton{padding:15px 24px}
 body.calvyn-home .portal-actions{justify-content:flex-start}
-body.calvyn-home .language-switch a{color:#e0eae8}
+body.calvyn-home .language-switch a{color:#10292b}
 body.calvyn-home header .language-switch a[aria-current="page"]{
- background:#214e54;border-color:#d0b274;color:#fff;
+ background:#e2ebe9;border-color:#c9953a;color:#fff;
 }
-body.calvyn-home .language-switch a:hover{color:#fff;border-color:#d0b274}
+body.calvyn-home .language-switch a:hover{color:#fff;border-color:#c9953a}
 body.calvyn-home .portal-facts{
- background:#fff;color:#103f46;border:0;border-bottom:1px solid #e1e6e3;
+ background:#fff;color:#10292b;border:0;border-bottom:1px solid #cbd8d6;
  padding:32px max(7%,calc((100vw - 1120px)/2));gap:28px;
 }
-body.calvyn-home .portal-facts>div{border-left:2px solid #b99a55;padding-left:22px}
-body.calvyn-home .portal-facts strong{color:#103f46;font-size:36px;font-weight:500}
-body.calvyn-home .portal-facts span{color:#526967;font-size:14px}
+body.calvyn-home .portal-facts>div{border-left:2px solid #c9953a;padding-left:22px}
+body.calvyn-home .portal-facts strong{color:#10292b;font-size:36px;font-weight:500}
+body.calvyn-home .portal-facts span{color:#4b6264;font-size:14px}
 body.calvyn-home :is(.portal-offer,.portal-access){
- max-width:none;background:#fff;color:#103f46;
+ max-width:none;background:#fff;color:#10292b;
  padding:76px max(7%,calc((100vw - 1120px)/2));
 }
 body.calvyn-home .portal-offer .sectionhead{max-width:760px;margin-bottom:42px}
-body.calvyn-home :is(.portal-offer,.portal-access) .tag{color:#796128}
-body.calvyn-home :is(.sectionhead p,.portal-cards p,.portal-access p){color:#526967}
+body.calvyn-home :is(.portal-offer,.portal-access) .tag{color:#0a5e62}
+body.calvyn-home :is(.sectionhead p,.portal-cards p,.portal-access p){color:#4b6264}
 body.calvyn-home .portal-cards{gap:32px}
 body.calvyn-home .portal-cards article{
- background:transparent;border:0;border-top:1px solid #b99a55;border-radius:0;
+ background:transparent;border:0;border-top:1px solid #c9953a;border-radius:0;
  padding:26px 0 0;box-shadow:none;
 }
-body.calvyn-home .portal-cards article>span{color:#796128;font-size:11px;letter-spacing:1.3px}
+body.calvyn-home .portal-cards article>span{color:#0a5e62;font-size:11px;letter-spacing:1.3px}
 body.calvyn-home .portal-cards h3{font-size:24px;line-height:1.35;margin-top:18px}
-body.calvyn-home .portal-fineprint{color:#526967;font-size:13px;margin-top:32px}
-body.calvyn-home .portal-access{border-top:1px solid #e1e6e3;gap:64px}
+body.calvyn-home .portal-fineprint{color:#4b6264;font-size:13px;margin-top:32px}
+body.calvyn-home .portal-access{border-top:1px solid #cbd8d6;gap:64px}
 body.calvyn-home .portal-access aside{
- background:#f3f5f2;color:#103f46;border:1px solid #dbe3dd;
- border-top:3px solid #b99a55;border-radius:4px;padding:32px;
+ background:#ffffff;color:#10292b;border:1px solid #cbd8d6;
+ border-top:3px solid #c9953a;border-radius:4px;padding:32px;
 }
 body.calvyn-home .portal-badge{
- background:transparent;color:#705b2c;border-color:#b99a55;border-radius:3px;
+ background:transparent;color:#0a5e62;border-color:#c9953a;border-radius:3px;
 }
 body.calvyn-home .portal-footer{
- background:#092e34;border-color:#356067;color:#dce7e4;padding-block:40px;
+ background:#eef3f2;border-color:#cbd8d6;color:#10292b;padding-block:40px;
 }
 body.calvyn-home .portal-footer strong{color:#fff}
-body.calvyn-home .portal-footer :is(p,small){color:#c3d4d1}
-body.calvyn-home .portal-footer a:hover{color:#e0c58f}
+body.calvyn-home .portal-footer :is(p,small){color:#10292b}
+body.calvyn-home .portal-footer a:hover{color:#0a5e62}
 body.calvyn-home .language-note{
- background:#214e54;color:#e0eae8;border-left:3px solid #d0b274;
+ background:#e2ebe9;color:#10292b;border-left:3px solid #c9953a;
 }
-body.calvyn-home a:focus-visible{outline:3px solid #d0b274;outline-offset:5px}
-body.calvyn-home .skip{background:#d0b274;color:#092e34}
+body.calvyn-home a:focus-visible{outline:3px solid #c9953a;outline-offset:5px}
+body.calvyn-home .skip{background:#d9a441;color:#10292b}
 @media(max-width:850px){
  body.calvyn-home .hero.portal-hero{min-height:0;padding-block:64px}
  body.calvyn-home .portal-facts>div{align-items:flex-start;text-align:left;gap:12px;padding-left:16px}
@@ -139,6 +139,11 @@ body.calvyn-home .skip{background:#d0b274;color:#092e34}
  body.calvyn-home .portal-access aside{padding:24px}
 }
 @media print{
- body.calvyn-home{background:#fff;color:#103f46}
- body.calvyn-home .hero.portal-hero :is(h1,h1 span,p,.tag){color:#103f46}
+ body.calvyn-home{background:#fff;color:#10292b}
+ body.calvyn-home .hero.portal-hero :is(h1,h1 span,p,.tag){color:#10292b}
 }
+
+/* Calvyn: Weltkarte entfernt, helle Seite */
+body.world-background::before,body.world-background::after{display:none!important}
+html body.world-background{background:#ffffff!important}
+body.world-background header,body.world-background footer{background:#ffffff!important;box-shadow:none!important;backdrop-filter:none!important}

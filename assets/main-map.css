@@ -1,36 +1,36 @@
 /* Trial design: public main page only, pending approval for other pages. */
-body.main-map{background:#080a12;color:#eff8ff}
-.main-map header{background:rgba(6,17,34,.97);border-color:#28425c}
+body.main-map{background:#ffffff;color:#10292b}
+.main-map header{background:rgba(255,255,255,.97);border-color:#cbd8d6}
 .main-map .portal-hero{
 grid-template-columns:minmax(0,1fr);min-height:640px;align-items:center;
-background-color:#080a12;
-background-image:linear-gradient(90deg,rgba(5,14,30,.97) 0%,rgba(5,14,30,.89) 29%,rgba(5,14,30,.42) 58%,rgba(5,14,30,.08) 100%),linear-gradient(0deg,#080a12 0%,transparent 24%),url("images/world-network-soft.webp");
+background-color:#ffffff;
+background-image:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.89) 29%,rgba(255,255,255,.42) 58%,rgba(255,255,255,.08) 100%),linear-gradient(0deg,#ffffff 0%,transparent 24%),url("images/world-network-soft.webp");
 background-size:cover;background-position:center;background-repeat:no-repeat;
 padding:80px 7%;
 }
 .main-map .portal-hero>div{max-width:620px}
-.main-map .portal-hero h1{color:#f4fbff;text-shadow:0 2px 20px #0008}
-.main-map .portal-hero h1 span{color:#a7eaf5}
-.main-map .portal-hero p{color:#d4e5f1}
-.main-map :is(.tag,.portal-cards article>span){color:#9edfee}
-.main-map :is(.mainbutton,.navbutton){background:#c6ff00;border-color:#c6ff00;color:#101400}
-.main-map :is(.mainbutton,.navbutton):hover{background:#d6ff4d}
-.main-map .secondary{color:#e2f5fc;border-color:#769aaf;background:#0a1a2cbb}
-.main-map .portal-facts{background:#0b1c2d;border-color:#29485b}
-.main-map .portal-facts strong{color:#c1eff6}
-.main-map .portal-facts span{color:#c2d7e5}
+.main-map .portal-hero h1{color:#10292b;text-shadow:none}
+.main-map .portal-hero h1 span{color:#10292b}
+.main-map .portal-hero p{color:#10292b}
+.main-map :is(.tag,.portal-cards article>span){color:#0a5e62}
+.main-map :is(.mainbutton,.navbutton){background:#d9a441;border-color:#c9953a;color:#10292b}
+.main-map :is(.mainbutton,.navbutton):hover{background:#e4b559}
+.main-map .secondary{color:#10292b;border-color:#cbd8d6;background:#eef3f2bb}
+.main-map .portal-facts{background:#eef3f2;border-color:#cbd8d6}
+.main-map .portal-facts strong{color:#10292b}
+.main-map .portal-facts span{color:#10292b}
 .main-map :is(.portal-offer,.portal-access){background:transparent}
-.main-map main{background:radial-gradient(ellipse at 90% 50%,#12354d55,transparent 58%),#080a12}
-.main-map .portal-cards article{background:linear-gradient(145deg,#10283a,#0c192c);border-color:#2a4b60}
-.main-map .portal-cards p,.main-map .portal-access p{color:#bfd2e1}
-.main-map .portal-access{border-color:#294256}
-.main-map .portal-access aside{background:linear-gradient(145deg,#12303c,#101c2c);border-color:#426775}
-.main-map .portal-badge{color:#f1dfb8;border-color:#74694e;background:#a3832810}
-.main-map .portal-footer{background:#071423;border-color:#294256}
-.main-map .portal-footer :is(p,small){color:#adcadb}
-.main-map header .language-switch a[aria-current="page"]{color:#a7eaf5;border-color:#a7eaf5}
-.main-map a:focus-visible{outline:2px solid #d5f8ff;outline-offset:4px}
-.main-map .language-note{background:#0b1c2d;border-left-color:#a7eaf5;margin:0;padding:16px 7%;color:#c7dfed}
+.main-map main{background:radial-gradient(ellipse at 90% 50%,#e2ebe955,transparent 58%),#ffffff}
+.main-map .portal-cards article{background:linear-gradient(145deg,#e2ebe9,#eef3f2);border-color:#cbd8d6}
+.main-map .portal-cards p,.main-map .portal-access p{color:#10292b}
+.main-map .portal-access{border-color:#cbd8d6}
+.main-map .portal-access aside{background:linear-gradient(145deg,#e2ebe9,#eef3f2);border-color:#cbd8d6}
+.main-map .portal-badge{color:#0a5e62;border-color:#74694e;background:#d9a44110}
+.main-map .portal-footer{background:#eef3f2;border-color:#cbd8d6}
+.main-map .portal-footer :is(p,small){color:#10292b}
+.main-map header .language-switch a[aria-current="page"]{color:#10292b;border-color:#c9953a}
+.main-map a:focus-visible{outline:2px solid #c9953a;outline-offset:4px}
+.main-map .language-note{background:#eef3f2;border-left-color:#c9953a;margin:0;padding:16px 7%;color:#10292b}
 @media(max-width:850px){
 .main-map .portal-hero{padding-top:72px;padding-bottom:64px;background-position:65% center;text-align:left}
 .main-map .portal-actions{justify-content:flex-start}
@@ -39,7 +39,7 @@ padding:80px 7%;
 @media(max-width:550px){
 .main-map .portal-hero{
 min-height:0;padding:250px 6% 48px;
-background-image:linear-gradient(180deg,rgba(5,14,30,.05) 0px,rgba(5,14,30,.2) 130px,#080a12 330px),url("images/world-network-soft.webp");
+background-image:linear-gradient(180deg,rgba(255,255,255,.05) 0px,rgba(255,255,255,.2) 130px,#ffffff 330px),url("images/world-network-soft.webp");
 background-size:100% 100%,auto 340px;background-position:center,65% top;
 }
 .main-map .portal-hero>div{max-width:100%;min-width:0}
@@ -47,29 +47,29 @@ background-size:100% 100%,auto 340px;background-position:center,65% top;
 }
 
 /* Explicit login colour, independent of the map palette. */
-body.main-map a.mainbutton[href="login.html"],body.main-map a.navbutton[href="login.html"]{background:#c6ff00;border-color:#c6ff00;color:#101400}
-body.main-map a.mainbutton[href="login.html"]:hover,body.main-map a.navbutton[href="login.html"]:hover{background:#d6ff4d;border-color:#d6ff4d;color:#101400}
+body.main-map a.mainbutton[href="login.html"],body.main-map a.navbutton[href="login.html"]{background:#d9a441;border-color:#c9953a;color:#10292b}
+body.main-map a.mainbutton[href="login.html"]:hover,body.main-map a.navbutton[href="login.html"]:hover{background:#e4b559;border-color:#c9953a;color:#10292b}
 
 /* Shared approved world-map design for login and the learning home. */
-.main-map .hero:not(.portal-hero){grid-template-columns:minmax(0,1fr);min-height:600px;background:linear-gradient(90deg,rgba(5,14,30,.97),rgba(5,14,30,.82) 38%,rgba(5,14,30,.12)),url("images/world-network-soft.webp") center/cover no-repeat;padding:80px 7%}
+.main-map .hero:not(.portal-hero){grid-template-columns:minmax(0,1fr);min-height:600px;background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.82) 38%,rgba(255,255,255,.12)),url("images/world-network-soft.webp") center/cover no-repeat;padding:80px 7%}
 .main-map .hero:not(.portal-hero)>div{max-width:620px}
-.main-map .hero h1 span{color:#a7eaf5}
-.main-map .hero p{color:#d4e5f1}
-.main-map .subhero{max-width:none;padding:56px 7%;background:linear-gradient(90deg,rgba(5,14,30,.97),rgba(5,14,30,.88) 45%,rgba(5,14,30,.24)),url("images/world-network-soft.webp") center 38%/cover no-repeat}
+.main-map .hero h1 span{color:#10292b}
+.main-map .hero p{color:#10292b}
+.main-map .subhero{max-width:none;padding:56px 7%;background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.88) 45%,rgba(255,255,255,.24)),url("images/world-network-soft.webp") center 38%/cover no-repeat}
 .main-map .subhero h1,.main-map .subhero p{max-width:760px}
-.main-map .portal-login-card,.main-map .page-link,.main-map .entry-teaser,.main-map .exercise-panel{background:linear-gradient(145deg,#10283a,#0c192c);border-color:#2a4b60}
-.main-map .page-link:hover{border-color:#a7eaf5}
-.main-map .page-link :is(span,.link-hint),.main-map .portal-textlink,.main-map .benefits strong{color:#a7eaf5}
-.main-map .page-link p,.main-map .sectionhead p{color:#bfd2e1}
-.main-map .benefits{background:#0b1c2d;border-color:#29485b}
-.main-map .action{background:#a7eaf5;color:#061a2b;border-color:#a7eaf5}
-.main-map .portal-login-card :is(.mainbutton,button[type="submit"]){background:#c6ff00;border-color:#c6ff00;color:#101400}
-.main-map .portal-login-card input{background:#071423;border-color:#678496;color:#eff8ff}
-.main-map .portal-login-card :is(input,button):focus-visible{outline:2px solid #d5f8ff;outline-offset:3px}
-.main-map .session-bar{background:#0b1c2d;border-color:#29485b;color:#bfd2e1}
+.main-map .portal-login-card,.main-map .page-link,.main-map .entry-teaser,.main-map .exercise-panel{background:linear-gradient(145deg,#e2ebe9,#eef3f2);border-color:#cbd8d6}
+.main-map .page-link:hover{border-color:#c9953a}
+.main-map .page-link :is(span,.link-hint),.main-map .portal-textlink,.main-map .benefits strong{color:#10292b}
+.main-map .page-link p,.main-map .sectionhead p{color:#10292b}
+.main-map .benefits{background:#eef3f2;border-color:#cbd8d6}
+.main-map .action{background:#e4b559;color:#10292b;border-color:#c9953a}
+.main-map .portal-login-card :is(.mainbutton,button[type="submit"]){background:#d9a441;border-color:#c9953a;color:#10292b}
+.main-map .portal-login-card input{background:#eef3f2;border-color:#cbd8d6;color:#10292b}
+.main-map .portal-login-card :is(input,button):focus-visible{outline:2px solid #c9953a;outline-offset:3px}
+.main-map .session-bar{background:#eef3f2;border-color:#cbd8d6;color:#10292b}
 @media(max-width:850px){.main-map .hero:not(.portal-hero){text-align:left}}
 @media(max-width:550px){
-.main-map .hero:not(.portal-hero){min-height:0;padding:250px 6% 48px;background-color:#080a12;background-image:linear-gradient(180deg,rgba(5,14,30,.05),rgba(5,14,30,.2) 130px,#080a12 330px),url("images/world-network-soft.webp");background-size:100% 100%,auto 340px;background-position:center,65% top;background-repeat:no-repeat}
+.main-map .hero:not(.portal-hero){min-height:0;padding:250px 6% 48px;background-color:#ffffff;background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.2) 130px,#ffffff 330px),url("images/world-network-soft.webp");background-size:100% 100%,auto 340px;background-position:center,65% top;background-repeat:no-repeat}
 .main-map .subhero{padding:48px 6%;background-position:65% top}
 .map-login .header-actions{flex-wrap:wrap;justify-content:flex-start}
 }

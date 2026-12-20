@@ -84,15 +84,7 @@ for(const lang of ['de','en']){
  assert(result.children[0].textContent.startsWith('0 '));
  assert(result.children[1].children[0].textContent.includes(lang==='en'?'Review this answer':'Noch einmal ansehen'));
  form.listeners.reset();assert(result.hidden);
- const html=read('uebungen'+(lang==='en'?'-en':'')+'.html');
- assert(html.includes('href="uebungen.html" lang="de"'));
- assert(html.includes('href="uebungen-en.html" lang="en"'));
- if(lang==='en'){
-  assert(html.includes('spielwiese-en.html?vorlage=vorlage-007'));
-  assert.equal((html.match(/<a lang="de"[^>]*#uebung-/g)||[]).length,0);
-  assert.equal((html.match(/href="(?:einstieg|ki-[a-z]+)-en.html#uebung-/g)||[]).length,10);
-  assert(html.indexOf('src="assets/playground-i18n.js"')<html.indexOf('src="assets/app.js"'));
- }
+ assert(read('scripts/build-server.py').includes("'"+'uebungen'+(lang==='en'?'-en':'')+".html'")&&read('scripts/build-server.py').includes("'"+'spielwiese'+(lang==='en'?'-en':'')+".html'"),'Hidden pages are listed in the server build: '+lang);
 }
 console.log('Passed: bilingual exercise quiz, incomplete answers, scoring, explanations, invalidation, reset and language links.');
 const client=read("assets/ai-client.js");
@@ -150,9 +142,7 @@ assert.equal(Object.keys(lessonPrompts).length,25);
 const lessonNodes={"practice-input":new Element(),"practice-feedback":new Element()};
 lessonContext.document.getElementById=id=>lessonNodes[id]??null;
 for(const page of learningPages){
-for(const match of read(page).matchAll(/spielwiese\.html\?lektion=([^"]+)/g)){
-assert(Object.hasOwn(lessonPrompts,match[1]),"Existing exercise prompt: "+match[1]);
-}
+assert(!/spielwiese(?:-en)?\.html|uebungen(?:-en)?\.html/.test(read(page)),"Hidden pages are not linked: "+page);
 }
 const firstLesson=Object.keys(lessonPrompts)[0];
 lessonContext.location.search="?lektion="+firstLesson;
@@ -160,8 +150,6 @@ vm.runInContext(read("assets/lesson-prompts.js"),lessonContext);
 assert.equal(lessonNodes["practice-input"].value,lessonPrompts[firstLesson].prompt);
 for(const page of learningPages){
 const id=page.replace(".html","")+"-4";
-assert(read("uebungen.html").includes('href="'+page+'#uebung-4"'),"New exercise discoverable: "+page);
-assert(read("uebungen.html").includes('href="'+page+'#kapitel-5"'),"New lesson discoverable: "+page);
 lessonContext.location.search="?lektion="+id;
 vm.runInContext(read("assets/lesson-prompts.js"),lessonContext);
 assert.equal(lessonNodes["practice-input"].value,lessonPrompts[id].prompt,"New prompt transfer: "+id);

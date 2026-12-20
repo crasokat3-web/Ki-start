@@ -60,10 +60,10 @@ for name in LESSONS:
         assert prompts[key]['prompt'] in en.text, f'Displayed and transferred instructions differ: {key}'
         assert checks[key]['criterion'] in en.text, f'Displayed and playground criteria differ: {key}'
         assert checks[key]['source'] == f'{name}-en.html#uebung-{i}'
-        assert any(a.get('href') == f'spielwiese-en.html?lektion={key}' for _, a in en.tags)
+        assert not any('spielwiese' in a.get('href', '') for _, a in en.tags), f'Hidden playground linked in {key}'
     for lesson in LESSONS:
         assert any(a.get('href') == f'{lesson}-en.html' for _, a in en.tags), (name, lesson)
-for page in ('lernpfad', 'plattform', 'uebungen', 'wissenstests', 'abschlussprojekt'):
+for page in ('lernpfad', 'plattform', 'wissenstests', 'abschlussprojekt'):
     source = (ROOT/f'{page}-en.html').read_text()
     parsed = Page(source)
     links = [a for tag, a in parsed.tags if tag == 'a' and any(a.get('href', '').startswith(name) for name in LESSONS)]
