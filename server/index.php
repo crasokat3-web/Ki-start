@@ -8,7 +8,7 @@ header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Cache-Control: no-store');
 header('Content-Type: text/html; charset=utf-8');
-$english = str_ends_with($path,'-en.html') || (in_array($path,['/login','/logout','/register'],true) && ($_POST['ui_lang'] ?? '')==='en');
+$english = str_ends_with($path,'-en.html') || (in_array($path,['/login','/logout','/register','/profile'],true) && ($_POST['ui_lang'] ?? '')==='en');
 function ui_message(string $message): string {
     global $english;
     if (!$english) { return $message; }
@@ -97,6 +97,14 @@ try {
         $_SESSION=[];session_destroy();
         setcookie(session_name(),'', ['expires'=>time()-3600,'path'=>'/','secure'=>!$config['http'],'httponly'=>true,'samesite'=>'Lax']);
         go($english?'/login-en.html':'/login.html');
+    } elseif ($path==='/profile' && $method==='POST') {
+        if (!$user) { go($english?'/login-en.html':'/login.html'); }
+        if (!auth_csrf()) { stop_request(403,'Bitte lade die Seite neu.'); }
+        require_once dirname(__DIR__).'/private/profile.php';
+        $result = profile_handle($db,$config,$user,$english);
+        if (isset($result['redirect'])) { go($result['redirect']); }
+        http_response_code($result['status']); $message = $result['message'];
+        $file = $english?'profil-en.html':'profil.html';
     } elseif ($method!=='GET') { stop_request(405,'Diese Anfrage wird nicht unterstützt.'); }
     $public = in_array($file,$manifest['public'],true);
     $protected = in_array($file,$manifest['protected'],true);
@@ -156,9 +164,13 @@ try {
             $html=preg_replace_callback('/<!--REGISTER_FORM-->[\s\S]*?<!--\/REGISTER_FORM-->/', fn()=>$form, $html);
         }
     }
+    if (in_array($file,['profil.html','profil-en.html'],true) && $user) {
+        require_once dirname(__DIR__).'/private/profile.php';
+        $html = preg_replace_callback('/<!--PROFILE-->[\s\S]*?<!--\/PROFILE-->/', fn()=>profile_render($db,$user,$english,$message,$csrf), $html);
+    }
     if ($protected) {
-        $bar='<div class="session-bar"><span>Dein Lernbereich</span><form action="/logout" method="post"><input type="hidden" name="ui_lang" value="'.($english?'en':'de').'"><input type="hidden" name="csrf" value="'.$csrf.'"><button class="action" type="submit">Abmelden</button></form></div>';
-        if ($english) { $bar=strtr($bar,['Dein Lernbereich'=>'Your learning area','Abmelden'=>'Sign out']); }
+        $bar='<div class="session-bar"><span>Dein Lernbereich'.($user['display_name']!==''?' · '.auth_escape($user['display_name']):'').' <a class="barlink" href="profil.html">Profil</a></span><form action="/logout" method="post"><input type="hidden" name="ui_lang" value="'.($english?'en':'de').'"><input type="hidden" name="csrf" value="'.$csrf.'"><button class="action" type="submit">Abmelden</button></form></div>';
+        if ($english) { $bar=strtr($bar,['Dein Lernbereich'=>'Your learning area','Abmelden'=>'Sign out','href="profil.html">Profil'=>'href="profil-en.html">Profile']); }
         $html=preg_replace('/<\/header>/', '</header>'.$bar, $html,1);
     }
     echo $html;

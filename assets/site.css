@@ -374,3 +374,5 @@ header{height:auto;min-height:85px;padding-top:8px;padding-bottom:8px}
 header .logo{width:180px;max-width:100%;line-height:0;letter-spacing:normal}
 header .calvyn-logo{display:block;width:100%;height:auto;border-radius:6px}
 @media(max-width:550px){header .logo{width:150px}}
+
+.session-bar .barlink{margin-left:14px;font-weight:600;color:inherit;text-decoration:underline}
