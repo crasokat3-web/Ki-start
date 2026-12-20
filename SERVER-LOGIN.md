@@ -112,3 +112,19 @@ Bereitstellungspaket wird anschließend neu und ohne dieses Testkonto gebaut.
 Offizielle PHP-Dokumentation:
 https://www.php.net/manual/en/session.security.ini.php
 https://www.php.net/manual/en/function.session-set-cookie-params.php
+
+## MySQL/MariaDB statt SQLite (optional)
+Standardmäßig speichert der Login Konten in SQLite im privaten Datenverzeichnis. Ist `KI_START_DB_DSN` gesetzt, nutzt er stattdessen MySQL/MariaDB (Tabellen werden beim ersten Aufruf angelegt):
+- KI_START_DB_DSN: z. B. `mysql:host=localhost;dbname=calvyn_app;charset=utf8mb4`
+- KI_START_DB_USER, KI_START_DB_PASS: Zugangsdaten eines Benutzers, der nur auf diese Datenbank zugreift
+
+Alternativ zu Umgebungsvariablen kann eine Datei `private/config.php` außerhalb des Webroots angelegt werden (Rechte 600, nie ins Repository):
+```php
+<?php
+return ['secret'=>'mindestens 32 Zeichen', 'data_dir'=>'/pfad/ausserhalb/webroot/var',
+        'db'=>['dsn'=>'mysql:host=localhost;dbname=calvyn_app;charset=utf8mb4','user'=>'...','pass'=>'...']];
+```
+Umgebungsvariablen haben Vorrang vor der Datei. Sitzungen liegen weiterhin im Datenverzeichnis.
+
+## Profilbereich
+Angemeldete Nutzer erreichen unter /profil.html (bzw. /profil-en.html, Link "Profil" in der Sitzungsleiste) ihr Profil: Name, Anzeigename, Kontakt (Telefon, Anschrift) und Lernprofil sind freiwillig. E-Mail-Adresse und Passwort ändern sowie das Konto löschen verlangen das aktuelle Passwort; die Löschung entfernt Konto und Profildaten sofort. POST /profile prüft CSRF-Token und begrenzt Passwortversuche wie die Anmeldung. Die Datenschutzerklärung beschreibt die neuen Daten.

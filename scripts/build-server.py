@@ -7,7 +7,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PAGES = {'registrieren.html','registrieren-en.html','login-en.html','index-en.html','index.html','ueber-uns.html','rechtliches.html','impressum.html','datenschutz.html','login.html'}
-PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css','main-map.css','fixed-world-map.css','course-map.css'}
+PUBLIC_ASSETS = {'site.css','typography.css','portal.css','earth.css','earth-3d.js','language-switch.css','main-map.css','fixed-world-map.css','course-map.css','profile.css'}
 
 def build(output: Path):
     output = output.resolve()
@@ -36,6 +36,7 @@ def build(output: Path):
     shutil.copy2(ROOT/'server/index.php',public/'index.php')
     shutil.copy2(ROOT/'server/auth.php',private/'auth.php')
     shutil.copy2(ROOT/'server/create-user.php',private/'create-user.php')
+    shutil.copy2(ROOT/'server/profile.php',private/'profile.php')
     manifest = {'public':sorted(PUBLIC_PAGES),'protected':sorted(p.name for p in pages if p.name not in PUBLIC_PAGES),'protected_assets':protected_assets}
     encoded = json.dumps(manifest,ensure_ascii=True).replace('\\','\\\\').replace("'","\\'")
     (private/'manifest.php').write_text("<?php\nreturn json_decode('"+encoded+"',true,512,JSON_THROW_ON_ERROR);\n")
