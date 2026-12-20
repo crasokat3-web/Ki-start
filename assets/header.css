@@ -20,3 +20,5 @@ html body header.top a:focus-visible{outline:3px solid #d9a441!important;outline
   html body header.top .brand img{height:60px!important}
 }
 html body .session-bar .barlink{margin-left:14px;font-weight:600;color:#0a5e62}
+
+html{scrollbar-gutter:stable}

@@ -128,3 +128,5 @@ footer a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .language-note{margin:0;padding:10px max(24px,calc((100% - 1160px)/2));background:#eef3f2;color:#4b6264;font-size:14px;line-height:1.5}
+
+html{scrollbar-gutter:stable}
