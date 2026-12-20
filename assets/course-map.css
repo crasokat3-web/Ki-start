@@ -1,5 +1,5 @@
 /* Shared learning-area treatment, independent of the content language. */
-body.learning-map{--blue:#a7eaf5;--purple:#8ecddf;--muted:#bfd2e1;--panel:#10283a}
+body.learning-map{--blue:#0a5e62;--purple:#0a5e62;--muted:#4b6264;--panel:#eef3f2}
 .learning-map main p{line-height:1.85}
 .learning-map .sectionhead h2{margin-bottom:20px}
 .learning-map .sectionhead p{max-width:70ch}
@@ -7,26 +7,26 @@ body.learning-map{--blue:#a7eaf5;--purple:#8ecddf;--muted:#bfd2e1;--panel:#10283
 .learning-map .subhero h1{margin-block:20px}
 .learning-map .subhero p{line-height:1.85}
 .learning-map :is(.page-links,.prompt-grid,.practice-grid){gap:26px}
-.learning-map :is(.page-link,.prompt-card,.exercise-panel,.lesson){border-color:#35566a}
+.learning-map :is(.page-link,.prompt-card,.exercise-panel,.lesson){border-color:#cbd8d6}
 .learning-map :is(.prompt-card h3,.page-link h3){line-height:1.4;margin-bottom:16px}
-.learning-map :is(.tag,.course-meta span,.lesson-number,.diagram-icon,.diagram-arrow,.course-solution summary,.course-table caption,.course-sources a,.status){color:#a7eaf5}
-.learning-map :is(.topic-nav a,.course-toc a){border-color:#3b5f74;color:#d4eaf3;background:rgba(9,27,42,.75)}
-.learning-map :is(.topic-nav a,.course-toc a):hover{border-color:#a7eaf5}
-.learning-map :is(.course-lesson,.course-exercise,.course-diagram,.course-table-wrap){border-color:#35566a}
-.learning-map :is(.course-note,.prompt-example,.diagram-result,.lesson .practice){background:rgba(16,44,59,.9);border-left-color:#a7eaf5;color:#e3f2f8}
-.learning-map :is(.worked-example,.diagram-cards>li,.diagram-steps>li){background:#112e40;border-color:#416478}
-.learning-map .course-diagram{background:rgba(7,22,36,.94)}
-.learning-map :is(.course-table th,.project-table th){background:#112e40;color:#eff8ff}
-.learning-map :is(.course-table td,.project-table td){color:#c5dce9}
-.learning-map :is(.course-table th,.course-table td,.project-table th,.project-table td){border-color:#3b5f74}
-.learning-map .course-solution{border-color:#678496}
-.learning-map .diagram-result>strong{color:#c4f1f8}
-.learning-map :is(.controls input,.controls select,textarea){background:#071423;border-color:#678496;color:#eff8ff}
-.learning-map :is(input,textarea)::placeholder{color:#a4bfce;opacity:1}
-.learning-map :is(input[type="checkbox"],input[type="radio"]){accent-color:#c6ff00}
-.learning-map .action{background:#a7eaf5;border-color:#a7eaf5;color:#061a2b}
-.learning-map .action:hover:not(:disabled){background:#c9f3fa;border-color:#c9f3fa}
-.learning-map :is(.mainbutton,.navbutton){background:#c6ff00;border-color:#c6ff00;color:#101400}
-.learning-map :is(button,input,select,textarea,a):focus-visible{outline:2px solid #d5f8ff;outline-offset:3px}
-.learning-map .course-lesson>summary:hover,.learning-map .course-exercise>summary:hover{color:#a7eaf5}
+.learning-map :is(.tag,.course-meta span,.lesson-number,.diagram-icon,.diagram-arrow,.course-solution summary,.course-table caption,.course-sources a,.status){color:#10292b}
+.learning-map :is(.topic-nav a,.course-toc a){border-color:#cbd8d6;color:#10292b;background:rgba(238,243,242,.75)}
+.learning-map :is(.topic-nav a,.course-toc a):hover{border-color:#c9953a}
+.learning-map :is(.course-lesson,.course-exercise,.course-diagram,.course-table-wrap){border-color:#cbd8d6}
+.learning-map :is(.course-note,.prompt-example,.diagram-result,.lesson .practice){background:rgba(226,235,233,.9);border-left-color:#c9953a;color:#10292b}
+.learning-map :is(.worked-example,.diagram-cards>li,.diagram-steps>li){background:#e2ebe9;border-color:#cbd8d6}
+.learning-map .course-diagram{background:rgba(238,243,242,.94)}
+.learning-map :is(.course-table th,.project-table th){background:#e2ebe9;color:#10292b}
+.learning-map :is(.course-table td,.project-table td){color:#10292b}
+.learning-map :is(.course-table th,.course-table td,.project-table th,.project-table td){border-color:#cbd8d6}
+.learning-map .course-solution{border-color:#cbd8d6}
+.learning-map .diagram-result>strong{color:#10292b}
+.learning-map :is(.controls input,.controls select,textarea){background:#eef3f2;border-color:#cbd8d6;color:#10292b}
+.learning-map :is(input,textarea)::placeholder{color:#10292b;opacity:1}
+.learning-map :is(input[type="checkbox"],input[type="radio"]){accent-color:#d9a441}
+.learning-map .action{background:#e4b559;border-color:#c9953a;color:#10292b}
+.learning-map .action:hover:not(:disabled){background:#e4b559;border-color:#c9953a}
+.learning-map :is(.mainbutton,.navbutton){background:#d9a441;border-color:#c9953a;color:#10292b}
+.learning-map :is(button,input,select,textarea,a):focus-visible{outline:2px solid #c9953a;outline-offset:3px}
+.learning-map .course-lesson>summary:hover,.learning-map .course-exercise>summary:hover{color:#10292b}
 @media(max-width:550px){.learning-map .subhero{padding-block:38px 28px}.learning-map :is(.page-links,.prompt-grid,.practice-grid){gap:20px}}

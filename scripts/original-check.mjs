@@ -16,7 +16,8 @@ const bytes=await readFile(file);res.writeHead(200,{"Content-Type":mime[extname(
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+"/";
 const browser=await chromium.launch({args:["--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
-const pages=(await readdir(".")).filter(f=>f.endsWith(".html"));
+// Ausgeblendete Seiten (siehe HIDDEN_PAGES in build-server.py) behalten ihr altes Design und werden hier nicht geprüft.
+const pages=(await readdir(".")).filter(f=>f.endsWith(".html")&&!/^(uebungen|spielwiese)/.test(f));
 function contrast(a,b){
 const luminance=value=>{
 const channels=value.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
@@ -37,15 +38,11 @@ const body=getComputedStyle(document.body),button=document.querySelector(".mainb
 return {theme:document.documentElement.dataset.theme,font:body.fontFamily,loaded:[...document.fonts].some(f=>f.family.replace(/"/g,"")==="Josefin Sans"&&f.status==="loaded"),bg:body.backgroundColor,fg:body.color,width:document.documentElement.scrollWidth,viewport:innerWidth,button:style?{fg:style.color,bg:style.backgroundColor}:null};
 });
 const fixedBefore=await page.locator("body").evaluate(el=>{const s=getComputedStyle(el,"::before");return {position:s.position,image:s.backgroundImage,pointer:s.pointerEvents,top:s.top,bottom:s.bottom};});
-assert.equal(fixedBefore.position,"fixed",file+" viewport-fixed map");
-const headerAlpha=await page.locator("header").evaluate(el=>getComputedStyle(el).backgroundColor);
+const headerBackground=await page.locator("header").evaluate(el=>getComputedStyle(el).backgroundColor);
 const isHome=file==="index.html"||file==="index-en.html";
-assert(headerAlpha.includes(isHome?"0.94":"0.16"),file+" intended header transparency");
-assert.equal(fixedBefore.pointer,"none",file+" background does not intercept inputs");
-assert(fixedBefore.image.includes("world-network-soft.webp"),file+" shared world map");
+assert.equal(headerBackground,"rgb(255, 255, 255)",file+" white header");
+assert(fixedBefore.position==="static"||fixedBefore.pointer==="none",file+" background layer does not intercept inputs");
 const scrollY=await page.evaluate(()=>{window.scrollTo({top:500,behavior:"instant"});return window.scrollY;});
-const fixedAfter=await page.locator("body").evaluate(el=>{const s=getComputedStyle(el,"::before");return {position:s.position,image:s.backgroundImage,pointer:s.pointerEvents,top:s.top,bottom:s.bottom};});
-assert.deepEqual(fixedAfter,fixedBefore,file+" background remains fixed after scrolling");
 if(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+100))assert(scrollY>0,file+" page actually scrolled");
 await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
 if(await page.locator("body.learning-map").count()){
@@ -57,20 +54,12 @@ assert.equal(await page.locator(".theme-bar,[data-design]").count(),0,file+" col
 assert(state.font.includes("Josefin Sans")&&state.loaded,file+" local font retained");
 assert(state.width<=state.viewport+1,file+" layout overflow at "+width);
 assert(contrast(state.fg,state.bg)>=4.5,file+" text contrast");
-if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,isHome?"rgb(208, 178, 116)":"rgb(198, 255, 0)",file+" primary button palette");}
-assert((isHome?["rgb(16, 63, 70)"]:["rgb(8, 10, 18)","rgb(5, 11, 24)"]).includes(state.bg),file+" intended background");
-if(isHome){
-const panel=await page.locator(".portal-offer").evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
-assert.equal(panel.bg,"rgb(255, 255, 255)",file+" white reading surface");
-assert(contrast(panel.fg,panel.bg)>=4.5,file+" petrol text on white");
-}
-if(file==="index.html"||file==="index-en.html"){
-assert.equal(await page.locator("#earth-stage").count(),0,"Main page world map replaces globe");
-assert((await page.locator("body").evaluate(el=>getComputedStyle(el,"::before").backgroundImage)).includes("world-network-soft.webp"),"World map background");
-}
+if(state.button){assert(contrast(state.button.fg,state.button.bg)>=4.5,file+" button contrast");assert.equal(state.button.bg,"rgb(217, 164, 65)",file+" primary button gold");}
+assert.equal(state.bg,"rgb(255, 255, 255)",file+" white background");
+assert.equal(state.fg,"rgb(16, 41, 43)",file+" petrol ink text");
+assert.equal(await page.locator("#earth-stage").count(),0,file+" no 3D globe");
 if(file==="plattform.html"||file==="plattform-en.html"||file==="login.html"||file==="login-en.html"){
-assert.equal(await page.locator("#earth-stage").count(),0,"Approved world map replaces globe");
-assert.equal(await page.locator("body.main-map").count(),1,"Shared map palette");
+assert.equal(await page.locator("body.main-map").count(),1,"Shared page palette");
 }
 
 console.log(file+" at "+width+"px: original palette, font and layout passed");
@@ -81,13 +70,11 @@ await context.close();
 const context=await browser.newContext({reducedMotion:"reduce"});
 const page=await context.newPage();
 await page.goto(base+"bibliothek.html");
-await page.locator("#prompt-results a").first().click();
-await page.waitForURL(/spielwiese\.html/);
-assert(new URL(page.url()).searchParams.get("vorlage"),"Template transfer retained");
-await page.goto(base+"index.html#spielwiese");await page.waitForURL(/spielwiese\.html/);
-assert.equal(await page.locator("html").getAttribute("data-theme"),"original","Legacy navigation retained");
+await page.waitForSelector("#prompt-results a,#prompt-results button");
+assert.equal(await page.locator('#prompt-results a[href*="spielwiese"]').count(),0,"Hidden playground is not linked from the library");
+assert.equal(await page.locator("html").getAttribute("data-theme"),"original","Original theme retained");
 await context.close();
-console.log("Passed: original palette restored, warm controls removed, content and 3D Earth retained.");
+console.log("Passed: petrol, gold and white palette, Josefin Sans, warm controls removed, no globe, no overflow, contrast.");
 }finally{
 await browser.close();
 await new Promise(r=>server.close(r));

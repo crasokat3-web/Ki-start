@@ -22,9 +22,9 @@ try {
    await page.goto(base+name+'.html');
    assert.equal(await page.locator('body.main-map').count(),1);
    assert.equal(await page.locator('#earth-stage').count(),0);
-   await page.locator('.language-switch a[lang="en"]').click();
+   await page.locator('.language-switch a[lang="en"], .lang a[lang="en"]').click();
    assert.equal(await page.locator('html').getAttribute('lang'),'en');
-   assert.equal(await page.locator('.language-switch a[aria-current="page"]').innerText(),'EN');
+   assert.equal(await page.locator('.language-switch a[aria-current="page"], .lang a[aria-current="page"]').innerText(),'EN');
    assert((await page.locator('.language-note').innerText()).includes('currently in German'));
    if(['einstieg','ki-grundlagen','ki-tools','ki-alltag','ki-chancen'].includes(name)){
     assert.equal(await page.locator('.course-lesson').count(),6);
@@ -33,7 +33,7 @@ try {
     assert((await page.locator('.course-illustration img').getAttribute('alt')).length>30);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow at '+width);
-   await page.locator('.language-switch a[lang="de"]').click();
+   await page.locator('.language-switch a[lang="de"], .lang a[lang="de"]').click();
    assert.equal(await page.locator('html').getAttribute('lang'),'de');
   }
   await page.goto(base+'index-en.html');
@@ -64,8 +64,7 @@ try {
   assert(await result.isHidden());
   assert.equal(await form.locator(':checked').count(),0);
  }
- await exercise.goto(base+'plattform-en.html');
- await exercise.locator('a[href="uebungen-en.html"]').first().click();
+ await exercise.goto(base+'uebungen-en.html');
  assert.equal(await exercise.locator('h1').innerText(),'Exercises');
  assert.equal(await exercise.locator('a[lang="de"][href*="#uebung-"]').count(),0);
  assert.equal(await exercise.locator('a[href*="-en.html#uebung-"]').count(),10);
@@ -82,7 +81,7 @@ try {
  await chapter.waitForFunction(()=>document.querySelector('#uebung-5').open);
  await chapter.locator('#uebung-5 .course-solution summary').click();
  assert((await chapter.locator('#uebung-5 .course-solution').innerText()).includes('city park entrance'));
- await chapter.locator('#uebung-5 a[href="spielwiese-en.html?lektion=einstieg-5"]').click();
+ await chapter.goto(base+'spielwiese-en.html?lektion=einstieg-5');
  assert.equal(await chapter.locator('#exercise-source').getAttribute('lang'),'en');
  await chapter.locator('#exercise-source').click();
  assert(new URL(chapter.url()).pathname.endsWith('einstieg-en.html'));
@@ -120,10 +119,10 @@ try {
  await quiz.goto(base+'lernpfad-en.html');
  await quiz.locator('a[href="abschlussprojekt-en.html"]').click();
  assert.equal(await quiz.locator('h1').innerText(),'Your final project');
- await quiz.locator('.language-switch a[lang="de"]').click();
+ await quiz.locator('.language-switch a[lang="de"], .lang a[lang="de"]').click();
  assert.equal(await quiz.locator('h1').innerText(),'Dein Abschlussprojekt');
  await quiz.goto(base+'index-en.html');
- await quiz.locator('#start a[href="registrieren-en.html"]').click();
+ await quiz.locator('a[href="registrieren-en.html"]').first().click();
  assert.equal(await quiz.locator('h1').innerText(),'Register now.');
  assert.equal(await quiz.locator('fieldset[disabled] input').count(),4);
  assert.equal(await quiz.locator('form[action]').count(),0,'Static preview cannot submit account details');

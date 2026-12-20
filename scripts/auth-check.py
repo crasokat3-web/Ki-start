@@ -61,7 +61,8 @@ with tempfile.TemporaryDirectory(prefix='ki-start-auth-') as temporary:
         assert request('/wissenstests.html')[0]==303 and request('/abschlussprojekt.html')[0]==303
         assert request('/lernpfad-en.html')[0]==303 and request('/wissenstests-en.html')[1]['Location']=='/login-en.html'
         assert request('/abschlussprojekt-en.html')[0]==303 and request('/abschlussprojekt-en.html')[1]['Location']=='/login-en.html'
-        assert request('/spielwiese-en.html')[0]==303 and request('/spielwiese-en.html')[1]['Location']=='/login-en.html'
+        assert request('/ki-grundlagen-en.html')[0]==303 and request('/ki-grundlagen-en.html')[1]['Location']=='/login-en.html'
+        assert request('/spielwiese-en.html')[0]==404 and request('/uebungen.html')[0]==404
         for asset in ['templates-en.js','lesson-prompts-en.js','exercise-checks-en.js','playground-content.en.json','playground-ui.en.json','playground-analysis.js','playground-i18n.js']:
             assert request('/assets/'+asset)[0]==401
         assert request('/assets/knowledge-data-en.js')[0]==401

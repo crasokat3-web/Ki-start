@@ -66,7 +66,7 @@ try {
     await page.locator("#project-draft").fill("Nur bis zum Neuladen");
     await page.reload();
     assert.equal(await page.locator("#project-draft").inputValue(), "");
-    await page.getByRole("link", { name: english ? "Open project prompt in the playground →" : "Projektauftrag in der Spielwiese öffnen →", exact: true }).click();
+    await page.goto(url(english ? "spielwiese-en.html" : "spielwiese.html") + "?projekt=vereins-infotag");
     assert((await page.locator("#practice-input").inputValue()).includes(english ? "fictional club information day" : "fiktiven Vereins-Infotag"));
     assert((await page.locator("#practice-feedback").innerText()).includes(english ? "Final project loaded" : "Abschlussprojekt übernommen"));
     }
@@ -90,7 +90,7 @@ try {
   await page.locator("details summary").click();
   assert((await page.locator("details").innerText()).includes("39 euros in planned costs"));
   assert.equal(await page.locator('#project-build-summary:visible').count(),0);
-  await page.locator('.language-switch a[lang="de"]').click();
+  await page.locator('.language-switch a[lang="de"], .lang a[lang="de"]').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'de');
   await offline.close();
   console.log("Fragen, Lösungen und Projektarbeitsblatt funktionieren auch ohne JavaScript.");

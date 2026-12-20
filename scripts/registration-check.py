@@ -92,10 +92,12 @@ with tempfile.TemporaryDirectory(prefix='ki-start-registration-') as temporary:
         assert db.execute('SELECT password_hash FROM users WHERE email=?',('new@example.test',)).fetchone()[0]==before
         token=csrf(request('/login.html')[2]);status,headers,html=request('/login',{'csrf':token,'email':'new@example.test','password':password})
         assert status==303 and headers['Location']=='/plattform.html'
-        for path in ['/lernpfad.html','/bibliothek.html','/uebungen.html','/spielwiese.html','/spielwiese-en.html']:
+        for path in ['/lernpfad.html','/bibliothek.html']:
             assert request(path)[0]==200
+        for path in ['/uebungen.html','/spielwiese.html','/spielwiese-en.html','/uebungen-en.html']:
+            assert request(path)[0]==404,path
         for page in ROOT.glob('*.html'):
-            if page.name not in ['login.html','login-en.html','registrieren.html','registrieren-en.html']:
+            if page.name not in ['login.html','login-en.html','registrieren.html','registrieren-en.html'] and not page.name.startswith(('uebungen','spielwiese')):
                 assert request('/'+page.name)[0]==200,page.name
         assert request('/registrieren.html')[0]==303
         assert request('/logout',{'csrf':csrf(request('/plattform.html')[2])})[0]==303

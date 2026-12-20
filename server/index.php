@@ -114,6 +114,10 @@ try {
     $html = file_get_contents(dirname(__DIR__).'/private/pages/'.$file);
     if ($html===false) { throw new RuntimeException('Page missing'); }
     $csrf = auth_escape($_SESSION['csrf']);
+    if ($user) {
+        // Angemeldet: Login-Knopf in der Kopfzeile durch Link zum Lernbereich ersetzen
+        $html = preg_replace('/<a class="btn" href="login(-en)?\.html">[^<]*<\/a>/', $english ? '<a class="btn" href="plattform-en.html">My area</a>' : '<a class="btn" href="plattform.html">Mein Bereich</a>', $html);
+    }
     if ($file==='index-en.html') {
         $html = preg_replace('/<!--ACCESS_STATUS-->[\s\S]*?<!--\/ACCESS_STATUS-->/', 'Your personal learning area requires a login.', $html);
         $html = preg_replace('/<!--PREVIEW_LINK-->[\s\S]*?<!--\/PREVIEW_LINK-->/', '', $html);

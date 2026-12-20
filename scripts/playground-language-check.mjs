@@ -25,6 +25,6 @@ for(const lang of ['de','en']){
  assert(!/Empfänger|Erstelle|Ausgabe|Kontext/.test(result.revised));
 }
 const html=read('spielwiese-en.html');for(const f of ['templates-en','lesson-prompts-en','exercise-checks-en','playground-i18n','playground-analysis'])assert(html.includes('assets/'+f+'.js'));
-assert(read('abschlussprojekt-en.html').includes('spielwiese-en.html?projekt=vereins-infotag'));
+assert(!read('abschlussprojekt-en.html').includes('spielwiese-en.html'));
 for(const file of ['playground-analysis.js','playground-language.js','playground-i18n.js'])assert(!/localStorage|sessionStorage|fetch\(|innerHTML/.test(read('assets/'+file)));
 console.log('Passed: 80 translated templates, 10 categories, 25 exercise prompts and criteria, matching IDs and sources, English analysis profiles and bilingual status messages.');

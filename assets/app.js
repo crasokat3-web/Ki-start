@@ -19,10 +19,9 @@ const card=document.createElement("article");card.className="prompt-card";
 const label=document.createElement("small");label.textContent=t.category;
 const heading=document.createElement("h2");heading.textContent=t.title;
 const p=document.createElement("p");p.textContent=t.prompt;
-const use=document.createElement("a");use.className="action";use.href=templateUrl(t);use.textContent=playgroundText("In der Spielwiese öffnen →");
 const copy=document.createElement("button");copy.type="button";copy.className="action";copy.textContent=playgroundText("Vorlage kopieren");
 copy.addEventListener("click",async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t.prompt);$("copy-status").textContent="„"+t.title+playgroundText("“ kopiert.");}catch{$("copy-status").textContent=playgroundText("Kopieren ist hier nicht verfügbar. Markiere den Vorlagentext und kopiere ihn manuell.");}});
-card.append(label,heading,p,use,copy);$("prompt-results").append(card);
+card.append(label,heading,p,copy);$("prompt-results").append(card);
 }
 if(!matches.length){const p=document.createElement("p");p.textContent=playgroundText("Keine passende Vorlage. Probiere einen anderen Suchbegriff oder alle Kategorien.");$("prompt-results").append(p);}
 $("previous-page").disabled=page===0;$("next-page").disabled=page>=pages-1;
